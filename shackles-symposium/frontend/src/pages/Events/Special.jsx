@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
 import '../../styles/Technical.css';
 
+// Updated: Oct 11, 2025 - Latest content changes
 const Special = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registeredEvents, setRegisteredEvents] = useState(new Set());
@@ -16,38 +17,28 @@ const Special = () => {
   const staticSpecialEvents = [
     {
       id: 'vision-trial',
-      name: 'Vision Trial',
+      name: 'VISION TRIAL',
       symbol: '△',
       description: 'Present your innovative business ideas to a panel of judges and investors.',
       rules: [
-        'Team size: 2-3 members',
-        'Pitch duration: 5 minutes',
-        'Q&A session: 3 minutes',
-        'Idea must be original and innovative',
-        'Presentation + prototype/mock-up required',
-        'Focus on feasibility and market potential',
+        'TO BE ADDED'
       ],
       coordinator: {
-        name: 'Gokul S',
-        phone: '+91 9514585887',
+        name: 'VIGNESH',
+        phone: '+91 9787537488',
       },
     },
     {
       id: 'robo-rumble',
-      name: 'Robo Rumble',
+      name: 'ROBO RUMBLE',
       symbol: '△',
       description: 'Build and control robots to compete in an exciting soccer match.',
       rules: [
-        'Team size: 3-4 members',
-        'Robot specifications: Max 30cm × 30cm × 30cm',
-        'Wired/Wireless control allowed',
-        'Match duration: 10 minutes',
-        'Standard soccer rules apply',
-        'Robot must be built on-site (materials provided)',
+        'TO BE ADDED'
       ],
       coordinator: {
-        name: 'Sharun',
-        phone: '+91 9384583077',
+        name: 'SHYAM SUNDAR',
+        phone: '+91 8072372844',
       },
     },
   ];

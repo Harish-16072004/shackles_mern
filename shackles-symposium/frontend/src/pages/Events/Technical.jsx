@@ -4,116 +4,99 @@ import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
 import '../../styles/Technical.css';
 
+// Updated: Oct 11, 2025 - Latest content changes
 const Technical = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registeredEvents, setRegisteredEvents] = useState(new Set());
   const [loading, setLoading] = useState(true);
   const [registering, setRegistering] = useState(null);
   const [technicalEvents, setTechnicalEvents] = useState([]);
+  const [usingFallback, setUsingFallback] = useState(false);
   const { isAuthenticated } = useAuth();
+
+  // Helper function to get consistent event ID
+  const getEventId = (event) => {
+    return event._id || event.id;
+  };
 
   // Fallback static events (used if API fails)
   const staticTechnicalEvents = [
     {
       id: 'innovation-duel',
-      name: 'Innovation Duel',
+      name: 'INNOVATION DUEL',
       symbol: '■',
-      description: 'Present innovative research papers and engineering solutions.',
+      description: "Paper presentation is a platform for aspiring mechanical engineers to showcase their innovative ideas, research insights, and technical prowess. This event aims to encourage analytical thinking, effective communication, and academic research among students. Present your ideas, defend your concepts, and engage in technical discourse with peers and experts in the field.",
       rules: [
-        'Team size: 2-3 members',
-        'Presentation time: 10 minutes',
-        'Topic: Any mechanical engineering domain',
-        'Abstract submission deadline: October 10, 2025',
-        'PPT format required',
+        'To be added'
       ],
       coordinator: {
-        name: 'Mogith',
+        name: 'MOGITH',
         phone: '+91 6374763740',
       },
     },
     {
       id: 'brain-busters-arena',
-      name: 'Brain Busters Arena',
+      name: 'BRAIN BUSTERS ARENA',
       symbol: '■',
-      description: 'Test your mechanical engineering knowledge across multiple rounds.',
+      description: "Brain busters arena is an exciting knowledge-based competition designed to test the core understanding, problem-solving ability, and quick thinking of participants in the field of Mechanical Engineering. The event aims to encourage students to showcase their technical skills, practical knowledge, and awareness of emerging trends in mechanical industries.",
       rules: [
-        'Team size: 2 members',
-        '3 rounds: Prelims, Buzzer, Rapid Fire',
-        'Topics: Thermodynamics, Mechanics, Manufacturing, etc.',
-        'No electronic devices allowed',
-        'Duration: 2 hours',
+        'TO BE ADDED'
       ],
       coordinator: {
-        name: 'Jeffery Shakil',
+        name: 'JEFFERY SHAKIL',
         phone: '+91 8778531340',
       },
     },
     {
       id: 'dimensions-forge',
-      name: 'Dimensions Forge',
+      name: 'DIMENSIONS FORGE',
       symbol: '■',
-      description: 'Design and model engineering components using CAD software.',
+      description: 'In CAD Modeling, the participants create detailed digital representations of objects or system using specialized software. This event involves designing in 3D to visualize and plan how something will look. This event will help to enhance your skills in 3D Modeling, Problem solving and time management. ',
       rules: [
-        'Individual participation',
-        'Software: CATIA/SolidWorks/AutoCAD',
-        'Duration: 3 hours',
-        'Problem statement given on-site',
-        'Own laptop required',
+        'TO BE ADDED'
       ],
       coordinator: {
-        name: 'Praveen',
-        phone: '+91 9514585887',
+        name: 'KUMARAN',
+        phone: '+91 9940518112',
       },
     },
     {
       id: 'sky-shot',
-      name: 'Sky Shot',
+      name: 'SKY SHOT',
       symbol: '■',
-      description: 'Build and launch water rockets to achieve maximum distance and accuracy.',
+      description: 'The Sky shot Challenge is an exciting event where teams of one or two participants design and launch rockets made from pressure-resistant plastic bottles. The rockets use only air pressure and water as their source of energy. Participants can add creative designs and accessories like fins and nose cones. Each bottle can hold up to 2.5 liters of water, and only safe materials are allowed (no glass, sharp objects, electronics, or explosives). Hand pumps and launching pads will be provided. The winner will be decided based on the longest distance covered by the rocket, with extra points for creativity and design.',
       rules: [
-        'Team size: 3-4 members',
-        'Rocket must be made on-site',
-        'Materials provided',
-        'Judged on distance and accuracy',
-        'Safety protocols mandatory',
+        'TO BE ADDED'
       ],
       coordinator: {
-        name: 'Vignesh',
-        phone: '+91 9361428799',
+        name: 'MUTHUVEL',
+        phone: '+91 7904876985',
       },
     },
     {
       id: 'engine-gamble',
-      name: 'Engine Gamble',
+      name: 'ENGINE GAMBLE',
       symbol: '■',
-      description: 'Disassemble and reassemble motors against the clock.',
+      description: 'Engine Gamble is an exciting hands-on event designed for budding mechanical minds! In teams of two, participants will assemble and dismantle an IC engine. The challenge isn’t just about speed—it’s about precision, teamwork, and smart handling of tools while following safety protocols. Once the practical task is done, a short viva will test your technical knowledge and understanding of the engine. It’s the ultimate blend of skill, presence of mind, and mechanical passion! ',
       rules: [
-        'Team size: 2 members',
-        'Time-based challenge',
-        'Proper sequence required',
-        'Tools provided',
-        'Fastest team wins',
+        'TO BE ADDED',
       ],
       coordinator: {
-        name: 'Sanjay',
-        phone: '+91 9384583077',
+        name: 'HARIPRASATH',
+        phone: '+91 9626583898',
       },
     },
     {
       id: 'mech-showdown',
-      name: 'Mech Showdown',
+      name: 'MECH SHOWDOWN',
       symbol: '■',
-      description: 'Multiple mini-challenges testing diverse mechanical skills.',
+      description: 'The Mech Showdown is a dynamic team-based challenge designed for mechanical minds! In teams of two, participants will tackle a series of mechanical engineering-themed puzzles, rapid-fire quizzes, and "odd one out" rounds that test your technical knowledge, logical reasoning, and problem-solving speed. From gears to thermodynamics, from materials to mechanisms — only the sharpest duos will make it to the top. Are you ready to outthink, outsmart, and outmatch the rest? ',
       rules: [
-        'Team size: 3 members',
-        '5 different challenges',
-        'Points-based system',
-        'Time limit for each challenge',
-        'Team with highest points wins',
+        'TO BE ADDED',
       ],
       coordinator: {
-        name: 'Shobith',
-        phone: '+91 8098726547',
+        name: 'ANEES AHAMED',
+        phone: '+91 9486213899',
       },
     },
   ];
@@ -122,25 +105,22 @@ const Technical = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        console.log('🔍 Fetching technical events...');
         const response = await api.get('/events?category=technical');
-        console.log('📦 API Response:', response);
-        console.log('📊 Response data:', response.data);
-        
         const { data } = response;
         
         if (data && data.data && Array.isArray(data.data) && data.data.length > 0) {
-          console.log(`✅ Found ${data.data.length} technical events from API`);
+          console.log(`✅ Loaded ${data.data.length} technical events from database`);
           setTechnicalEvents(data.data);
+          setUsingFallback(false);
         } else {
-          console.log('⚠️ No events found in API, using static fallback');
-          console.log('Data structure:', { hasData: !!data, hasDataProp: !!data?.data, isArray: Array.isArray(data?.data), length: data?.data?.length });
+          console.log('⚠️ No events in database, using static fallback');
           setTechnicalEvents(staticTechnicalEvents);
+          setUsingFallback(true);
         }
       } catch (error) {
-        console.error('❌ Error fetching events:', error);
-        console.error('Error details:', error.response?.data || error.message);
+        console.error('❌ Error fetching events:', error.message);
         setTechnicalEvents(staticTechnicalEvents);
+        setUsingFallback(true);
       } finally {
         setLoading(false);
       }
@@ -168,23 +148,18 @@ const Technical = () => {
   const handleRegisterEvent = async (event, e) => {
     e.stopPropagation(); // Prevent modal from opening
     
-    console.log('🔍 Event object:', event);
-    console.log('🆔 Event ID:', event._id);
-    console.log('📋 Event keys:', Object.keys(event));
-    
     if (!isAuthenticated) {
       alert('Please login to register for events');
       return;
     }
 
+    const eventId = getEventId(event);
+
     // Check if this is a real event from database (has _id) or static fallback
     if (!event._id) {
-      console.error('❌ No _id found on event:', event);
-      alert('Event registration is currently unavailable. Events are being set up in the database. Please check back later.');
+      alert('⚠️ Event registration is currently unavailable.\n\nEvents are being set up in the database. Please check back later or contact the organizers for more information.');
       return;
     }
-
-    const eventId = event._id;
 
     if (registeredEvents.has(eventId)) {
       alert('You are already registered for this event');
@@ -198,17 +173,18 @@ const Technical = () => {
         teamMembers: [] // For now, empty. Can add team member modal later
       });
 
-      alert(`Successfully registered for ${event.name}!`);
+      alert(`✅ Successfully registered for ${event.name}!`);
       setRegisteredEvents(new Set([...registeredEvents, eventId]));
     } catch (error) {
-      const message = error.response?.data?.message || 'Registration failed';
-      alert(message);
+      const message = error.response?.data?.message || 'Registration failed. Please try again.';
+      alert(`❌ ${message}`);
     } finally {
       setRegistering(null);
     }
   };
 
   const isEventRegistered = (eventId) => {
+    if (!eventId) return false;
     return registeredEvents.has(eventId.toString());
   };
 
@@ -225,59 +201,71 @@ const Technical = () => {
 
       {loading ? (
         <div className="loading-container">
-          <p>Loading events...</p>
+          <div className="loading-spinner"></div>
+          <p>Loading technical events...</p>
         </div>
       ) : (
-      <section className="technical-grid">
-        <div className="container">
-          {technicalEvents.map((event, index) => {
-            console.log(`Event ${index}:`, event);
-            console.log(`Event ${index} _id:`, event._id);
-            return (
-            <div 
-              key={event._id || event.id} 
-              className="event-card technical"
-              onClick={() => setSelectedEvent(event)}
-            >
-              <div className="event-symbol">{event.symbol}</div>
-              <h3 className="event-name">{event.name}</h3>
-              <p className="event-description">{event.description}</p>
-              <div className="event-footer">
-                <div className="event-coordinator">
-                  <span className="coordinator-icon">📞</span>
-                  <div>
-                    <p className="coordinator-name">
-                      {event.coordinators?.[0]?.name || event.coordinator?.name || 'TBA'}
-                    </p>
-                    <p className="coordinator-phone">
-                      {event.coordinators?.[0]?.phone || event.coordinator?.phone || 'TBA'}
-                    </p>
-                  </div>
-                </div>
-                <div className="event-actions">
-                  <button className="btn-view-details">View Details</button>
-                  {isAuthenticated && (
-                    <button 
-                      className={`btn-register-event ${isEventRegistered(event._id || event.id) ? 'registered' : ''}`}
-                      onClick={(e) => handleRegisterEvent(event, e)}
-                      disabled={registering === (event._id || event.id) || isEventRegistered(event._id || event.id)}
-                    >
-                      {registering === (event._id || event.id) ? 'Registering...' : 
-                       isEventRegistered(event._id || event.id) ? '✓ Registered' : 'Register Now'}
-                    </button>
-                  )}
-                  {!isAuthenticated && (
-                    <Link to="/login" className="btn-register-event" onClick={(e) => e.stopPropagation()}>
-                      Login to Register
-                    </Link>
-                  )}
-                </div>
+        <>
+          {usingFallback && (
+            <div className="fallback-notice">
+              <div className="fallback-icon">⚠️</div>
+              <div className="fallback-content">
+                <h3>Preview Mode</h3>
+                <p>You're viewing event information. Registration will be available once the database setup is complete.</p>
               </div>
             </div>
-          );
-          })}
-        </div>
-      </section>
+          )}
+          
+          <section className="technical-grid">
+            <div className="container">
+              {technicalEvents.map((event) => {
+                const eventId = getEventId(event);
+                return (
+                  <div 
+                    key={eventId} 
+                    className="event-card technical"
+                    onClick={() => setSelectedEvent(event)}
+                  >
+                    <div className="event-symbol">{event.symbol}</div>
+                    <h3 className="event-name">{event.name}</h3>
+                    <p className="event-description">{event.description}</p>
+                    <div className="event-footer">
+                      <div className="event-coordinator">
+                        <span className="coordinator-icon">📞</span>
+                        <div>
+                          <p className="coordinator-name">
+                            {event.coordinators?.[0]?.name || event.coordinator?.name || 'TBA'}
+                          </p>
+                          <p className="coordinator-phone">
+                            {event.coordinators?.[0]?.phone || event.coordinator?.phone || 'TBA'}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="event-actions">
+                        <button className="btn-view-details">View Details</button>
+                        {isAuthenticated && (
+                          <button 
+                            className={`btn-register-event ${isEventRegistered(eventId) ? 'registered' : ''}`}
+                            onClick={(e) => handleRegisterEvent(event, e)}
+                            disabled={registering === eventId || isEventRegistered(eventId)}
+                          >
+                            {registering === eventId ? 'Registering...' : 
+                             isEventRegistered(eventId) ? '✓ Registered' : 'Register Now'}
+                          </button>
+                        )}
+                        {!isAuthenticated && (
+                          <Link to="/login" className="btn-register-event" onClick={(e) => e.stopPropagation()}>
+                            Login to Register
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </>
       )}
 
       {selectedEvent && (
@@ -295,9 +283,9 @@ const Technical = () => {
             <div className="modal-section">
               <h3>Rules & Regulations</h3>
               <ul className="modal-rules">
-                {selectedEvent.rules.map((rule, index) => (
+                {selectedEvent.rules?.map((rule, index) => (
                   <li key={index}>{rule}</li>
-                ))}
+                )) || <li>Rules to be announced</li>}
               </ul>
             </div>
 
@@ -324,12 +312,12 @@ const Technical = () => {
 
             {isAuthenticated && (
               <button 
-                className={`btn-register-modal ${isEventRegistered(selectedEvent._id || selectedEvent.id) ? 'registered' : ''}`}
+                className={`btn-register-modal ${isEventRegistered(getEventId(selectedEvent)) ? 'registered' : ''}`}
                 onClick={(e) => handleRegisterEvent(selectedEvent, e)}
-                disabled={registering === (selectedEvent._id || selectedEvent.id) || isEventRegistered(selectedEvent._id || selectedEvent.id)}
+                disabled={registering === getEventId(selectedEvent) || isEventRegistered(getEventId(selectedEvent))}
               >
-                {registering === (selectedEvent._id || selectedEvent.id) ? 'Registering...' : 
-                 isEventRegistered(selectedEvent._id || selectedEvent.id) ? '✓ Already Registered' : 'Register for this Event'}
+                {registering === getEventId(selectedEvent) ? 'Registering...' : 
+                 isEventRegistered(getEventId(selectedEvent)) ? '✓ Already Registered' : 'Register for this Event'}
               </button>
             )}
             {!isAuthenticated && (

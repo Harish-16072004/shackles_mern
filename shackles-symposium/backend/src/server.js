@@ -8,6 +8,7 @@ const mongoSanitize = require('express-mongo-sanitize');
 const compression = require('compression');
 const colors = require('colors');
 const connectDB = require('./config/database');
+const { connectRedis } = require('./config/redis');
 const { errorHandler } = require('./middleware/errorHandler');
 const { apiLimiter } = require('./middleware/rateLimiter');
 
@@ -16,6 +17,11 @@ dotenv.config();
 
 // Connect to database
 connectDB();
+
+// Connect to Redis (optional - won't crash if unavailable)
+connectRedis().catch(err => {
+  console.warn('⚠️  Redis not available - running without cache:', err.message);
+});
 
 const app = express();
 
@@ -101,6 +107,7 @@ app.use('/api/v1/payments', require('./routes/paymentRoutes'));
 app.use('/api/v1/admin', require('./routes/adminRoutes'));
 app.use('/api/v1/attendance', require('./routes/attendanceRoutes'));
 app.use('/api/v1/qr-scan', require('./routes/qrScanRoutes'));
+app.use('/api/v1/accommodation', require('./routes/accommodationRoutes'));
 
 // Root route
 app.get('/', (req, res) => {
@@ -118,7 +125,8 @@ app.get('/', (req, res) => {
       payments: '/api/v1/payments',
       admin: '/api/v1/admin',
       attendance: '/api/v1/attendance',
-      qrScan: '/api/v1/qr-scan'
+      qrScan: '/api/v1/qr-scan',
+      accommodation: '/api/v1/accommodation'
     }
   });
 });

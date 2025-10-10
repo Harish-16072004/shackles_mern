@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import '../styles/Home.css';
+import '../styles/Home_NEW.css';
 import acgcetLogo from '../assets/images/ACGCET.webp';
 import departmentLogo from '../assets/images/DEPARTMENT.webp';
 import shacklesLogo from '../assets/images/ASSOLOGO.webp';
@@ -130,11 +130,11 @@ function Home() {
           <p className="hero-tagline">Let's Begin the Game</p>
 
           <div className="hero-actions">
-            <Link to="/register" className="btn-register-base btn-register-primary btn-register-large" aria-label="Register Now">
-              Register Now
+            <Link to="/register" className="btn-register-base btn-register-primary btn-register-large">
+              REGISTER NOW
             </Link>
             <Link to="/events" className="btn-register-base btn-register-secondary btn-register-large">
-              View Events
+              VIEW EVENTS
             </Link>
           </div>
         </div>
@@ -243,36 +243,30 @@ function Home() {
           <div className="cta-symbol">◈</div>
           <h2>Ready to Break the Shackles?</h2>
           <p className="cta-text">
-            The arena awaits. Will you play it safe, or risk everything for glory? 
-            Registration is now open, but spots are limited. Only the first 456 players 
-            can enter the game.
+            The arena awaits. Will you play it safe, or risk everything for glory? Registration is now open, but spots are limited. Only the first 456 players can enter the game.
           </p>
           <div className="cta-stats">
             <div className="stat-box">
               <span className="stat-number">2</span>
-              <span className="stat-label">Workshops</span>
+              <span className="stat-label">WORKSHOPS</span>
             </div>
-        
             <div className="stat-box">
               <span className="stat-number">12</span>
-              <span className="stat-label">Events</span>
+              <span className="stat-label">EVENTS</span>
             </div>
             <div className="stat-box">
               <span className="stat-number">2</span>
-              <span className="stat-label">Days</span>
+              <span className="stat-label">DAYS</span>
             </div>
           </div>
           <div className="cta-actions">
             <Link to="/maintenance" className="btn-register-base btn-register-maintenance btn-register-large">
-              Registration Coming Soon 🔧
+              Register Now
             </Link>
             <Link to="/contact" className="btn-register-base btn-register-secondary btn-register-large">
-              Learn More
+              Contact Us
             </Link>
           </div>
-          <p className="cta-warning">
-            ⚠️ Warning: Participation requires courage, skill, and determination. Are you ready?
-          </p>
         </div>
       </section>
 

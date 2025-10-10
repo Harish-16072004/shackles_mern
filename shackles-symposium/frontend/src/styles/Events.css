@@ -84,32 +84,46 @@
 }
 
 .event-category-card.technical {
-  border-color: rgba(255, 255, 255, 0.8);
+  border-color: #E31B6C;
+  background: linear-gradient(135deg, rgba(227, 27, 108, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
 }
 
 .event-category-card.technical::before {
-  background: rgba(255, 255, 255, 0.8);
+  background: #E31B6C;
 }
 
 .event-category-card.non-technical {
-  border-color: rgba(255, 255, 255, 0.8);
+  border-color: #00A8E8;
+  background: linear-gradient(135deg, rgba(0, 168, 232, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
 }
 
 .event-category-card.non-technical::before {
-  background: rgba(255, 255, 255, 0.8);
+  background: #00A8E8;
 }
 
 .event-category-card.special {
-  border-color: rgba(255, 255, 255, 0.8);
+  border-color: #0AD7A1;
+  background: linear-gradient(135deg, rgba(10, 215, 161, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
 }
 
 .event-category-card.special::before {
-  background: rgba(255, 255, 255, 0.8);
+  background: #0AD7A1;
 }
 
 .event-category-card:hover {
   transform: translateY(-15px);
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+}
+
+.event-category-card.technical:hover {
+  box-shadow: 0 15px 50px rgba(227, 27, 108, 0.5);
+}
+
+.event-category-card.non-technical:hover {
+  box-shadow: 0 15px 50px rgba(0, 168, 232, 0.5);
+}
+
+.event-category-card.special:hover {
+  box-shadow: 0 15px 50px rgba(10, 215, 161, 0.5);
 }
 
 .category-header {
@@ -123,18 +137,19 @@
   font-size: 4rem;
   font-weight: 700;
   transition: transform 0.4s ease;
+  filter: drop-shadow(0 0 20px currentColor);
 }
 
 .event-category-card.technical .category-icon {
-  color: rgba(255, 255, 255, 0.8);
+  color: #E31B6C;
 }
 
 .event-category-card.non-technical .category-icon {
-  color: rgba(255, 255, 255, 0.8);
+  color: #00A8E8;
 }
 
 .event-category-card.special .category-icon {
-  color: rgba(255, 255, 255, 0.8);
+  color: #0AD7A1;
 }
 
 .event-category-card:hover .category-icon {
@@ -177,15 +192,15 @@
 }
 
 .event-category-card.technical .category-list span::before {
-  color: rgba(255, 255, 255, 0.8);
+  color: #E31B6C;
 }
 
 .event-category-card.non-technical .category-list span::before {
-  color: rgba(255, 255, 255, 0.8);
+  color: #00A8E8;
 }
 
 .event-category-card.special .category-list span::before {
-  color: rgba(255, 255, 255, 0.8);
+  color: #0AD7A1;
 }
 
 .event-category-card:hover .category-list span::before {
@@ -206,15 +221,15 @@
 }
 
 .event-category-card.technical .category-cta {
-  color: rgba(255, 255, 255, 0.8);
+  color: #E31B6C;
 }
 
 .event-category-card.non-technical .category-cta {
-  color: rgba(255, 255, 255, 0.8);
+  color: #00A8E8;
 }
 
 .event-category-card.special .category-cta {
-  color: rgba(255, 255, 255, 0.8);
+  color: #0AD7A1;
 }
 
 .arrow {
@@ -241,7 +256,7 @@
 
 .info-card {
   background: rgba(10, 215, 161, 0.05);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  border: 2px solid #0AD7A1;
   border-radius: 20px;
   padding: 2.5rem 2rem;
   text-align: center;
@@ -250,14 +265,14 @@
 
 .info-card:hover {
   transform: translateY(-10px);
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 10px 40px rgba(227, 27, 108, 0.3);
+  border-color: #0AD7A1;
+  box-shadow: 0 10px 40px rgba(10, 215, 161, 0.4);
 }
 
 .info-card h3 {
   font-family: 'Orbitron', sans-serif;
   font-size: 1.3rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #0AD7A1;
   margin-bottom: 1rem;
 }
 
@@ -289,26 +304,28 @@
 
 .btn-register-events {
   display: inline-block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Orbitron', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   padding: 1.2rem 3.5rem;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--bg-primary);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: none;
   border-radius: 50px;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 30px rgba(10, 215, 161, 0.4);
+  transition: all 0.4s ease;
+  cursor: pointer;
 }
 
 .btn-register-events:hover {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.8);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 40px rgba(10, 215, 161, 0.6);
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 20px rgba(0, 168, 232, 0.8),
+              0 0 40px rgba(0, 168, 232, 0.6),
+              0 0 60px rgba(0, 168, 232, 0.4),
+              inset 0 0 20px rgba(0, 168, 232, 0.2);
+  transform: translateY(-3px);
 }
 
 @media (max-width: 768px) {

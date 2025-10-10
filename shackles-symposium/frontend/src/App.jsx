@@ -16,11 +16,13 @@ import Register from './pages/Auth/Register';
 import Profile from './pages/Auth/Profile';
 import ForgotPassword from './pages/Auth/ForgotPassword';
 import ResetPassword from './pages/Auth/ResetPassword';
+import TermsAndConditions from './pages/TermsAndConditions';
 import AdminDashboard from './pages/Admin/AdminDashboard';
 import EventManagement from './pages/Admin/EventManagement';
 import EventRegistrations from './pages/Admin/EventRegistrations';
 import UserManagement from './pages/Admin/UserManagement';
 import PaymentVerification from './pages/Admin/PaymentVerification';
+import AdminAccommodations from './pages/Admin/AdminAccommodations';
 import QRScannerPage from './pages/Admin/QRScannerPage';
 import EventCheckIn from './pages/Admin/EventCheckIn';
 import KitDistribution from './pages/Admin/KitDistribution';
@@ -46,6 +48,7 @@ function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password/:token" element={<ResetPassword />} />
               <Route path="/profile" element={
@@ -76,6 +79,11 @@ function App() {
               <Route path="/admin/payments" element={
                 <PrivateRoute adminOnly>
                   <PaymentVerification />
+                </PrivateRoute>
+              } />
+              <Route path="/admin/accommodations" element={
+                <PrivateRoute adminOnly>
+                  <AdminAccommodations />
                 </PrivateRoute>
               } />
               <Route path="/admin/scanner" element={

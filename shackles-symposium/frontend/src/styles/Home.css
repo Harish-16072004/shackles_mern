@@ -1,11 +1,27 @@
-/* Home Page Styles - Squid Game Theme */
+/* ===================================
+   HOME PAGE - RESPONSIVE DESIGN
+   Optimized for all screen sizes
+   =================================== */
+
+/* ===================================
+   BASE STYLES & RESET
+   =================================== */
 
 .home {
   min-height: 100vh;
   position: relative;
+  overflow-x: hidden;
+  width: 100%;
 }
 
-/* Sparkles Effect */
+* {
+  box-sizing: border-box;
+}
+
+/* ===================================
+   SPARKLES EFFECT
+   =================================== */
+
 .sparkles-container {
   position: fixed;
   top: 0;
@@ -80,17 +96,20 @@
   }
 }
 
-/* Hero Section */
+/* ===================================
+   HERO SECTION
+   =================================== */
+
 .hero {
   min-height: 100vh;
-  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #000000 0%, #1a0a14 50%, #000000 100%);
-  padding: 3rem 2rem 2rem;
+  padding: clamp(2rem, 5vw, 6rem) clamp(1rem, 3vw, 2rem) clamp(2rem, 4vw, 4rem);
   position: relative;
   overflow: hidden;
+  width: 100%;
 }
 
 .hero::before {
@@ -99,8 +118,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 1000px;
-  height: 1000px;
+  width: min(1000px, 80vw);
+  height: min(1000px, 80vw);
   background: radial-gradient(circle, rgba(227, 27, 108, 0.15) 0%, transparent 70%);
   animation: pulse-hero 4s ease-in-out infinite;
 }
@@ -122,57 +141,65 @@
   position: relative;
   max-width: 1200px;
   width: 100%;
+  padding: 0 clamp(0.5rem, 2vw, 1rem);
 }
+
+/* ===================================
+   HERO TEXT ELEMENTS
+   =================================== */
 
 .college-name {
   font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  font-size: clamp(0.65rem, 2vw, 1rem);
   color: rgba(255, 255, 255, 0.9);
   font-weight: 600;
-  letter-spacing: 3px;
+  letter-spacing: clamp(1px, 0.3vw, 3px);
   text-transform: uppercase;
-  margin: 0 auto 2rem auto;
-  line-height: 1.4;
+  margin: 0 auto clamp(1rem, 3vw, 2rem) auto;
+  line-height: 1.5;
   text-align: center;
-  max-width: 90vw;
+  max-width: 95%;
+  padding: 0 1rem;
 }
 
 .hero-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.8rem, 2vw, 1.2rem);
-  margin-bottom: 1.5rem;
+  gap: clamp(0.5rem, 1.5vw, 1.2rem);
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
 }
 
 .title-main {
   font-family: 'GameOfSquids', 'Orbitron', sans-serif;
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: clamp(2.5rem, 8vw, 6rem);
   color: rgba(255, 255, 255, 0.95);
   font-weight: 900;
-  letter-spacing: 0.5rem;
+  letter-spacing: clamp(0.2rem, 0.5vw, 0.5rem);
   text-shadow: 
     0 0 20px rgba(255, 255, 255, 0.3),
     0 0 40px rgba(255, 255, 255, 0.2);
+  line-height: 1.1;
 }
 
 .title-year {
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.5rem, 5vw, 4rem);
   color: rgba(255, 255, 255, 0.95);
   font-weight: 700;
-  letter-spacing: 0.3rem;
+  letter-spacing: clamp(0.15rem, 0.3vw, 0.3rem);
   text-shadow: 
     0 0 20px rgba(255, 255, 255, 0.3),
     0 0 40px rgba(255, 255, 255, 0.2);
+  line-height: 1.1;
 }
 
 .hero-subtitle {
   font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-size: clamp(1rem, 3vw, 1.8rem);
   color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 1.5rem;
-  letter-spacing: 2px;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: clamp(1px, 0.2vw, 2px);
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -180,33 +207,37 @@
 .hero-details {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2.5vw, 2rem);
   align-items: center;
   justify-content: center;
-  margin-bottom: 2rem;
+  margin-bottom: clamp(2rem, 3vw, 3rem);
   width: 100%;
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Squid Game themed date card */
+/* ===================================
+   DATE CARD
+   =================================== */
+
 .hero-date-card {
   position: relative;
   background: transparent;
-  border: 3px solid rgba(255, 255, 255, 0.5);
+  border: clamp(2px, 0.3vw, 3px) solid rgba(255, 255, 255, 0.5);
   border-radius: 0;
   clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);
-  padding: 1rem 2.5rem;
+  padding: clamp(0.8rem, 1.5vw, 1.2rem) clamp(1.5rem, 3vw, 3rem);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
-  margin: 2rem auto;
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
+  margin: clamp(1rem, 2vw, 2rem) auto;
   box-shadow: 
     0 0 30px rgba(255, 255, 255, 0.2),
     inset 0 0 50px rgba(255, 255, 255, 0.05);
   transition: all 0.3s ease;
+  min-width: min(250px, 80vw);
 }
 
 .hero-date-card:hover {
@@ -217,7 +248,7 @@
 
 .date-shape-left,
 .date-shape-right {
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
   color: rgba(255, 255, 255, 0.8);
   filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
   animation: pulse-shape 2s ease-in-out infinite;
@@ -243,27 +274,32 @@
 
 .date-value {
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  color: var(--text-primary);
+  font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+  color: var(--text-primary, #ffffff);
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: clamp(1px, 0.2vw, 2px);
+  white-space: nowrap;
 }
 
-/* Hero Countdown - Integrated circular countdown */
+/* ===================================
+   COUNTDOWN TIMER
+   =================================== */
+
 .hero-countdown {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  margin: 2rem auto;
+  gap: clamp(0.8rem, 2vw, 3rem);
+  margin: clamp(1.5rem, 3vw, 3rem) auto;
   flex-wrap: wrap;
+  padding: 0 clamp(0.5rem, 2vw, 1rem);
 }
 
 .hero-countdown .countdown-box {
-  width: clamp(80px, 12vw, 110px);
-  aspect-ratio: 1 / 1;
+  width: clamp(60px, 12vw, 120px);
+  height: clamp(60px, 12vw, 120px);
   background: transparent;
-  border: 4px solid rgba(255, 255, 255, 0.5);
+  border: clamp(2px, 0.4vw, 4px) solid rgba(255, 255, 255, 0.5);
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -277,7 +313,7 @@
 }
 
 .hero-countdown .countdown-box:hover {
-  transform: scale(1.1);
+  transform: scale(1.05);
   border-color: rgba(255, 255, 255, 0.8);
   box-shadow: 
     0 0 30px rgba(255, 255, 255, 0.4),
@@ -286,7 +322,7 @@
 
 .hero-countdown .countdown-number {
   font-family: 'Orbitron', sans-serif;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.5rem, 3.5vw, 3rem);
   font-weight: 900;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1;
@@ -294,571 +330,278 @@
 
 .hero-countdown .countdown-label {
   font-family: 'Rajdhani', sans-serif;
-  font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+  font-size: clamp(0.5rem, 1.2vw, 0.9rem);
   color: rgba(255, 255, 255, 0.8);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: clamp(0.5px, 0.1vw, 1px);
   font-weight: 600;
-  margin-top: 0.3rem;
+  margin-top: clamp(0.1rem, 0.3vw, 0.3rem);
 }
+
+/* ===================================
+   HERO ACTIONS
+   =================================== */
 
 .hero-tagline {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
-  color: var(--text-primary);
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin: 2rem 0;
-  text-transform: uppercase;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 2rem;
-}
-
-/* Register button base styles */
-.btn-register-base {
-  padding: 0.95rem 2.2rem;
-  border-radius: 10px;
-  font-family: 'Orbitron', sans-serif;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: rgba(255,255,255,0.95);
-  background: rgba(0, 0, 0, 0.3);
-  border: none;
-  transition: all 0.35s ease;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  position: relative;
-}
-
-.btn-register-large { 
-  font-size: 1.05rem; 
-  padding: 1rem 2.5rem; 
-}
-
-/* Primary register button: blue and red glow on hover */
-.btn-register-primary {
-  position: relative;
-}
-
-.btn-register-primary:hover {
-  transform: translateY(-6px);
-  box-shadow: 
-    0 0 30px rgba(0, 128, 255, 0.4),
-    0 0 50px rgba(0, 128, 255, 0.25),
-    0 0 30px rgba(0, 128, 255, 0.25),
-    0 0 50px rgba(0, 157, 255, 0.3),
-    0 10px 40px rgba(0, 170, 255, 0.4);
-  background: rgba(0, 0, 0, 0.5);
-}
-
-/* Secondary button: blue glow on hover */
-.btn-register-secondary:hover {
-  transform: translateY(-6px);
-  box-shadow: 
-    0 0 25px rgba(215, 10, 10, 0.4),
-    0 0 45px rgba(215, 10, 10, 0.25),
-    0 10px 35px rgba(61, 0, 0, 0.35);
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.location-city {
   font-family: 'Rajdhani', sans-serif;
-  text-align: center;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(0.9rem, 2.2vw, 1.6rem);
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: clamp(1px, 0.2vw, 2px);
+  text-transform: uppercase;
   font-weight: 600;
-  letter-spacing: 1px;
-  margin-top: 1rem;
+  margin: clamp(1rem, 2vw, 2rem) 0 clamp(1.5rem, 2.5vw, 2.5rem) 0;
 }
 
 .hero-actions {
   display: flex;
-  gap: 2rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.btn-primary,
-.btn-secondary {
-  padding: 1.2rem 3rem;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  text-decoration: none;
-  border-radius: 10px;
-  transition: all 0.4s ease;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  display: inline-block;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--guard-pink), #c91659);
-  color: white;
-  border: none;
-}
-
-.btn-primary:hover {
-  transform: translateY(-5px);
-  box-shadow: 
-    0 8px 25px rgba(227, 27, 108, 0.5),
-    0 0 30px rgba(227, 27, 108, 0.3);
-  background: linear-gradient(135deg, #ff1b6b, var(--guard-pink));
-}
-
-.btn-secondary {
-  background: linear-gradient(135deg, var(--player-green), #08b88a);
-  color: white;
-  border: none;
-}
-
-.btn-secondary:hover {
-  transform: translateY(-5px);
-  box-shadow: 
-    0 8px 25px rgba(10, 215, 161, 0.5),
-    0 0 30px rgba(10, 215, 161, 0.3);
-  background: linear-gradient(135deg, #0ae7a9, var(--player-green));
-}
-
-/* Countdown Section */
-.countdown {
-  padding: 4rem 2rem;
-  background: #0a0a0a;
-  text-align: center;
-}
-
-.countdown-title {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 2.5rem;
-  color: var(--vip-gold);
-  margin-bottom: 3rem;
-  text-shadow: 0 0 20px rgba(255, 193, 7, 0.5);
-}
-
-.countdown-timer {
-  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
   justify-content: center;
   align-items: center;
-  gap: 2rem;
-  flex-wrap: nowrap;
-  max-width: 1000px;
-  margin: 0 auto;
+  flex-wrap: wrap;
+  margin-top: clamp(1rem, 2vw, 2rem);
+  padding: 0 clamp(0.5rem, 2vw, 1rem);
 }
 
-.countdown-box {
-  background: linear-gradient(145deg, rgba(227, 27, 108, 0.1), rgba(10, 215, 161, 0.1));
-  border: 3px solid var(--guard-pink);
-  border-radius: 15px;
-  padding: 2rem 2.5rem;
-  min-width: 140px;
-  box-shadow: 
-    0 0 30px rgba(227, 27, 108, 0.3),
-    inset 0 0 30px rgba(227, 27, 108, 0.05);
-  transition: all 0.3s ease;
-}
-
-.countdown-box:hover {
-  transform: translateY(-10px);
-  border-color: var(--player-green);
-  box-shadow: 
-    0 10px 40px rgba(10, 215, 161, 0.4),
-    inset 0 0 30px rgba(10, 215, 161, 0.1);
-}
-
-.countdown-number {
-  display: block;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 4rem;
-  font-weight: 900;
-  color: var(--guard-pink);
-  text-shadow: 0 0 20px rgba(227, 27, 108, 0.5);
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-
-.countdown-label {
-  display: block;
+.btn-register-base {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 600;
-}
-
-.countdown-separator {
-  font-size: 3rem;
-  color: var(--player-green);
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: clamp(0.5px, 0.15vw, 1.5px);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
 }
 
-/* About Section */
+.btn-register-large {
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  padding: clamp(0.7rem, 1.5vw, 1rem) clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 50px;
+  min-width: min(180px, 40vw);
+}
+
+.btn-register-maintenance {
+  background: linear-gradient(135deg, #E31B6C 0%, #C41456 100%);
+  color: white;
+  box-shadow: 0 4px 20px rgba(227, 27, 108, 0.4);
+}
+
+.btn-register-maintenance:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(227, 27, 108, 0.6);
+}
+
+.btn-register-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-register-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+/* ===================================
+   OLD COUNTDOWN (HIDDEN)
+   =================================== */
+
+.countdown {
+  display: none;
+}
+
+/* ===================================
+   ABOUT SECTION
+   =================================== */
+
 .about {
-  padding: 4rem 2rem;
-  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
-  text-align: center;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(135deg, #000000 0%, #0a0514 100%);
 }
 
 .section-title {
   font-family: 'Orbitron', sans-serif;
-  font-size: 3.5rem;
-  color: var(--text-primary);
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: rgba(255, 255, 255, 0.95);
   text-align: center;
-  margin: 0 auto 2rem auto;
-  text-shadow: 0 0 20px rgba(227, 27, 108, 0.3);
-  letter-spacing: 2px;
-  line-height: 1.2;
-  display: block;
-  width: 100%;
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+  letter-spacing: clamp(2px, 0.3vw, 4px);
+  text-transform: uppercase;
+  font-weight: 700;
 }
 
 .section-subtitle {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1.3rem;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.7);
   text-align: center;
-  margin: 0 auto 2rem auto;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
   letter-spacing: 1px;
-  display: block;
-  width: 100%;
 }
 
 .about-grid {
-  max-width: 1400px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .about-card {
-  background: linear-gradient(145deg, rgba(0, 0, 0, 0.8), rgba(26, 26, 26, 0.6));
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
-  padding: 2rem 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
   text-align: center;
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.about-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.05);
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: all 0.3s ease;
 }
 
 .about-card:hover {
-  transform: translateY(-15px);
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 20px 60px rgba(255, 255, 255, 0.1);
-}
-
-.about-card:hover::before {
-  opacity: 1;
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(227, 27, 108, 0.5);
+  box-shadow: 0 10px 40px rgba(227, 27, 108, 0.2);
 }
 
 .about-icon {
-  font-size: 4rem;
-  margin-bottom: 1rem;
-  color: rgba(255, 255, 255, 0.8);
-  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
-  position: relative;
-  z-index: 1;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #E31B6C;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  filter: drop-shadow(0 0 20px rgba(227, 27, 108, 0.5));
 }
 
 .about-card h3 {
   font-family: 'Orbitron', sans-serif;
-  font-size: 1.8rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 1rem;
-  position: relative;
-  z-index: 1;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: clamp(0.8rem, 1.5vw, 1rem);
+  font-weight: 700;
 }
 
 .about-card p {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
-  line-height: 1.8;
-  position: relative;
-  z-index: 1;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
 }
 
-/* Categories Section */
+/* ===================================
+   CATEGORIES SECTION
+   =================================== */
+
 .categories {
-  padding: 4rem 2rem;
-  background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
-  text-align: center;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(135deg, #0a0514 0%, #000000 100%);
 }
 
 .categories-grid {
-  max-width: 1400px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: clamp(1.5rem, 3vw, 2rem);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .category-card {
-  background: rgba(0, 0, 0, 0.8);
-  border: 3px solid;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
-  padding: 2rem 1.5rem;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
   text-decoration: none;
+  transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.75rem;
-  transition: all 0.4s ease;
+  justify-content: center;
+  min-height: clamp(250px, 30vw, 300px);
   position: relative;
   overflow: hidden;
-  width: 100%;
-  height: 290px !important;
-  box-sizing: border-box;
-}
-
-.category-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.category-card:hover::before {
-  opacity: 0.1;
-}
-
-.category-card.technical {
-  border-color: rgba(255, 68, 68, 0.4);
-  background: linear-gradient(135deg, rgba(255, 68, 68, 0.08) 0%, rgba(0, 0, 0, 0.9) 100%);
-  box-shadow: 0 0 30px rgba(255, 68, 68, 0.15);
-}
-
-.category-card.technical::before {
-  background: radial-gradient(circle, rgba(255, 68, 68, 0.15) 0%, transparent 70%);
-}
-
-.category-card.non-technical {
-  border-color: rgba(52, 152, 219, 0.4);
-  background: linear-gradient(135deg, rgba(52, 152, 219, 0.08) 0%, rgba(0, 0, 0, 0.9) 100%);
-  box-shadow: 0 0 30px rgba(52, 152, 219, 0.15);
-}
-
-.category-card.non-technical::before {
-  background: radial-gradient(circle, rgba(52, 152, 219, 0.15) 0%, transparent 70%);
-}
-
-.category-card.special {
-  border-color: rgba(46, 204, 113, 0.4);
-  background: linear-gradient(135deg, rgba(46, 204, 113, 0.08) 0%, rgba(0, 0, 0, 0.9) 100%);
-  box-shadow: 0 0 30px rgba(46, 204, 113, 0.15);
-}
-
-.category-card.special::before {
-  background: radial-gradient(circle, rgba(46, 204, 113, 0.15) 0%, transparent 70%);
-}
-
-.category-card.workshop {
-  border-color: rgba(255, 215, 0, 0.4);
-  background: linear-gradient(135deg, rgba(255, 215, 0, 0.08) 0%, rgba(0, 0, 0, 0.9) 100%);
-  box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
-  height: 290px !important;
-  min-height: 290px !important;
-  max-height: 290px !important;
-}
-
-.category-card.workshop::before {
-  background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
 }
 
 .category-card:hover {
-  transform: translateY(-15px) scale(1.05);
-}
-
-.category-card.technical:hover {
-  border-color: #ff4444;
-  box-shadow: 0 15px 50px rgba(255, 68, 68, 0.5), 0 0 50px rgba(255, 68, 68, 0.3);
-}
-
-.category-card.non-technical:hover {
-  border-color: #3498db;
-  box-shadow: 0 15px 50px rgba(52, 152, 219, 0.5), 0 0 50px rgba(52, 152, 219, 0.3);
-}
-
-.category-card.special:hover {
-  border-color: #2ecc71;
-  box-shadow: 0 15px 50px rgba(46, 204, 113, 0.5), 0 0 50px rgba(46, 204, 113, 0.3);
-}
-
-.category-card.workshop:hover {
-  border-color: #ffd700;
-  box-shadow: 0 15px 50px rgba(255, 215, 0, 0.5), 0 0 50px rgba(255, 215, 0, 0.3);
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(227, 27, 108, 0.5);
+  box-shadow: 0 15px 50px rgba(227, 27, 108, 0.3);
 }
 
 .category-symbol {
-  font-size: 5rem;
-  font-weight: 700;
-  transition: transform 0.4s ease;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.category-card.technical .category-symbol {
-  color: #ff4444;
-  text-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
-}
-
-.category-card.non-technical .category-symbol {
-  color: #3498db;
-  text-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
-}
-
-.category-card.special .category-symbol {
-  color: #2ecc71;
-  text-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
-}
-
-.category-card.workshop .category-symbol {
-  color: #ffd700;
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-}
-
-.category-card:hover .category-symbol {
-  transform: rotate(360deg) scale(1.2);
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: #E31B6C;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  filter: drop-shadow(0 0 25px rgba(227, 27, 108, 0.5));
 }
 
 .category-card h3 {
   font-family: 'Orbitron', sans-serif;
-  font-size: 1.8rem;
-  color: var(--text-primary);
-  z-index: 1;
-  margin: 0;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: clamp(0.5rem, 1vw, 0.8rem);
+  font-weight: 700;
 }
 
 .category-card p {
-  color: var(--text-secondary);
-  font-size: 1.15rem;
-  z-index: 1;
-  margin: 0;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: clamp(0.8rem, 1.5vw, 1rem);
 }
 
 .category-badge {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 0.5rem 1.25rem;
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  color: #E31B6C;
+  background: rgba(227, 27, 108, 0.1);
+  padding: clamp(0.3rem, 0.6vw, 0.4rem) clamp(0.8rem, 1.5vw, 1rem);
   border-radius: 20px;
   text-transform: uppercase;
   letter-spacing: 1px;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
 }
 
-.category-card.technical .category-badge {
-  background: rgba(255, 68, 68, 0.15);
-  color: #ff4444;
-  border: 1px solid rgba(255, 68, 68, 0.3);
-}
+/* ===================================
+   CTA SECTION
+   =================================== */
 
-.category-card.non-technical .category-badge {
-  background: rgba(52, 152, 219, 0.15);
-  color: #3498db;
-  border: 1px solid rgba(52, 152, 219, 0.3);
-}
-
-.category-card.special .category-badge {
-  background: rgba(46, 204, 113, 0.15);
-  color: #2ecc71;
-  border: 1px solid rgba(46, 204, 113, 0.3);
-}
-
-.category-card.workshop .category-badge {
-  background: rgba(255, 215, 0, 0.15);
-  color: #ffd700;
-  border: 1px solid rgba(255, 215, 0, 0.3);
-}
-
-/* CTA Section */
 .cta {
-  padding: 5rem 2rem;
-  background: linear-gradient(135deg, #0a0a0a 0%, #1a0a14 50%, #0a0a0a 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.cta::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at center, rgba(227, 27, 108, 0.1) 0%, transparent 70%);
-  animation: pulse-cta 5s ease-in-out infinite;
-}
-
-@keyframes pulse-cta {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+  padding: clamp(4rem, 8vw, 6rem) clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(135deg, #000000 0%, #1a0a14 100%);
+  text-align: center;
 }
 
 .cta-content {
-  max-width: 1000px;
+  max-width: 900px;
   margin: 0 auto;
-  text-align: center;
-  position: relative;
-  z-index: 1;
 }
 
 .cta-symbol {
-  font-size: 5rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 1.5rem;
-  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.4));
-  animation: float-symbol 3s ease-in-out infinite;
-}
-
-@keyframes float-symbol {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: #E31B6C;
+  margin-bottom: clamp(1rem, 2vw, 2rem);
+  filter: drop-shadow(0 0 30px rgba(227, 27, 108, 0.5));
 }
 
 .cta-content h2 {
   font-family: 'Orbitron', sans-serif;
-  font-size: 3.5rem;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 700;
 }
 
 .cta-text {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1.3rem;
-  color: rgba(255, 255, 255, 0.8);
-  line-height: 1.8;
-  margin-bottom: 2rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  margin-bottom: clamp(2rem, 3vw, 3rem);
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
@@ -867,8 +610,8 @@
 .cta-stats {
   display: flex;
   justify-content: center;
-  gap: 2rem;
-  margin-bottom: 2.5rem;
+  gap: clamp(2rem, 4vw, 4rem);
+  margin: clamp(2rem, 3vw, 3rem) 0;
   flex-wrap: wrap;
 }
 
@@ -876,1234 +619,267 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 15px;
-  min-width: 150px;
-  transition: all 0.3s ease;
-}
-
-.stat-box:hover {
-  transform: translateY(-10px);
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.2);
 }
 
 .stat-number {
   font-family: 'Orbitron', sans-serif;
-  font-size: 4rem;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #E31B6C;
   font-weight: 900;
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
   line-height: 1;
-  margin-bottom: 0.5rem;
 }
 
 .stat-label {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
   color: rgba(255, 255, 255, 0.7);
   text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 600;
+  letter-spacing: 1px;
+  margin-top: clamp(0.3rem, 0.5vw, 0.5rem);
 }
 
 .cta-actions {
   display: flex;
-  gap: 2rem;
+  gap: clamp(1rem, 2vw, 2rem);
   justify-content: center;
-  margin-bottom: 2rem;
+  margin: clamp(2rem, 3vw, 3rem) 0;
   flex-wrap: wrap;
-}
-
-.btn-cta-primary,
-.btn-cta-secondary {
-  padding: 1.5rem 4rem;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  text-decoration: none;
-  border-radius: 10px;
-  transition: all 0.4s ease;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  display: inline-block;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-
-.btn-cta-primary {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
-  border: 2px solid rgba(255, 255, 255, 0.5);
-}
-
-.btn-cta-primary:hover {
-  transform: translateY(-5px) scale(1.05);
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 
-    0 10px 30px rgba(255, 255, 255, 0.3),
-    0 0 40px rgba(255, 255, 255, 0.2);
-}
-
-.btn-cta-secondary {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.9);
-  border: 2px solid rgba(255, 255, 255, 0.5);
-}
-
-.btn-cta-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  border-color: rgba(255, 255, 255, 0.8);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.3);
 }
 
 .cta-warning {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: 600;
-  margin-top: 2rem;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: #FFC107;
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: 0.5px;
 }
 
-/* Organizers Section */
+/* ===================================
+   ORGANIZERS SECTION
+   =================================== */
+
 .organizers {
-  padding: 4rem 2rem;
-  background: linear-gradient(180deg, #1a0a14 0%, #000000 100%);
-  text-align: center;
-}
-
-.organizers .section-title {
-  text-align: center;
-  margin: 0 auto 2rem auto;
-  display: block;
-  width: 100%;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem);
+  background: linear-gradient(135deg, #0a0514 0%, #000000 100%);
 }
 
 .organizer-grid {
-  max-width: 1400px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: clamp(2rem, 4vw, 3rem);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .organizer-card {
-  background: linear-gradient(145deg, rgba(0, 0, 0, 0.8), rgba(26, 26, 26, 0.6));
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
-  padding: 2rem 2rem;
+  padding: clamp(2rem, 4vw, 3rem);
   text-align: center;
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.organizer-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(255, 255, 255, 0.05);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.organizer-card:hover {
-  transform: translateY(-15px);
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 20px 60px rgba(255, 255, 255, 0.2);
-}
-
-.organizer-card:hover::before {
-  opacity: 1;
-}
-
-.organizer-icon {
-  font-size: 5rem;
-  margin-bottom: 1.5rem;
-  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
-  position: relative;
-  z-index: 1;
-}
-
-.organizer-img {
-  width: 120px;
-  height: 120px;
-  object-fit: contain;
-  border-radius: 10px;
   transition: all 0.3s ease;
 }
 
-.organizer-card:hover .organizer-img {
-  transform: scale(1.1);
-  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
+.organizer-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(227, 27, 108, 0.5);
+  box-shadow: 0 10px 40px rgba(227, 27, 108, 0.2);
+}
+
+.organizer-icon {
+  width: clamp(80px, 15vw, 120px);
+  height: clamp(80px, 15vw, 120px);
+  margin: 0 auto clamp(1.5rem, 2.5vw, 2rem) auto;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.organizer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .organizer-card h3 {
   font-family: 'Orbitron', sans-serif;
-  font-size: 1.5rem;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
   color: rgba(255, 255, 255, 0.95);
-  margin-bottom: 1.5rem;
-  text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-  position: relative;
-  z-index: 1;
-  line-height: 1.4;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .organizer-card p {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.8);
-  line-height: 1.8;
-  position: relative;
-  z-index: 1;
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  text-align: justify;
 }
 
-/* Responsive Design */
-
-/* Large Tablets and Small Desktops */
 /* ===================================
-   RESPONSIVE DESIGN - MEDIA QUERIES
+   RESPONSIVE MEDIA QUERIES
    =================================== */
 
-/* Large Desktop (1440px and below) */
-@media (max-width: 1440px) {
-  .hero {
-    padding: 3rem 2rem;
-  }
-
-  .college-name {
-    font-size: clamp(0.85rem, 1.8vw, 1rem);
-    margin-bottom: 1.8rem;
-  }
-
-  .title-main {
-    font-size: clamp(3rem, 7.5vw, 5.5rem);
-  }
-
-  .title-year {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-  }
-
-  .hero-countdown .countdown-box {
-    width: clamp(75px, 11vw, 100px);
-  }
-}
-
-/* Desktop (1200px and below) */
-@media (max-width: 1200px) {
-  .hero {
-    padding: 2.5rem 1.5rem;
-  }
-
-  .college-name {
-    font-size: clamp(0.8rem, 1.8vw, 0.95rem);
-    margin-bottom: 1.6rem;
-  }
-
-  .title-main {
-    font-size: clamp(2.8rem, 7vw, 5rem);
-  }
-
-  .title-year {
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
-  }
-
-  .hero-subtitle {
-    font-size: clamp(1.1rem, 2.8vw, 1.6rem);
-  }
-
-  .hero-countdown .countdown-box {
-    width: clamp(70px, 11vw, 90px);
-  }
-
-  .hero-date-card {
-    padding: 0.9rem 2.2rem;
-  }
-}
-
-/* Tablet and Large Phones (1024px and below) */
-@media (max-width: 1024px) {
-  .hero {
-    padding: 2.5rem 1.5rem;
-  }
-
-  .college-name {
-    font-size: clamp(0.75rem, 2vw, 0.9rem);
-    margin-bottom: 1.5rem;
-  }
-
-  .title-main {
-    font-size: clamp(2.5rem, 7vw, 4.5rem);
-  }
-
-  .title-year {
-    font-size: clamp(1.8rem, 4.5vw, 3rem);
-  }
-
-  .hero-title {
-    gap: clamp(0.6rem, 1.5vw, 1rem);
-  }
-
-  .hero-subtitle {
-    font-size: clamp(1rem, 2.5vw, 1.4rem);
-    margin-bottom: 1.3rem;
-  }
-
-  .hero-countdown {
-    gap: clamp(1.2rem, 2.5vw, 2rem);
-    margin: 1.8rem auto;
-  }
-
-  .hero-countdown .countdown-box {
-    width: clamp(65px, 12vw, 85px);
-  }
-
-  .hero-countdown .countdown-number {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-  }
-
-  .hero-countdown .countdown-label {
-    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
-  }
-
-  .hero-tagline {
-    font-size: clamp(1rem, 2.2vw, 1.4rem);
-    margin: 1.8rem 0;
-  }
-
-  .hero-actions {
-    gap: 1.5rem;
-  }
-
-  .btn-register-large {
-    font-size: 1rem;
-    padding: 0.9rem 2rem;
-  }
-
-
-  .section-title {
-    font-size: 3rem;
-  }
-
-  .about, .categories, .organizers {
-    padding: 3.5rem 1.5rem;
-  }
-
-  .cta {
-    padding: 4.5rem 1.5rem;
-  }
-
-  .categories-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-
-  .cta-symbol {
-    font-size: 4.5rem;
-  }
-
-  .cta-content h2 {
-    font-size: 3rem;
-  }
-}
-
-/* Small Tablets and Large Phones */
-/* Large Phones (640px and below) */
-@media (max-width: 640px) {
-  .hero {
-    padding: 2rem 1rem;
-  }
-
-  .college-name {
-    font-size: clamp(0.7rem, 3vw, 0.8rem);
-    margin-bottom: 1.2rem;
-  }
-
-  .title-main {
-    font-size: clamp(2rem, 9vw, 3.5rem);
-    letter-spacing: 0.3rem;
-  }
-
-  .title-year {
-    font-size: clamp(1.3rem, 6vw, 2.2rem);
-    letter-spacing: 0.2rem;
-  }
-
-  .hero-title {
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .hero-subtitle {
-    font-size: clamp(0.85rem, 3vw, 1.1rem);
-    margin-bottom: 0.8rem;
-    letter-spacing: 1px;
-  }
-
-  .hero-details {
-    gap: 1rem;
-  }
-
-  .hero-date-card {
-    padding: 0.7rem 1.5rem;
-    gap: 1rem;
-    margin: 1.2rem auto;
-    border: 2px solid rgba(255, 255, 255, 0.5);
-  }
-
-  .date-value {
-    font-size: clamp(0.9rem, 3vw, 1.15rem);
-    letter-spacing: 1px;
-  }
-
-  .hero-countdown {
-    gap: clamp(0.8rem, 3vw, 1.2rem);
-    margin: 1.2rem auto;
-  }
-
-  .hero-countdown .countdown-box {
-    width: clamp(50px, 16vw, 65px);
-    border: 2px solid rgba(255, 255, 255, 0.5);
-  }
-
-  .hero-countdown .countdown-number {
-    font-size: clamp(1.3rem, 5vw, 1.8rem);
-  }
-
-  .hero-countdown .countdown-label {
-    font-size: clamp(0.6rem, 2.2vw, 0.75rem);
-    margin-top: 0.15rem;
-  }
-
-  .hero-tagline {
-    font-size: clamp(0.85rem, 2.5vw, 1.05rem);
-    margin: 1.2rem 0;
-    letter-spacing: 1px;
-  }
-
-  .hero-actions {
-    gap: 1rem;
-    margin-top: 1.2rem;
-  }
-
-  .btn-register-large {
-    font-size: 0.85rem;
-    padding: 0.75rem 1.5rem;
-    letter-spacing: 1px;
-  }
-
-
-  .about, .categories, .organizers {
-    padding: 3.25rem 1.25rem;
-  }
-
-  .cta {
-    padding: 4.25rem 1.25rem;
-  }
-
-  .section-title {
-    font-size: 2.5rem;
-  }
-
-  .section-subtitle {
-    font-size: 1.15rem;
-  }
-
-  .about-grid {
-    gap: 1.75rem;
-  }
-
-  .categories-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .category-card {
-    height: 280px !important;
-  }
-
-  .organizer-grid {
-    gap: 1.75rem;
-  }
-
-  .cta-stats {
-    gap: 1.75rem;
-  }
-}
-
-/* Tablets (768px and below) */
-@media (max-width: 768px) {
-  .hero {
-    padding: 2.5rem 1.2rem;
-    height: auto;
-    min-height: 100vh;
-  }
-
-  .college-name {
-    font-size: clamp(0.75rem, 2.5vw, 0.85rem);
-    margin-bottom: 1.3rem;
-    padding: 0 0.5rem;
-  }
-
-  .title-main {
-    font-size: clamp(2.2rem, 8vw, 4rem);
-  }
-
-  .title-year {
-    font-size: clamp(1.5rem, 5vw, 2.5rem);
-  }
-
-  .hero-title {
-    gap: clamp(0.5rem, 1.2vw, 0.8rem);
-    margin-bottom: 1.2rem;
-  }
-
-  .hero-subtitle {
-    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
-    margin-bottom: 1rem;
-  }
-
-  .hero-details {
-    gap: 1.2rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .hero-date-card {
-    padding: 0.8rem 1.8rem;
-    gap: 1.2rem;
-    margin: 1.5rem auto;
-  }
-
-  .date-value {
-    font-size: clamp(1rem, 2.5vw, 1.3rem);
-  }
-
-  .hero-countdown {
-    gap: clamp(0.8rem, 2.2vw, 1.5rem);
-    margin: 1.5rem auto;
-  }
-
-  .hero-countdown .countdown-box {
-    width: clamp(55px, 14vw, 70px);
-    border: 3px solid rgba(255, 255, 255, 0.5);
-  }
-
-  .hero-countdown .countdown-number {
-    font-size: clamp(1.5rem, 4.2vw, 2.2rem);
-  }
-
-  .hero-countdown .countdown-label {
-    font-size: clamp(0.65rem, 1.8vw, 0.8rem);
-    margin-top: 0.2rem;
-  }
-
-  .hero-tagline {
-    font-size: clamp(0.9rem, 2.3vw, 1.2rem);
-    margin: 1.5rem 0;
-  }
-
-  .hero-actions {
-    gap: 1.2rem;
-    margin-top: 1.5rem;
-  }
-
-  .btn-register-large {
-    font-size: 0.95rem;
-    padding: 0.85rem 1.8rem;
-  }
-
-  .section-title {
-    font-size: 2.8rem;
-  }
-
-  .about, .categories, .organizers {
-    padding: 3rem 1.2rem;
-  }
-}
-
-/* Large Phones (640px and below) */
-@media (max-width: 640px) {
-  .hero {
-    padding: 0.4rem 0.8rem;
-  }
-
-  .college-name {
-    font-size: clamp(0.6rem, 3vw, 0.7rem);
-    margin: 0.5rem auto 0.4rem auto;
-  }
-
-  .hero-countdown {
-    gap: 1.5rem;
-    margin: 2rem auto;
-  }
-
-  .hero-countdown .countdown-box {
-    width: 70px;
-    height: 70px;
-    border-width: 3px;
-  }
-
-  .hero-countdown .countdown-number {
-    font-size: 1.8rem;
-  }
-
-  .hero-countdown .countdown-label {
-    font-size: 0.65rem;
-  }
-
-  .hero-tagline {
-    font-size: 1.1rem;
-    margin: 1.5rem 0;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .btn-hero-primary,
-  .btn-hero-secondary {
-    width: 100%;
-    max-width: 280px;
-    padding: 0.9rem 2rem;
-    font-size: 0.95rem;
-  }
-
-  .location-city {
-    font-size: 1rem;
-    padding: 0 1rem;
-  }
-
-  .hero-actions {
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .btn-primary,
-  .btn-secondary {
-    width: 100%;
-    max-width: 280px;
-  }
-
-  .countdown-timer {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    grid-template-rows: auto auto;
-    gap: 1rem;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  .countdown-box:nth-child(1) {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .countdown-separator:nth-child(2) {
-    grid-column: 2;
-    grid-row: 1;
-    display: flex;
-    align-items: center;
-  }
-
-  .countdown-box:nth-child(3) {
-    grid-column: 3;
-    grid-row: 1;
-  }
-
-  .countdown-separator:nth-child(4) {
-    display: none;
-  }
-
-  .countdown-box:nth-child(5) {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .countdown-separator:nth-child(6) {
-    grid-column: 2;
-    grid-row: 2;
-    display: flex;
-    align-items: center;
-  }
-
-  .countdown-box:nth-child(7) {
-    grid-column: 3;
-    grid-row: 2;
-  }
-
-  .countdown-box {
-    padding: 1.2rem 1rem;
-    min-width: auto;
-    width: 100%;
-  }
-
-  .countdown-number {
-    font-size: 2rem;
-  }
-
-  .countdown-label {
-    font-size: 0.85rem;
-  }
-
-  .countdown-separator {
-    font-size: 1.8rem;
-  }
-
-  .section-title {
-    font-size: 2.2rem;
-    letter-spacing: 1px;
-    margin-bottom: 1.5rem;
-  }
-  
-  .section-subtitle {
-    font-size: 1.05rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .about, .categories, .organizers {
-    padding: 3rem 1rem;
-  }
-
-  .cta {
-    padding: 4rem 1rem;
-  }
-
-  .about-grid,
-  .categories-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .about-grid {
-    margin-top: 1.5rem;
-  }
-
-  .organizer-grid {
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-  }
-
-  .category-card {
-    padding: 1.75rem 1.5rem;
-    height: 270px !important;
-  }
-
-  .category-symbol {
-    font-size: 4rem;
-  }
-
-  .cta-symbol {
-    font-size: 4rem;
-  }
-
-  .cta-content h2 {
-    font-size: 2.2rem;
-  }
-
-  .cta-text {
-    font-size: 1.05rem;
-    line-height: 1.6;
-  }
-
-  .cta-stats {
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .stat-box {
-    padding: 1.25rem;
-  }
-
-  .cta-actions {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .btn-cta-primary,
-  .btn-cta-secondary {
-    width: 100%;
-    max-width: 300px;
-  }
-
-  .about, .categories, .organizers {
-    padding: 3rem 1rem;
-  }
-
-  .section-title {
-    font-size: 2.3rem;
-  }
-
-  .categories-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-}
-
-/* Small Phones (480px and below) */
+/* Extra Small Devices (320px - 480px) */
 @media (max-width: 480px) {
   .hero {
-    padding: 2rem 1rem;
-    height: auto;
-    min-height: 100vh;
+    padding: 1.5rem 0.8rem;
   }
-
-  .college-name {
-    font-size: 0.7rem;
-    margin-bottom: 1rem;
-    letter-spacing: 2px;
-  }
-
-  .title-main {
-    font-size: clamp(1.8rem, 11vw, 3rem);
-    letter-spacing: 0.2rem;
-  }
-
-  .title-year {
-    font-size: clamp(1.2rem, 7vw, 2rem);
-    letter-spacing: 0.15rem;
-  }
-
-  .hero-title {
-    gap: 0.4rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .hero-subtitle {
-    font-size: 0.75rem;
-    margin-bottom: 0.7rem;
-    letter-spacing: 0.5px;
-  }
-
-  .hero-details {
-    gap: 0.8rem;
-  }
-
-  .hero-date-card {
-    padding: 0.6rem 1.2rem;
-    gap: 0.8rem;
-    margin: 1rem auto;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-  }
-
-  .date-value {
-    font-size: 0.85rem;
-    letter-spacing: 0.5px;
-  }
-
-  .hero-countdown {
-    gap: 0.6rem;
-    margin: 1rem auto;
-  }
-
-  .hero-countdown .countdown-box {
-    width: 45px;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-  }
-
-  .hero-countdown .countdown-number {
-    font-size: 1.2rem;
-  }
-
-  .hero-countdown .countdown-label {
-    font-size: 0.55rem;
-    margin-top: 0.1rem;
-  }
-
-  .hero-tagline {
-    font-size: 0.75rem;
-    margin: 1rem 0;
-    letter-spacing: 0.5px;
-  }
-
-  .hero-actions {
-    gap: 0.8rem;
-    margin-top: 1rem;
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .btn-register-large {
-    font-size: 0.8rem;
-    padding: 0.7rem 1.4rem;
-    width: 100%;
-    max-width: 240px;
-  }
-  }
-
-  .about, .categories, .organizers {
-    padding: 2.5rem 0.75rem;
-  }
-
-  .cta {
-    padding: 3.5rem 0.75rem;
-  }
-
+  
   .college-name {
     font-size: 0.65rem;
-    padding: 0 1rem;
-    line-height: 1.6;
-    margin-bottom: 1rem;
+    padding: 0 0.5rem;
   }
-
+  
   .title-main {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
+    letter-spacing: 0.15rem;
   }
-
+  
   .title-year {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
-
-  .hero-subtitle {
-    font-size: 0.95rem;
-    padding: 0 1rem;
-  }
-
+  
   .hero-date-card {
-    /* Simplify for mobile - remove complex clip-path */
-    clip-path: none;
-    border-radius: 12px;
-    padding: 0.8rem 1.2rem;
-    gap: 0.5rem;
-    margin: 1rem auto;
-    max-width: 85%;
-    min-width: 280px;
-    border: 2px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    padding: 0.6rem 1.2rem;
+    min-width: 90%;
   }
-
-  .date-shape-left,
-  .date-shape-right {
-    /* Hide decorative shapes on mobile to save space */
-    display: none;
-  }
-
-  .date-label {
-    font-size: 0.7rem;
-  }
-
+  
   .date-value {
-    font-size: 1.1rem;
-  }
-
-  .hero-countdown {
-    gap: 1rem;
-    margin: 1.5rem auto;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .hero-countdown .countdown-box {
-    width: 60px;
-    height: 60px;
-    border-width: 2px;
-  }
-
-  .hero-countdown .countdown-number {
-    font-size: 1.5rem;
-  }
-
-  .hero-countdown .countdown-label {
-    font-size: 0.6rem;
-  }
-
-  .hero-tagline {
-    font-size: 0.95rem;
-    margin: 1rem 0;
-    padding: 0 1rem;
-  }
-
-  .hero-actions {
-    gap: 0.8rem;
-    padding: 0 1rem;
-  }
-
-  .btn-hero-primary,
-  .btn-hero-secondary {
-    width: 100%;
-    max-width: 250px;
-    padding: 0.8rem 1.5rem;
     font-size: 0.85rem;
   }
-
-  .date-shape-top,
-  .date-shape-bottom {
-    font-size: 1.5rem;
-  }
-
-  .date-shape-bottom {
-    order: 3;
-  }
-
-  .date-content {
-    order: 2;
-  }
-
-  .location-city {
-    font-size: 0.9rem;
-    padding: 0 1.5rem;
-  }
-
-  .countdown-timer {
-    max-width: 320px;
-    gap: 0.75rem;
-  }
-
-
-  .countdown-box {
-    padding: 1rem 0.75rem;
-  }
-
-  .countdown-number {
-    font-size: 1.8rem;
-  }
-
-  .countdown-label {
-    font-size: 0.75rem;
-  }
-
-  .countdown-separator {
-    font-size: 1.5rem;
-  }
-
-  .hero-dates,
-  .hero-location {
-    font-size: 1rem;
-  }
-
-  .category-card {
-    padding: 1.5rem 1.25rem;
-    gap: 0.75rem;
-    height: 260px !important;
-  }
-
-  .category-symbol {
-    font-size: 3.5rem;
-  }
-
-  .category-card h3 {
-    font-size: 1.15rem;
-  }
-
-  .category-card p {
-    font-size: 0.9rem;
-  }
-
-  .category-badge {
-    font-size: 0.75rem;
-    padding: 0.3rem 0.8rem;
+  
+  .hero-countdown {
+    gap: 0.6rem;
   }
   
-  .section-title {
-    font-size: 1.9rem;
-    letter-spacing: 0.5px;
-    margin-bottom: 1.25rem;
+  .hero-countdown .countdown-box {
+    width: 55px;
+    height: 55px;
+    border-width: 2px;
   }
   
-  .section-subtitle {
-    font-size: 0.95rem;
-    margin-bottom: 1.25rem;
+  .hero-countdown .countdown-number {
+    font-size: 1.4rem;
   }
-
+  
+  .hero-countdown .countdown-label {
+    font-size: 0.5rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .btn-register-large {
+    width: 100%;
+    max-width: 260px;
+  }
+  
+  .about-grid,
+  .categories-grid,
   .organizer-grid {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 1.2rem;
   }
+  
+  .category-card {
+    min-height: 220px;
+  }
+}
 
-  .organizer-card {
-    padding: 2rem 1.5rem;
+/* Small Devices (481px - 640px) */
+@media (min-width: 481px) and (max-width: 640px) {
+  .hero-countdown .countdown-box {
+    width: 65px;
+    height: 65px;
   }
+  
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
-  .organizer-icon {
-    font-size: 3.5rem;
-    margin-bottom: 1rem;
+/* Medium Devices (641px - 768px) */
+@media (min-width: 641px) and (max-width: 768px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-
-  .organizer-img {
-    width: 90px;
-    height: 90px;
-  }
-
-  .organizer-card h3 {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-  }
-
-  .organizer-card p {
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-  .section-title {
-    font-size: 2rem;
-  }
-
-  .about, .categories, .organizers {
-    padding: 2.5rem 0.75rem;
-  }
-
-  .organizer-grid {
-    gap: 1.5rem;
-    padding: 0;
-  }
-
-  .organizer-card {
-    padding: 1.75rem 1.25rem;
-  }
-
-  .organizer-icon {
-    font-size: 3.25rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .organizer-img {
+  
+  .hero-countdown .countdown-box {
     width: 75px;
     height: 75px;
   }
+}
 
-  .organizer-card h3 {
-    font-size: 1.15rem;
-    line-height: 1.3;
-    margin-bottom: 0.9rem;
+/* Large Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-
-  .organizer-card p {
-    font-size: 0.9rem;
-    line-height: 1.55;
-  }
-
-  .cta-symbol {
-    font-size: 3.5rem;
-  }
-
-  .cta-content h2 {
-    font-size: 1.9rem;
-  }
-
-  .stat-number {
-    font-size: 3rem;
+  
+  .about-grid,
+  .organizer-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Maintenance Button Styles */
-.maintenance-btn {
-  position: relative;
-  background: linear-gradient(135deg, #ff6b9d 0%, #ff8a9b 50%, #4ecdc4 100%) !important;
-  color: #fff !important;
-  border: 2px solid #ff6b9d !important;
-  box-shadow: 0 0 20px rgba(255, 107, 157, 0.4) !important;
-  animation: maintenance-glow 2s ease-in-out infinite alternate;
-}
-
-.maintenance-btn:hover {
-  background: linear-gradient(135deg, #4ecdc4 0%, #ffe66d 50%, #ff6b9d 100%) !important;
-  border-color: #4ecdc4 !important;
-  transform: translateY(-8px) !important;
-  box-shadow: 0 15px 30px rgba(78, 205, 196, 0.4) !important;
-}
-
-.maintenance-btn::before {
-  content: "🔧";
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  background: #ffe66d;
-  color: #000;
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  animation: maintenance-pulse 1.5s infinite;
-}
-
-@keyframes maintenance-glow {
-  0% { 
-    box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+/* Desktop (1025px and up) */
+@media (min-width: 1025px) {
+  .categories-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
-  50% { 
-    box-shadow: 0 0 30px rgba(255, 107, 157, 0.6);
+  
+  .about-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
-  100% { 
-    box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+  
+  .organizer-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* Extra Small Mobile Devices (320px and below) */
-@media (max-width: 320px) {
-  .hero-date-card {
-    /* Ultra compact for very small screens */
-    padding: 0.6rem 1rem;
-    gap: 0.3rem;
-    margin: 0.8rem auto;
-    max-width: 95%;
-    min-width: auto;
-    font-size: 0.9rem;
-  }
-
-  .date-value {
-    font-size: 1rem !important;
-    letter-spacing: 1px;
-  }
-
-  .date-shape-left,
-  .date-shape-right {
-    display: none;
+/* Ultra-wide Screens (1920px and up) */
+@media (min-width: 1920px) {
+  .hero-content,
+  .about-grid,
+  .categories-grid,
+  .organizer-grid,
+  .cta-content {
+    max-width: 1400px;
   }
 }
 
-@keyframes maintenance-glow {
-  0% { 
-    box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
-  }
-  50% { 
-    box-shadow: 0 0 30px rgba(255, 107, 157, 0.6);
-  }
-  100% { 
-    box-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
-  }
+/* ===================================
+   UTILITY CLASSES
+   =================================== */
+
+.text-center {
+  text-align: center;
 }
 
-/* Extra Small Mobile Devices (320px and below) */
-@media (max-width: 320px) {
-  .hero-date-card {
-    /* Ultra compact for very small screens */
-    padding: 0.6rem 1rem;
-    gap: 0.3rem;
-    margin: 0.8rem auto;
-    max-width: 95%;
-    min-width: auto;
-    font-size: 0.9rem;
-  }
-
-  .date-value {
-    font-size: 1rem !important;
-    letter-spacing: 1px;
-  }
-
-  .date-shape-left,
-  .date-shape-right {
-    display: none;
-  }
+.w-full {
+  width: 100%;
 }
 
-@keyframes maintenance-pulse {
-  0%, 100% { 
-    transform: scale(1);
-  }
-  50% { 
-    transform: scale(1.2);
-  }
+.max-w-full {
+  max-width: 100%;
+}
+
+/* Ensure images don't overflow */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent horizontal scroll */
+body {
+  overflow-x: hidden;
 }

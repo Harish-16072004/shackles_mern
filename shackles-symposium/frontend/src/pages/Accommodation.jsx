@@ -1,198 +1,172 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import '../styles/Accommodation.css';
 
 const Accommodation = () => {
-  const [needsAccommodation, setNeedsAccommodation] = useState(false);
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    checkInDate: '',
+    checkOutDate: '',
+    gender: '',
+    agreedToRules: false
+  });
+
+  const handleDateChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleGenderChange = (e) => {
+    setFormData({
+      ...formData,
+      gender: e.target.value
+    });
+  };
+
+  const handleCheckboxChange = (e) => {
+    setFormData({
+      ...formData,
+      agreedToRules: e.target.checked
+    });
+  };
+
+  const handleRegister = () => {
+    if (!formData.checkInDate || !formData.checkOutDate || !formData.gender) {
+      alert('Please fill all the fields');
+      return;
+    }
+
+    if (!formData.agreedToRules) {
+      alert('Please accept the accommodation rules');
+      return;
+    }
+
+    // Store accommodation data in session storage to pass to registration
+    sessionStorage.setItem('accommodationData', JSON.stringify({
+      needsAccommodation: true,
+      checkInDate: formData.checkInDate,
+      checkOutDate: formData.checkOutDate,
+      gender: formData.gender
+    }));
+
+    // Navigate to registration page
+    navigate('/register');
+  };
 
   return (
     <div className="accommodation">
       <section className="accommodation-hero">
-        <h1 className="accommodation-title">Accommodation</h1>
-        <p className="accommodation-subtitle">Comfortable Stay for Outstation Participants</p>
+        <h1 className="accommodation-title">ACCOMMODATION</h1>
       </section>
 
-      <section className="accommodation-info">
-        <div className="info-container">
-          <div className="info-content">
-            <h2>Stay with Us</h2>
-            <p className="info-desc">
-              We provide comfortable and secure accommodation facilities for outstation participants 
-              attending SHACKLES 2025. Our accommodation is located near the college campus, 
-              ensuring easy access to all event venues.
-            </p>
-
-            <div className="facility-highlights">
-              <div className="highlight-card">
-                <span className="highlight-icon">🏠</span>
-                <h3>Comfortable Rooms</h3>
-                <p>Separate arrangements for male and female participants</p>
-              </div>
-              <div className="highlight-card">
-                <span className="highlight-icon">🛏️</span>
-                <h3>Clean Facilities</h3>
-                <p>Well-maintained rooms with basic amenities</p>
-              </div>
-              <div className="highlight-card">
-                <span className="highlight-icon">🔒</span>
-                <h3>Secure Environment</h3>
-                <p>24/7 security and supervision</p>
-              </div>
-              <div className="highlight-card">
-                <span className="highlight-icon">🍽️</span>
-                <h3>Meals Included</h3>
-                <p>Breakfast and dinner provided</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="accommodation-details">
-        <div className="details-container">
-          <div className="details-card">
-            <h2>Accommodation Details</h2>
-            
-            <div className="detail-item">
-              <div className="detail-label">
-                <span className="detail-icon">📅</span>
-                <strong>Check-in:</strong>
-              </div>
-              <p>October 22, 2025 (Evening) - 4:00 PM onwards</p>
-            </div>
-
-            <div className="detail-item">
-              <div className="detail-label">
-                <span className="detail-icon">📅</span>
-                <strong>Check-out:</strong>
-              </div>
-              <p>October 24, 2025 (Evening) - 6:00 PM</p>
-            </div>
-
-            <div className="detail-item">
-              <div className="detail-label">
-                <span className="detail-icon">💰</span>
-                <strong>Cost:</strong>
-              </div>
-              <p>₹300 per person (2 nights, 3 days)</p>
-            </div>
-
-            <div className="detail-item">
-              <div className="detail-label">
-                <span className="detail-icon">📍</span>
-                <strong>Location:</strong>
-              </div>
-              <p>Near ACGCET Campus, Karaikudi</p>
-            </div>
-
-            <div className="detail-item">
-              <div className="detail-label">
-                <span className="detail-icon">🍽️</span>
-                <strong>Meals Provided:</strong>
-              </div>
-              <p>Dinner (Oct 22), Breakfast & Lunch (Oct 23), Breakfast & Lunch (Oct 24)</p>
-            </div>
-          </div>
-
-          <div className="amenities-card">
-            <h2>Amenities Provided</h2>
-            <ul className="amenities-list">
-              <li>
-                <span className="check-icon">✓</span>
-                <span>Bedding (Mattress, Pillow, Bedsheet)</span>
-              </li>
-              <li>
-                <span className="check-icon">✓</span>
-                <span>Clean washroom facilities</span>
-              </li>
-              <li>
-                <span className="check-icon">✓</span>
-                <span>Common area for relaxation</span>
-              </li>
-              <li>
-                <span className="check-icon">✓</span>
-                <span>24/7 Security</span>
-              </li>
-              <li>
-                <span className="check-icon">✓</span>
-                <span>Separate facilities for boys and girls</span>
-              </li>
-              <li>
-                <span className="check-icon">✓</span>
-                <span>WiFi connectivity (limited)</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="accommodation-rules">
+      <section className="accommodation-rules-section">
         <div className="rules-container">
-          <h2>Rules & Guidelines</h2>
-          <div className="rules-grid">
-            <div className="rule-card">
-              <span className="rule-number">1</span>
-              <p>Participants must carry valid ID proof (College ID/Aadhar Card)</p>
+          <h2 className="rules-heading">RULES</h2>
+          
+          <div className="rules-list">
+            <div className="rule-item">
+              <span className="rule-number">1.</span>
+              <p className="rule-text">
+                ALL ACCOMMODATION REQUESTS MUST BE MADE AT THE TIME OF GENERAL REGISTRATION.
+              </p>
             </div>
-            <div className="rule-card">
-              <span className="rule-number">2</span>
-              <p>Maintain cleanliness and discipline at all times</p>
+
+            <div className="rule-item">
+              <span className="rule-number">2.</span>
+              <p className="rule-text">
+                PARTICIPANTS ARE REQUIRED TO COMPLETE THE ONLINE REGISTRATION FORM TO AVAIL ACCOMMODATION FACILITIES.
+              </p>
             </div>
-            <div className="rule-card">
-              <span className="rule-number">3</span>
-              <p>Strictly follow check-in and check-out timings</p>
+
+            <div className="rule-item">
+              <span className="rule-number">3.</span>
+              <p className="rule-text">
+                ROOMS WILL BE ASSIGNED BY THE HOSPITALITY TEAM BASED ON AVAILABILITY.
+              </p>
             </div>
-            <div className="rule-card">
-              <span className="rule-number">4</span>
-              <p>No smoking, alcohol, or any prohibited substances</p>
+
+            <div className="rule-item">
+              <span className="rule-number">4.</span>
+              <p className="rule-text">
+                PARTICIPANTS ARE RESPONSIBLE FOR THE SAFETY OF THEIR PERSONAL BELONGINGS THROUGHOUT THEIR STAY.
+              </p>
             </div>
-            <div className="rule-card">
-              <span className="rule-number">5</span>
-              <p>Participants are responsible for their personal belongings</p>
+
+            <div className="rule-item">
+              <span className="rule-number">5.</span>
+              <p className="rule-text">
+                ACCOMMODATION WILL BE PROVIDED STRICTLY FOR THE NIGHTS OF OCTOBER 28 AND 29 ONLY. NO EXTENSIONS WILL BE PERMITTED.
+              </p>
             </div>
-            <div className="rule-card">
-              <span className="rule-number">6</span>
-              <p>Follow all instructions given by accommodation coordinators</p>
+
+            <div className="rule-item">
+              <span className="rule-number">6.</span>
+              <p className="rule-text">
+                PARTICIPANTS ATTENDING WORKSHOPS SCHEDULED ON OCTOBER 29 WILL BE ELIGIBLE FOR ACCOMMODATION ON THAT DATE.
+              </p>
+            </div>
+
+            <div className="rule-item">
+              <span className="rule-number">7.</span>
+              <p className="rule-text">
+                HOSTEL RULES AND TIMINGS MUST BE FOLLOWED WITHOUT EXCEPTION.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="accommodation-contact">
-        <div className="contact-container">
-          <h2>Accommodation Coordinators</h2>
-          <div className="coordinators-grid">
-            <div className="coordinator-card">
-              <div className="coordinator-icon">👨‍💼</div>
-              <h3>Boys Accommodation</h3>
-              <p className="coordinator-name">Vignesh</p>
-              <a href="tel:+919361428799" className="coordinator-phone">
-                <span className="phone-icon">📞</span>
-                +91 9361428799
-              </a>
-            </div>
-            <div className="coordinator-card">
-              <div className="coordinator-icon">👩‍💼</div>
-              <h3>Girls Accommodation</h3>
-              <p className="coordinator-name">Sharun</p>
-              <a href="tel:+919384583077" className="coordinator-phone">
-                <span className="phone-icon">📞</span>
-                +91 9384583077
-              </a>
-            </div>
+      <section className="accommodation-form-section">
+        <div className="form-container">
+          <div className="date-selection">
+            <button 
+              className={`date-btn ${formData.checkInDate === '2025-10-28' ? 'active' : ''}`}
+              onClick={() => setFormData({ ...formData, checkInDate: '2025-10-28' })}
+            >
+              OCT 28
+            </button>
+            <button 
+              className={`date-btn ${formData.checkOutDate === '2025-10-29' ? 'active' : ''}`}
+              onClick={() => setFormData({ ...formData, checkOutDate: '2025-10-29' })}
+            >
+              OCT 29
+            </button>
           </div>
-          <p className="contact-note">
-            For any queries regarding accommodation, please contact the coordinators above
-          </p>
-        </div>
-      </section>
 
-      <section className="accommodation-cta">
-        <h2>Need Accommodation?</h2>
-        <p>Indicate your requirement during registration</p>
-        <Link to="/register" className="btn-register-accommodation">
-          Register Now
-        </Link>
+          <div className="gender-selection">
+            <select 
+              className="gender-select"
+              value={formData.gender}
+              onChange={handleGenderChange}
+            >
+              <option value="">SELECT GENDER</option>
+              <option value="male">MALE</option>
+              <option value="female">FEMALE</option>
+            </select>
+          </div>
+
+          <div className="rules-checkbox">
+            <input 
+              type="checkbox" 
+              id="agreeRules"
+              checked={formData.agreedToRules}
+              onChange={handleCheckboxChange}
+            />
+            <label htmlFor="agreeRules">
+              I have read all the rules mentioned above
+            </label>
+          </div>
+
+          <button 
+            className="register-btn"
+            onClick={handleRegister}
+            disabled={!formData.agreedToRules || !formData.checkInDate || !formData.checkOutDate || !formData.gender}
+          >
+            REGISTER
+          </button>
+        </div>
       </section>
     </div>
   );

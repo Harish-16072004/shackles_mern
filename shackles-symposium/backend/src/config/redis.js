@@ -1,52 +1,69 @@
-const redis = require('redis');
-const { promisify } = require('util');
+const Redis = require('ioredis');
 
-let redisClient;
+/**
+ * Redis Client Configuration
+ * Handles connection to Redis for caching and session management
+ * Supports both local Redis and AWS ElastiCache
+ */
 
-const connectRedis = async () => {
+let redisClient = null;
+
+const createRedisClient = () => {
   try {
-    redisClient = redis.createClient({
+    const client = new Redis({
       host: process.env.REDIS_HOST || 'localhost',
       port: process.env.REDIS_PORT || 6379,
       password: process.env.REDIS_PASSWORD || undefined,
-      retry_strategy: (options) => {
-        if (options.error && options.error.code === 'ECONNREFUSED') {
-          return new Error('Redis server refused connection');
-        }
-        if (options.total_retry_time > 1000 * 60 * 60) {
-          return new Error('Redis retry time exhausted');
-        }
-        if (options.attempt > 10) {
-          return undefined;
-        }
-        return Math.min(options.attempt * 100, 3000);
-      }
+      retryStrategy: (times) => {
+        const delay = Math.min(times * 50, 2000);
+        return delay;
+      },
+      maxRetriesPerRequest: 3,
+      enableReadyCheck: true,
+      lazyConnect: false,
+      connectTimeout: 10000,
+      // AWS ElastiCache specific settings
+      tls: process.env.REDIS_TLS === 'true' ? {} : undefined,
+      showFriendlyErrorStack: process.env.NODE_ENV === 'development'
     });
 
-    redisClient.on('connect', () => {
-      console.log('✅ Redis connected successfully'.green);
+    // Event Listeners
+    client.on('connect', () => {
+      console.log('✅ Redis Client: Connecting...'.cyan);
     });
 
-    redisClient.on('error', (err) => {
-      console.error('❌ Redis error:', err.message.red);
+    client.on('ready', () => {
+      console.log('✅ Redis Client: Ready for commands'.green);
     });
 
-    redisClient.on('ready', () => {
-      console.log('✅ Redis is ready to use'.cyan);
+    client.on('error', (err) => {
+      console.error('❌ Redis Client Error:'.red, err.message);
     });
 
-    return redisClient;
+    client.on('close', () => {
+      console.log('⚠️  Redis Client: Connection closed'.yellow);
+    });
+
+    client.on('reconnecting', () => {
+      console.log('🔄 Redis Client: Reconnecting...'.yellow);
+    });
+
+    return client;
   } catch (error) {
-    console.error('❌ Redis connection error:', error.message.red);
+    console.error('❌ Failed to create Redis client:', error.message);
     return null;
   }
 };
 
-// Promisify Redis methods
-const getAsync = redisClient ? promisify(redisClient.get).bind(redisClient) : null;
-const setAsync = redisClient ? promisify(redisClient.set).bind(redisClient) : null;
-const delAsync = redisClient ? promisify(redisClient.del).bind(redisClient) : null;
-const keysAsync = redisClient ? promisify(redisClient.keys).bind(redisClient) : null;
+const connectRedis = async () => {
+  try {
+    redisClient = createRedisClient();
+    return redisClient;
+  } catch (error) {
+    console.error('❌ Redis connection error:', error.message);
+    return null;
+  }
+};
 
 // Cache helper functions
 const cache = {
@@ -98,12 +115,47 @@ const cache = {
   }
 };
 
+/**
+ * Get Redis Client Instance (Singleton)
+ */
+const getRedisClient = () => {
+  if (!redisClient) {
+    redisClient = createRedisClient();
+  }
+  return redisClient;
+};
+
+/**
+ * Close Redis Connection
+ */
+const closeRedisConnection = async () => {
+  if (redisClient) {
+    await redisClient.quit();
+    redisClient = null;
+    console.log('✅ Redis connection closed'.cyan);
+  }
+};
+
+/**
+ * Check if Redis is available
+ */
+const isRedisAvailable = async () => {
+  try {
+    const client = getRedisClient();
+    if (!client) return false;
+    
+    await client.ping();
+    return true;
+  } catch (error) {
+    console.error('Redis availability check failed:', error.message);
+    return false;
+  }
+};
+
 module.exports = {
   connectRedis,
-  redisClient,
-  cache,
-  getAsync,
-  setAsync,
-  delAsync,
-  keysAsync
+  getRedisClient,
+  closeRedisConnection,
+  isRedisAvailable,
+  redisClient: () => redisClient
 };

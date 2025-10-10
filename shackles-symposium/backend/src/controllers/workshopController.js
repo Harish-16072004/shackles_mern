@@ -1,5 +1,6 @@
 const Workshop = require('../models/Workshop');
 const Registration = require('../models/Registration');
+const cacheService = require('../services/cacheService');
 
 // @desc    Get all workshops
 // @route   GET /api/v1/workshops

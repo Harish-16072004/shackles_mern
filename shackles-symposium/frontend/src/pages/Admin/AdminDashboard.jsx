@@ -15,6 +15,9 @@ const AdminDashboard = () => {
     workshopOnly: 0,
     both: 0,
     kitsIssued: 0,
+    totalAccommodations: 0,
+    maleAccommodations: 0,
+    femaleAccommodations: 0,
     eventWiseRegistrations: [],
     recentRegistrations: []
   });
@@ -51,6 +54,23 @@ const AdminDashboard = () => {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       
+      // Fetch accommodation data
+      let accommodationStats = {
+        total: 0,
+        totalMale: 0,
+        totalFemale: 0
+      };
+      
+      try {
+        const accommodationsResponse = await axios.get(
+          `${import.meta.env.VITE_API_URL}/api/v1/accommodation/admin/stats`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        accommodationStats = accommodationsResponse.data.data || accommodationStats;
+      } catch (error) {
+        console.warn('Accommodation stats not available:', error.message);
+      }
+      
       const events = eventsResponse.data.data || eventsResponse.data.events || [];
       const workshops = workshopsResponse.data.data || workshopsResponse.data.workshops || [];
       const allRegistrations = registrationsResponse.data.data || [];
@@ -59,7 +79,8 @@ const AdminDashboard = () => {
         users: users.length,
         events: events.length,
         workshops: workshops.length,
-        registrations: allRegistrations.length
+        registrations: allRegistrations.length,
+        accommodations: accommodationStats.total
       });
       
       // Calculate stats from real data
@@ -122,6 +143,9 @@ const AdminDashboard = () => {
         workshopOnly,
         both,
         kitsIssued,
+        totalAccommodations: accommodationStats.total || 0,
+        maleAccommodations: accommodationStats.totalMale || 0,
+        femaleAccommodations: accommodationStats.totalFemale || 0,
         eventWiseRegistrations,
         recentRegistrations: recentUsers
       });
@@ -214,6 +238,41 @@ const AdminDashboard = () => {
           </div>
         </div>
 
+        {/* Accommodation Stats */}
+        <div className="stats-grid" style={{ marginTop: '20px' }}>
+          <div className="stat-card" style={{ borderLeft: '4px solid #9b59b6' }}>
+            <div className="stat-icon">🏠</div>
+            <div className="stat-content">
+              <h3 className="stat-label">Total Accommodations</h3>
+              <p className="stat-value">{stats.totalAccommodations}</p>
+            </div>
+          </div>
+
+          <div className="stat-card" style={{ borderLeft: '4px solid #3498db' }}>
+            <div className="stat-icon">👨</div>
+            <div className="stat-content">
+              <h3 className="stat-label">Male</h3>
+              <p className="stat-value">{stats.maleAccommodations}</p>
+            </div>
+          </div>
+
+          <div className="stat-card" style={{ borderLeft: '4px solid #e91e63' }}>
+            <div className="stat-icon">👩</div>
+            <div className="stat-content">
+              <h3 className="stat-label">Female</h3>
+              <p className="stat-value">{stats.femaleAccommodations}</p>
+            </div>
+          </div>
+
+          <div className="stat-card" style={{ borderLeft: '4px solid #ff9800' }}>
+            <div className="stat-icon">🛏️</div>
+            <div className="stat-content">
+              <h3 className="stat-label">Rooms Required</h3>
+              <p className="stat-value">~{Math.ceil(stats.totalAccommodations / 4)}</p>
+            </div>
+          </div>
+        </div>
+
         {/* Quick Actions */}
         <div className="quick-actions">
           <h2 className="section-title">Quick Actions</h2>
@@ -233,6 +292,10 @@ const AdminDashboard = () => {
             <Link to="/admin/payments" className="action-card">
               <span className="action-icon">💳</span>
               <span className="action-label">Verify Payments</span>
+            </Link>
+            <Link to="/admin/accommodations" className="action-card">
+              <span className="action-icon">🏠</span>
+              <span className="action-label">Accommodations</span>
             </Link>
             <Link to="/admin/scanner" className="action-card">
               <span className="action-icon">📷</span>

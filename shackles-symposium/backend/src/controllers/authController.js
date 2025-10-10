@@ -2,6 +2,8 @@ const User = require('../models/User');
 const crypto = require('crypto');
 const { sendEmail } = require('../utils/emailService');
 const { uploadToS3 } = require('../middleware/upload');
+const sessionService = require('../services/sessionService');
+const cacheService = require('../services/cacheService');
 
 // @desc    Register user
 // @route   POST /api/v1/auth/register
@@ -178,6 +180,32 @@ exports.login = async (req, res, next) => {
     }
 
     console.log('✅ Login successful!');
+    
+    // Create session in Redis
+    try {
+      const token = user.getSignedJwtToken();
+      const sessionId = await sessionService.createSession({
+        _id: user._id,
+        email: user.email,
+        role: user.role,
+        name: user.name,
+        ipAddress: req.ip,
+        userAgent: req.get('user-agent')
+      }, token);
+      
+      // Attach session ID to response
+      res.cookie('sessionId', sessionId, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+      });
+      
+      console.log('✅ Session created:', sessionId);
+    } catch (sessionError) {
+      console.error('Session creation failed:', sessionError.message);
+      // Continue without session - JWT still works
+    }
+    
     sendTokenResponse(user, 200, res, 'Login successful');
   } catch (error) {
     console.error('❌ Login error:', error);
@@ -211,16 +239,41 @@ exports.getMe = async (req, res, next) => {
 // @route   POST /api/v1/auth/logout
 // @access  Private
 exports.logout = async (req, res, next) => {
-  res.cookie('token', 'none', {
-    expires: new Date(Date.now() + 10 * 1000),
-    httpOnly: true
-  });
+  try {
+    // Delete Redis session
+    const sessionId = req.cookies.sessionId;
+    if (sessionId) {
+      await sessionService.deleteSession(sessionId);
+      console.log('✅ Session deleted:', sessionId);
+    }
+    
+    // Clear user cache
+    if (req.user?.id) {
+      await cacheService.delete(`cache:user:${req.user.id}`);
+    }
+    
+    res.cookie('token', 'none', {
+      expires: new Date(Date.now() + 10 * 1000),
+      httpOnly: true
+    });
+    
+    res.cookie('sessionId', 'none', {
+      expires: new Date(Date.now() + 10 * 1000),
+      httpOnly: true
+    });
 
-  res.status(200).json({
-    success: true,
-    message: 'Logout successful',
-    data: {}
-  });
+    res.status(200).json({
+      success: true,
+      message: 'Logout successful',
+      data: {}
+    });
+  } catch (error) {
+    console.error('Logout error:', error);
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
 };
 
 // @desc    Update password

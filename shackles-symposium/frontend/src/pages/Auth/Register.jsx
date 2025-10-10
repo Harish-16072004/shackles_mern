@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import Loader from '../../components/common/Loader';
 import '../../styles/Register.css';
 import general from '../../assets/images/299_qr.webp';
 import workshop from '../../assets/images/199_qr.webp';
-import both from '../../assets/images/499_qr.webp';
+import both from '../../assets/images/449_qr.webp';
 import dummy from '../../assets/images/ph.webp';
 
 const Register = () => {
@@ -15,6 +15,8 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
     // Personal Details
     firstName: '',
@@ -29,12 +31,38 @@ const Register = () => {
     confirmPassword: '',
     // Registration Type
     registrationType: '', // 'general', 'workshop', 'both'
+    // Accommodation
+    needsAccommodation: false,
+    accommodationCheckIn: '',
+    accommodationCheckOut: '',
+    accommodationGender: '',
     // Payment
     paymentScreenshot: null,
     transactionId: '',
     // Agreement
     termsAccepted: false
   });
+
+  // Check for accommodation data from session storage
+  useEffect(() => {
+    const accommodationData = sessionStorage.getItem('accommodationData');
+    if (accommodationData) {
+      try {
+        const parsedData = JSON.parse(accommodationData);
+        setFormData(prev => ({
+          ...prev,
+          needsAccommodation: parsedData.needsAccommodation || false,
+          accommodationCheckIn: parsedData.checkInDate || '',
+          accommodationCheckOut: parsedData.checkOutDate || '',
+          accommodationGender: parsedData.gender || ''
+        }));
+        // Clear session storage after using it
+        sessionStorage.removeItem('accommodationData');
+      } catch (error) {
+        console.error('Error parsing accommodation data:', error);
+      }
+    }
+  }, []);
 
   // Payment QR codes - use imported image assets so the bundler resolves URLs correctly
   const qrCodes = {
@@ -81,16 +109,24 @@ const Register = () => {
   };
 
   const getAmount = () => {
+    let baseAmount = 0;
     switch (formData.registrationType) {
       case 'general':
-        return 299;
+        baseAmount = 299;
+        break;
       case 'workshop':
-        return 199;
+        baseAmount = 199;
+        break;
       case 'both':
-        return 499;
+        baseAmount = 499;
+        break;
       default:
-        return 0;
+        baseAmount = 0;
     }
+    
+    // Add accommodation fee if needed
+    const accommodationFee = formData.needsAccommodation ? 300 : 0;
+    return baseAmount + accommodationFee;
   };
 
   const getQRCode = () => {
@@ -380,30 +416,70 @@ const Register = () => {
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="password" className="form-label">Password</label>
-                    <input
-                      type="password"
-                      id="password"
-                      name="password"
-                      value={formData.password}
-                      onChange={handleChange}
-                      placeholder="Enter password (min 6 characters)"
-                      className="form-input"
-                      required
-                    />
+                    <div className="password-input-wrapper">
+                      <input
+                        type={showPassword ? "text" : "password"}
+                        id="password"
+                        name="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        placeholder="Enter password (min 6 characters)"
+                        className="form-input"
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="password-toggle-btn"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                      >
+                        {showPassword ? (
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                          </svg>
+                        ) : (
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="form-group">
                     <label htmlFor="confirmPassword" className="form-label">Re-enter Password</label>
-                    <input
-                      type="password"
-                      id="confirmPassword"
-                      name="confirmPassword"
-                      value={formData.confirmPassword}
-                      onChange={handleChange}
-                      placeholder="Re-enter password"
-                      className="form-input"
-                      required
-                    />
+                    <div className="password-input-wrapper">
+                      <input
+                        type={showConfirmPassword ? "text" : "password"}
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        value={formData.confirmPassword}
+                        onChange={handleChange}
+                        placeholder="Re-enter password"
+                        className="form-input"
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="password-toggle-btn"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                      >
+                        {showConfirmPassword ? (
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                          </svg>
+                        ) : (
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -444,7 +520,7 @@ const Register = () => {
                     >
                       <span className="btn-icon">◈</span>
                       <span className="btn-text">Both (General + Workshop)</span>
-                      <span className="btn-price">₹499</span>
+                      <span className="btn-price">₹449</span>
                     </button>
                   </div>
 
@@ -524,7 +600,7 @@ const Register = () => {
                       required
                     />
                     <span className="checkbox-text">
-                      I agree to the <Link to="/terms" target="_blank">terms and conditions</Link> and confirm that all information provided is accurate
+                      I agree to the <Link to="/terms-and-conditions" target="_blank">terms and conditions</Link> and confirm that all information provided is accurate
                     </span>
                   </label>
                 </div>

@@ -1,5 +1,6 @@
 const Event = require('../models/Event');
 const Registration = require('../models/Registration');
+const cacheService = require('../services/cacheService');
 
 // @desc    Get all events
 // @route   GET /api/v1/events

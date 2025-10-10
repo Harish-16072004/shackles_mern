@@ -10,16 +10,17 @@ const {
   getEventRegistrations
 } = require('../controllers/eventController');
 const { protect, authorize } = require('../middleware/auth');
+const { cacheEvents, invalidateCache } = require('../middleware/cache');
 
-// Public routes
-router.get('/', getEvents);
-router.get('/category/:category', getEventsByCategory);
+// Public routes (with caching)
+router.get('/', cacheEvents, getEvents);
+router.get('/category/:category', cacheEvents, getEventsByCategory);
 router.get('/:id', getEvent);
 
-// Protected admin routes
-router.post('/', protect, authorize('admin'), createEvent);
-router.put('/:id', protect, authorize('admin'), updateEvent);
-router.delete('/:id', protect, authorize('admin'), deleteEvent);
+// Protected admin routes (invalidate cache on write operations)
+router.post('/', protect, authorize('admin'), invalidateCache('cache:events:*'), createEvent);
+router.put('/:id', protect, authorize('admin'), invalidateCache('cache:events:*'), updateEvent);
+router.delete('/:id', protect, authorize('admin'), invalidateCache('cache:events:*'), deleteEvent);
 router.get('/:id/registrations', protect, authorize('admin'), getEventRegistrations);
 
 module.exports = router;

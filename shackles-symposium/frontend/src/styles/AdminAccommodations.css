@@ -1,0 +1,438 @@
+/* ===================================
+   ADMIN ACCOMMODATIONS PAGE
+   =================================== */
+
+.admin-accommodations {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a0a14 0%, #000000 50%, #0a1a14 100%);
+  padding: 2rem;
+}
+
+.accommodations-container {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ===================================
+   HEADER
+   =================================== */
+
+.accommodations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.page-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: #E31B6C;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 0 20px rgba(227, 27, 108, 0.5);
+}
+
+.page-subtitle {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.btn-back {
+  padding: 0.8rem 1.5rem;
+  background: rgba(227, 27, 108, 0.1);
+  border: 2px solid #E31B6C;
+  border-radius: 8px;
+  color: #E31B6C;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+  background: #E31B6C;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(227, 27, 108, 0.4);
+}
+
+/* ===================================
+   STATS GRID
+   =================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(227, 27, 108, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(227, 27, 108, 0.3);
+  border-color: #E31B6C;
+}
+
+.stat-card.total {
+  border-left: 4px solid #9b59b6;
+}
+
+.stat-card.male {
+  border-left: 4px solid #3498db;
+}
+
+.stat-card.female {
+  border-left: 4px solid #e91e63;
+}
+
+.stat-card.requested {
+  border-left: 4px solid #ff9800;
+}
+
+.stat-card.confirmed {
+  border-left: 4px solid #4caf50;
+}
+
+.stat-card.cancelled {
+  border-left: 4px solid #f44336;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+}
+
+.stat-content h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 0.3rem 0;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.8rem;
+  color: #E31B6C;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ===================================
+   FILTERS
+   =================================== */
+
+.filters-section {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(227, 27, 108, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.filters-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-input,
+.filter-select {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(227, 27, 108, 0.3);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: #E31B6C;
+  box-shadow: 0 0 20px rgba(227, 27, 108, 0.3);
+}
+
+.filter-select option {
+  background: #1a0a14;
+  color: #ffffff;
+}
+
+.btn-export {
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-export:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+/* ===================================
+   RESULTS INFO
+   =================================== */
+
+.results-info {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1rem;
+}
+
+/* ===================================
+   TABLE
+   =================================== */
+
+.table-container {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(227, 27, 108, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.accommodations-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+}
+
+.accommodations-table thead {
+  background: rgba(227, 27, 108, 0.1);
+}
+
+.accommodations-table th {
+  padding: 1rem;
+  text-align: left;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #E31B6C;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.accommodations-table td {
+  padding: 1rem;
+  border-top: 1px solid rgba(227, 27, 108, 0.1);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.accommodations-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.accommodations-table tbody tr:hover {
+  background: rgba(227, 27, 108, 0.05);
+}
+
+.request-id {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  color: #E31B6C;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.email {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+.phone {
+  font-family: 'Courier New', monospace;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.college {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.gender-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gender-badge.male {
+  background: rgba(52, 152, 219, 0.2);
+  color: #3498db;
+  border: 1px solid rgba(52, 152, 219, 0.5);
+}
+
+.gender-badge.female {
+  background: rgba(233, 30, 99, 0.2);
+  color: #e91e63;
+  border: 1px solid rgba(233, 30, 99, 0.5);
+}
+
+.room-number {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  color: #4caf50;
+}
+
+.not-assigned {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge.requested {
+  background: rgba(255, 152, 0, 0.2);
+  color: #ff9800;
+  border: 1px solid rgba(255, 152, 0, 0.5);
+}
+
+.status-badge.confirmed {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+  border: 1px solid rgba(76, 175, 80, 0.5);
+}
+
+.status-badge.cancelled {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+  border: 1px solid rgba(244, 67, 54, 0.5);
+}
+
+.actions {
+  text-align: center;
+}
+
+.btn-confirm {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(76, 175, 80, 0.4);
+}
+
+.no-data {
+  padding: 3rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 1200px) {
+  .table-container {
+    overflow-x: auto;
+  }
+  
+  .accommodations-table {
+    min-width: 1200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-accommodations {
+    padding: 1.5rem;
+  }
+
+  .accommodations-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-title {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .filters-row {
+    flex-direction: column;
+  }
+
+  .search-input,
+  .filter-select,
+  .btn-export {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-accommodations {
+    padding: 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-icon {
+    font-size: 2rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}

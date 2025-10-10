@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
 import '../../styles/Technical.css';
 
+// Updated: Oct 11, 2025 - Latest content changes
 const NonTechnical = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registeredEvents, setRegisteredEvents] = useState(new Set());
@@ -16,71 +17,56 @@ const NonTechnical = () => {
   const staticNonTechnicalEvents = [
     {
       id: 'survival-bid',
-      name: 'Survival Bid',
+      name: 'SURVIVAL BID',
       symbol: '○',
       description: 'Build your dream IPL team through strategic bidding and team management.',
       rules: [
-        'Team size: 3-4 members',
-        'Virtual budget provided',
-        'Multiple rounds of bidding',
-        'Strategic team building required',
-        'Points based on actual IPL performance',
+        'TO BE ADDED',
       ],
       coordinator: {
-        name: 'Abishek',
-        phone: '+91 9384583077',
+        name: 'SIVASH',
+        phone: '+91 9360462604',
       },
  
     },
     {
       id: 'film-quest',
-      name: 'Film Quest',
+      name: 'FILM QUEST',
       symbol: '○',
       description: 'Test your knowledge of Tamil cinema across decades.',
       rules: [
-        'Team size: 2 members',
-        '3 rounds: Visual, Audio, Rapid Fire',
-        'Topics: Movies, actors, directors, music',
-        'No phones allowed',
-        'Duration: 1.5 hours',
+        'TO BE ADDED',
       ],
       coordinator: {
-        name: 'Dharun',
-        phone: '+91 8098726547',
+        name: 'ILAKKIYA RAJAN KALAI',
+        phone: '+91 9360644238',
       },
     },
     {
       id: 'red-light-green-light',
-      name: 'Red Light Green Light',
+      name: 'RED LIGHT GREEN LIGHT',
       symbol: '○',
       description: 'The iconic Squid Game challenge - freeze on red, move on green!',
       rules: [
-        'Individual participation',
-        'Movement only on "green light"',
-        'Complete freeze on "red light"',
-        'Any movement results in elimination',
-        'First to finish line wins',
+        'TO BE ADDED',
       ],
       coordinator: {
-        name: 'Naveen',
-        phone: '+91 9361428799',
-      },     prizes: '1st: ₹4000 | 2nd: ₹2500 | 3rd: ₹1500',
+        name: 'THARUN RAJ',
+        phone: '+91 6369516359',
+      },
     },
     {
       id: 'dalgona-candy',
-      name: 'Dalgona Candy',
+      name: 'DALGONA CANDY',
       symbol: '○',
       description: 'Exciting new event coming soon! Details to be announced.',
       rules: [
-        'Event details coming soon',
-        'Check back for updates',
-        'Registration will open soon',
+        'TO BE ADDED',
       ],
       coordinator: {
-        name: 'Event Team',
-        phone: '+91 9384583077',
+        name: 'JEYA PRAKASH',
+        phone: '+91 6385237887',
       },
-      prizes: 'To be announced',
     },
   ];
 

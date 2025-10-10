@@ -10,18 +10,19 @@ const {
   registerWorkshop
 } = require('../controllers/workshopController');
 const { protect, authorize } = require('../middleware/auth');
+const { cacheWorkshops, invalidateCache } = require('../middleware/cache');
 
-// Public routes
-router.get('/', getWorkshops);
+// Public routes (with caching)
+router.get('/', cacheWorkshops, getWorkshops);
 router.get('/:id', getWorkshop);
 
 // Protected user routes
 router.post('/:id/register', protect, registerWorkshop);
 
-// Protected admin routes
-router.post('/', protect, authorize('admin'), createWorkshop);
-router.put('/:id', protect, authorize('admin'), updateWorkshop);
-router.delete('/:id', protect, authorize('admin'), deleteWorkshop);
+// Protected admin routes (invalidate cache on write operations)
+router.post('/', protect, authorize('admin'), invalidateCache('cache:workshops:*'), createWorkshop);
+router.put('/:id', protect, authorize('admin'), invalidateCache('cache:workshops:*'), updateWorkshop);
+router.delete('/:id', protect, authorize('admin'), invalidateCache('cache:workshops:*'), deleteWorkshop);
 router.get('/:id/registrations', protect, authorize('admin'), getWorkshopRegistrations);
 
 module.exports = router;
