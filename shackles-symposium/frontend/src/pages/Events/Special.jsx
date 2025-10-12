@@ -8,10 +8,20 @@ import '../../styles/Technical.css';
 const Special = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registeredEvents, setRegisteredEvents] = useState(new Set());
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true); // Show loading to prevent content flash
   const [registering, setRegistering] = useState(null);
   const [specialEvents, setSpecialEvents] = useState([]);
   const { isAuthenticated} = useAuth();
+
+  // Helper function to get symbol based on category
+  const getSymbol = (category) => {
+    const symbols = {
+      'technical': '■',
+      'non-technical': '○',
+      'special': '△'
+    };
+    return symbols[category] || '△';
+  };
 
   // Fallback static events (used if API fails)
   const staticSpecialEvents = [
@@ -19,7 +29,7 @@ const Special = () => {
       id: 'vision-trial',
       name: 'VISION TRIAL',
       symbol: '△',
-      description: 'Present your innovative business ideas to a panel of judges and investors.',
+      description: 'Vision trial empowers students to present innovative ideas with real-world impact. Participants will pitch their concepts to a panel of judges, focusing on innovation, feasibility, and execution. Whether it’s a startup idea, tech solution, or social initiative, this event fosters creativity and entrepreneurship. Winners receive s and mentorship opportunities. Join us and turn your vision into reality! ',
       rules: [
         'TO BE ADDED'
       ],
@@ -32,7 +42,7 @@ const Special = () => {
       id: 'robo-rumble',
       name: 'ROBO RUMBLE',
       symbol: '△',
-      description: 'Build and control robots to compete in an exciting soccer match.',
+      description: 'Get ready for a showdown on wheels! Participants will bring their own soccer playing robot cars, each equipped with the necessary attachments to tackle a soccer game on a miniaturized soccer field. The aim? Score more goals than your opponent in a fast-paced, action-packed game of robot soccer. Robots must navigate, dribble, and score using their design and control skills. It\'s where strategy meets skill in the race for robotic glory! ',
       rules: [
         'TO BE ADDED'
       ],
@@ -43,27 +53,14 @@ const Special = () => {
     },
   ];
 
-  // Fetch events from API
+  // Use static events directly - no API calls
   useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const { data } = await api.get('/events?category=special');
-        if (data && data.data && data.data.length > 0) {
-          setSpecialEvents(data.data);
-        } else {
-          setSpecialEvents(staticSpecialEvents);
-        }
-      } catch (error) {
-        console.error('Error fetching events:', error);
-        setSpecialEvents(staticSpecialEvents);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchEvents();
+    console.log('✅ Using static special events data');
+    setSpecialEvents(staticSpecialEvents);
+    setLoading(false);
   }, []);
 
-  // Fetch user's registered events on mount
+  // Fetch user's registered events only when authenticated
   useEffect(() => {
     if (isAuthenticated) {
       fetchRegisteredEvents();
@@ -88,34 +85,9 @@ const Special = () => {
       return;
     }
 
-    // Check if this is a real event from database (has _id) or static fallback
-    if (!event._id) {
-      alert('Event registration is currently unavailable. Events are being set up in the database. Please check back later.');
-      return;
-    }
-
-    const eventId = event._id;
-
-    if (registeredEvents.has(eventId)) {
-      alert('You are already registered for this event');
-      return;
-    }
-
-    setRegistering(eventId);
-    try {
-      const { data } = await api.post(`/event-registrations/${eventId}/register`, {
-        isTeamEvent: event.teamSize ? true : false,
-        teamMembers: []
-      });
-
-      alert(`Successfully registered for ${event.name}!`);
-      setRegisteredEvents(new Set([...registeredEvents, eventId]));
-    } catch (error) {
-      const message = error.response?.data?.message || 'Registration failed';
-      alert(message);
-    } finally {
-      setRegistering(null);
-    }
+    // Static events don't have database IDs
+    alert('⚠️ Event registration is currently unavailable.\n\nEvents are being set up in the database. Please check back later or contact the organizers for more information.');
+    return;
   };
 
   const isEventRegistered = (eventId) => {
@@ -140,13 +112,15 @@ const Special = () => {
       ) : (
       <section className="technical-grid">
         <div className="container special-container">
-          {specialEvents.map((event) => (
+          {specialEvents.map((event) => {
+            const symbol = event.symbol || getSymbol(event.category || 'special');
+            return (
             <div 
               key={event._id || event.id} 
               className="event-card special"
               onClick={() => setSelectedEvent(event)}
             >
-              <div className="event-symbol">{event.symbol}</div>
+              <div className="event-symbol">{symbol}</div>
               <h3 className="event-name">{event.name}</h3>
               <p className="event-description">{event.description}</p>
               <div className="event-footer">
@@ -181,7 +155,8 @@ const Special = () => {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
       )}
@@ -249,7 +224,7 @@ const Special = () => {
 
       <section className="technical-cta">
         <h2>Ready for the Ultimate Challenge?</h2>
-        <p>Register now for ₹299 and compete in these premium events</p>
+        <p>Register now and compete in these premium events</p>
         <Link to="/register" className="btn-register-tech">
           Register Now
         </Link>

@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import api from '../services/api';
 import '../styles/Workshop.css';
+import '../styles/Home_NEW.css'; // Import for button styles
 
 const Workshop = () => {
   const [registeredWorkshops, setRegisteredWorkshops] = useState(new Set());
@@ -56,43 +57,11 @@ const Workshop = () => {
     },
   ];
 
-  // Fetch workshops from API  
+  // Use static workshops directly - no API calls
   useEffect(() => {
-    const fetchWorkshops = async () => {
-      try {
-        // Fetch workshops from the workshops API endpoint
-        const { data } = await api.get('/workshops');
-        console.log('📦 Workshop API Response:', data);
-        
-        if (data && data.data && Array.isArray(data.data) && data.data.length > 0) {
-          console.log(`✅ Found ${data.data.length} workshops from API`);
-          // Transform workshop data to match component expectations
-          const transformedWorkshops = data.data.map(w => ({
-            ...w,
-            name: w.title, // Workshop model uses 'title'
-            date: w.schedule?.[0]?.date ? new Date(w.schedule[0].date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'TBA',
-            time: w.schedule?.[0] ? `${w.schedule[0].startTime} - ${w.schedule[0].endTime}` : 'TBA',
-            topics: w.learningOutcomes || [], // Use learningOutcomes as topics
-            trainer: w.instructor?.name ? `${w.instructor.name}${w.instructor.designation ? ', ' + w.instructor.designation : ''}` : 'Expert Trainer',
-            coordinator: {
-              name: 'Workshop Team',
-              phone: '+91 9514585887'
-            }
-          }));
-          setWorkshops(transformedWorkshops);
-        } else {
-          console.log('⚠️ No workshops found in API, using static fallback');
-          setWorkshops(staticWorkshops);
-        }
-      } catch (error) {
-        console.error('❌ Error fetching workshops:', error);
-        console.error('Error details:', error.response?.data || error.message);
-        setWorkshops(staticWorkshops);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchWorkshops();
+    console.log('✅ Using static workshop data');
+    setWorkshops(staticWorkshops);
+    setLoading(false);
   }, []);
 
   // Fetch user's registered workshops on mount
@@ -136,33 +105,9 @@ const Workshop = () => {
       return;
     }
 
-    // Check if this is a real workshop from database (has _id)
-    if (!workshop._id) {
-      alert('Workshop registration is currently unavailable. Workshops are being set up in the database. Please check back later.');
-      return;
-    }
-
-    const workshopId = workshop._id;
-
-    if (registeredWorkshops.has(workshopId)) {
-      alert('You are already registered for this workshop');
-      return;
-    }
-
-    setRegistering(workshopId);
-    try {
-      // Use the workshop-specific registration endpoint
-      const { data } = await api.post(`/workshops/${workshopId}/register`);
-
-      alert(`Successfully registered for ${workshop.name || workshop.title}!`);
-      setRegisteredWorkshops(new Set([...registeredWorkshops, workshopId]));
-    } catch (error) {
-      const message = error.response?.data?.message || 'Registration failed';
-      alert(message);
-      console.error('Registration error:', error.response?.data || error.message);
-    } finally {
-      setRegistering(null);
-    }
+    // Static workshops don't have database IDs
+    alert('⚠️ Workshop registration is currently unavailable.\n\nWorkshops are being set up in the database. Please check back later or contact the organizers for more information.');
+    return;
   };
 
   const isWorkshopRegistered = (workshopId) => {
@@ -272,44 +217,6 @@ const Workshop = () => {
       </section>
       )}
 
-      <section className="workshop-pricing">
-        <div className="pricing-container">
-          <div className="pricing-option">
-            <h3>Workshops Only</h3>
-            <div className="price">
-              <span className="currency">₹</span>
-              <span className="amount">199</span>
-            </div>
-            <ul className="pricing-features">
-              <li>✓ Both workshops included</li>
-              <li>✓ Hands-on training</li>
-              <li>✓ Workshop certificates</li>
-              <li>✓ Lunch included</li>
-              <li>✓ Learning materials provided</li>
-            </ul>
-            <Link to="/register" className="btn-pricing">Register</Link>
-          </div>
-
-          <div className="pricing-option featured">
-            <div className="featured-tag">Best Value</div>
-            <h3>Combined Package</h3>
-            <div className="price">
-              <span className="currency">₹</span>
-              <span className="amount">499</span>
-            </div>
-            <ul className="pricing-features">
-              <li>✓ Both workshops</li>
-              <li>✓ All 11 events access</li>
-              <li>✓ Event & workshop certificates</li>
-              <li>✓ Lunch & refreshments</li>
-              <li>✓ Exclusive goodies</li>
-              <li>✓ Complete symposium experience</li>
-            </ul>
-            <Link to="/register" className="btn-pricing">Register</Link>
-          </div>
-        </div>
-      </section>
-
       <section className="workshop-benefits">
         <h2>Why Attend Our Workshops?</h2>
         <div className="benefits-grid">
@@ -340,11 +247,11 @@ const Workshop = () => {
         <h2>Ready to Learn & Grow?</h2>
         <p>Limited seats available - Register now!</p>
         <div className="cta-actions">
-          <Link to="/register" className="btn-cta-primary">
-            Register Now
+          <Link to="/register" className="btn-register-base btn-register-primary btn-register-large">
+            REGISTER NOW
           </Link>
-          <Link to="/contact" className="btn-cta-secondary">
-            Have Questions?
+          <Link to="/contact" className="btn-register-base btn-register-secondary btn-register-large">
+            HAVE QUESTIONS?
           </Link>
         </div>
       </section>

@@ -8,10 +8,20 @@ import '../../styles/Technical.css';
 const NonTechnical = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registeredEvents, setRegisteredEvents] = useState(new Set());
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true); // Show loading to prevent content flash
   const [registering, setRegistering] = useState(null);
   const [nonTechnicalEvents, setNonTechnicalEvents] = useState([]);
   const { isAuthenticated } = useAuth();
+
+  // Helper function to get symbol based on category
+  const getSymbol = (category) => {
+    const symbols = {
+      'technical': '■',
+      'non-technical': '○',
+      'special': '△'
+    };
+    return symbols[category] || '○';
+  };
 
   // Fallback static events (used if API fails)
   const staticNonTechnicalEvents = [
@@ -19,7 +29,7 @@ const NonTechnical = () => {
       id: 'survival-bid',
       name: 'SURVIVAL BID',
       symbol: '○',
-      description: 'Build your dream IPL team through strategic bidding and team management.',
+      description: 'Experience the thrill of the Indian Premier League like never before! Step into the shoes of a franchise owner in this exciting IPL Auction event. With a fixed budget in hand, teams will bid for real-life IPL players to create their ultimate squad. Strategy, cricket knowledge, and smart bidding will be the key to victory. ',
       rules: [
         'TO BE ADDED',
       ],
@@ -33,7 +43,7 @@ const NonTechnical = () => {
       id: 'film-quest',
       name: 'FILM QUEST',
       symbol: '○',
-      description: 'Test your knowledge of Tamil cinema across decades.',
+      description: 'Dive deep into the vibrant world of Kollywood! We\'re testing everything: iconic dialogues, chart-busting music, legendary actors and actresses, cult-favorite directors, and unforgettable movie moments. Whether you grew up with the black-and-white era or are addicted to today\'s pan-Indian hits, this quiz is for you. Gather your friends, brush up on your cinema history, and get ready for a fun, thrilling, and nostalgic event! May the best cinephile win!',
       rules: [
         'TO BE ADDED',
       ],
@@ -46,7 +56,7 @@ const NonTechnical = () => {
       id: 'red-light-green-light',
       name: 'RED LIGHT GREEN LIGHT',
       symbol: '○',
-      description: 'The iconic Squid Game challenge - freeze on red, move on green!',
+      description: 'Step into the thrilling world of Squid Game! In this fun-filled challenge, participants must reach the finish line — but beware! Move only on Green Light and freeze instantly on Red Light. Any movement caught during the red signal means elimination! Test your focus, reflexes, and nerves in this exciting survival-style event.',
       rules: [
         'TO BE ADDED',
       ],
@@ -59,7 +69,7 @@ const NonTechnical = () => {
       id: 'dalgona-candy',
       name: 'DALGONA CANDY',
       symbol: '○',
-      description: 'Exciting new event coming soon! Details to be announced.',
+      description: 'Put your patience and precision to the test in this sweet yet tricky challenge! Participants must carefully carve out the shape from the dalgona candy without cracking it. One wrong move and you’re out! Can you keep your cool and complete the shape in time?',
       rules: [
         'TO BE ADDED',
       ],
@@ -70,27 +80,14 @@ const NonTechnical = () => {
     },
   ];
 
-  // Fetch events from API
+  // Use static events directly - no API calls
   useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const { data } = await api.get('/events?category=non-technical');
-        if (data && data.data && data.data.length > 0) {
-          setNonTechnicalEvents(data.data);
-        } else {
-          setNonTechnicalEvents(staticNonTechnicalEvents);
-        }
-      } catch (error) {
-        console.error('Error fetching events:', error);
-        setNonTechnicalEvents(staticNonTechnicalEvents);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchEvents();
+    console.log('✅ Using static non-technical events data');
+    setNonTechnicalEvents(staticNonTechnicalEvents);
+    setLoading(false);
   }, []);
 
-  // Fetch user's registered events on mount
+  // Fetch user's registered events only when authenticated
   useEffect(() => {
     if (isAuthenticated) {
       fetchRegisteredEvents();
@@ -115,34 +112,9 @@ const NonTechnical = () => {
       return;
     }
 
-    // Check if this is a real event from database (has _id) or static fallback
-    if (!event._id) {
-      alert('Event registration is currently unavailable. Events are being set up in the database. Please check back later.');
-      return;
-    }
-
-    const eventId = event._id;
-
-    if (registeredEvents.has(eventId)) {
-      alert('You are already registered for this event');
-      return;
-    }
-
-    setRegistering(eventId);
-    try {
-      const { data } = await api.post(`/event-registrations/${eventId}/register`, {
-        isTeamEvent: event.teamSize ? true : false,
-        teamMembers: []
-      });
-
-      alert(`Successfully registered for ${event.name}!`);
-      setRegisteredEvents(new Set([...registeredEvents, eventId]));
-    } catch (error) {
-      const message = error.response?.data?.message || 'Registration failed';
-      alert(message);
-    } finally {
-      setRegistering(null);
-    }
+    // Static events don't have database IDs
+    alert('⚠️ Event registration is currently unavailable.\n\nEvents are being set up in the database. Please check back later or contact the organizers for more information.');
+    return;
   };
 
   const isEventRegistered = (eventId) => {
@@ -167,13 +139,15 @@ const NonTechnical = () => {
       ) : (
       <section className="technical-grid">
         <div className="container">
-          {nonTechnicalEvents.map((event) => (
+          {nonTechnicalEvents.map((event) => {
+            const symbol = event.symbol || getSymbol(event.category || 'non-technical');
+            return (
             <div 
               key={event._id || event.id} 
               className="event-card non-technical"
               onClick={() => setSelectedEvent(event)}
             >
-              <div className="event-symbol">{event.symbol}</div>
+              <div className="event-symbol">{symbol}</div>
               <h3 className="event-name">{event.name}</h3>
               <p className="event-description">{event.description}</p>
               <div className="event-footer">
@@ -208,7 +182,8 @@ const NonTechnical = () => {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
       )}
@@ -220,7 +195,7 @@ const NonTechnical = () => {
               ×
             </button>
             <div className="modal-header">
-              <span className="modal-symbol non-tech-modal-symbol">{selectedEvent.symbol}</span>
+              <span className="modal-symbol non-tech-modal-symbol">{selectedEvent.symbol || getSymbol(selectedEvent.category || 'non-technical')}</span>
               <h2>{selectedEvent.name}</h2>
             </div>
             <p className="modal-description">{selectedEvent.description}</p>
@@ -276,7 +251,7 @@ const NonTechnical = () => {
 
       <section className="technical-cta">
         <h2>Ready to Have Fun?</h2>
-        <p>Register now for ₹299 and get access to all events</p>
+        <p>Register now and get access to all events</p>
         <Link to="/register" className="btn-register-tech">
           Register Now
         </Link>
@@ -309,6 +284,13 @@ const NonTechnical = () => {
 
         .event-card.non-technical:hover .event-symbol {
           color: var(--guard-pink);
+        }
+
+        .event-card.non-technical .event-name {
+          font-size: 2.6rem !important;
+          font-weight: 800;
+          letter-spacing: 1px;
+          margin-bottom: 0.5rem;
         }
 
         .btn-non-tech {

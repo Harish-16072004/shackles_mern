@@ -122,16 +122,16 @@ const Accommodation = () => {
         <div className="form-container">
           <div className="date-selection">
             <button 
-              className={`date-btn ${formData.checkInDate === '2025-10-28' ? 'active' : ''}`}
-              onClick={() => setFormData({ ...formData, checkInDate: '2025-10-28' })}
+              className={`date-btn ${formData.checkInDate === '2025-10-23' ? 'active' : ''}`}
+              onClick={() => setFormData({ ...formData, checkInDate: '2025-10-23' })}
             >
-              OCT 28
+              OCT 23
             </button>
             <button 
-              className={`date-btn ${formData.checkOutDate === '2025-10-29' ? 'active' : ''}`}
-              onClick={() => setFormData({ ...formData, checkOutDate: '2025-10-29' })}
+              className={`date-btn ${formData.checkOutDate === '2025-10-24' ? 'active' : ''}`}
+              onClick={() => setFormData({ ...formData, checkOutDate: '2025-10-24' })}
             >
-              OCT 29
+              OCT 24
             </button>
           </div>
 

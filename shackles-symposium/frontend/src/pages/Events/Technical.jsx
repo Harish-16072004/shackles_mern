@@ -8,7 +8,7 @@ import '../../styles/Technical.css';
 const Technical = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registeredEvents, setRegisteredEvents] = useState(new Set());
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true); // Show loading to prevent content flash
   const [registering, setRegistering] = useState(null);
   const [technicalEvents, setTechnicalEvents] = useState([]);
   const [usingFallback, setUsingFallback] = useState(false);
@@ -17,6 +17,16 @@ const Technical = () => {
   // Helper function to get consistent event ID
   const getEventId = (event) => {
     return event._id || event.id;
+  };
+
+  // Helper function to get symbol based on category
+  const getSymbol = (category) => {
+    const symbols = {
+      'technical': '■',
+      'non-technical': '○',
+      'special': '△'
+    };
+    return symbols[category] || '■';
   };
 
   // Fallback static events (used if API fails)
@@ -101,37 +111,20 @@ const Technical = () => {
     },
   ];
 
-  // Fetch events from API
+  // Use static events directly - no API calls
   useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const response = await api.get('/events?category=technical');
-        const { data } = response;
-        
-        if (data && data.data && Array.isArray(data.data) && data.data.length > 0) {
-          console.log(`✅ Loaded ${data.data.length} technical events from database`);
-          setTechnicalEvents(data.data);
-          setUsingFallback(false);
-        } else {
-          console.log('⚠️ No events in database, using static fallback');
-          setTechnicalEvents(staticTechnicalEvents);
-          setUsingFallback(true);
-        }
-      } catch (error) {
-        console.error('❌ Error fetching events:', error.message);
-        setTechnicalEvents(staticTechnicalEvents);
-        setUsingFallback(true);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchEvents();
+    console.log('✅ Using static technical events data');
+    setTechnicalEvents(staticTechnicalEvents);
+    setUsingFallback(true);
+    setLoading(false);
   }, []);
 
-  // Fetch user's registered events on mount
+  // Fetch user's registered events only when authenticated
   useEffect(() => {
     if (isAuthenticated) {
       fetchRegisteredEvents();
+    } else {
+      setLoading(false);
     }
   }, [isAuthenticated]);
 
@@ -155,32 +148,9 @@ const Technical = () => {
 
     const eventId = getEventId(event);
 
-    // Check if this is a real event from database (has _id) or static fallback
-    if (!event._id) {
-      alert('⚠️ Event registration is currently unavailable.\n\nEvents are being set up in the database. Please check back later or contact the organizers for more information.');
-      return;
-    }
-
-    if (registeredEvents.has(eventId)) {
-      alert('You are already registered for this event');
-      return;
-    }
-
-    setRegistering(eventId);
-    try {
-      const { data } = await api.post(`/event-registrations/${eventId}/register`, {
-        isTeamEvent: event.teamSize ? true : false,
-        teamMembers: [] // For now, empty. Can add team member modal later
-      });
-
-      alert(`✅ Successfully registered for ${event.name}!`);
-      setRegisteredEvents(new Set([...registeredEvents, eventId]));
-    } catch (error) {
-      const message = error.response?.data?.message || 'Registration failed. Please try again.';
-      alert(`❌ ${message}`);
-    } finally {
-      setRegistering(null);
-    }
+    // Static events don't have database IDs
+    alert('⚠️ Event registration is currently unavailable.\n\nEvents are being set up in the database. Please check back later or contact the organizers for more information.');
+    return;
   };
 
   const isEventRegistered = (eventId) => {
@@ -206,27 +176,18 @@ const Technical = () => {
         </div>
       ) : (
         <>
-          {usingFallback && (
-            <div className="fallback-notice">
-              <div className="fallback-icon">⚠️</div>
-              <div className="fallback-content">
-                <h3>Preview Mode</h3>
-                <p>You're viewing event information. Registration will be available once the database setup is complete.</p>
-              </div>
-            </div>
-          )}
-          
           <section className="technical-grid">
             <div className="container">
               {technicalEvents.map((event) => {
                 const eventId = getEventId(event);
+                const symbol = event.symbol || getSymbol(event.category || 'technical');
                 return (
                   <div 
                     key={eventId} 
                     className="event-card technical"
                     onClick={() => setSelectedEvent(event)}
                   >
-                    <div className="event-symbol">{event.symbol}</div>
+                    <div className="event-symbol">{symbol}</div>
                     <h3 className="event-name">{event.name}</h3>
                     <p className="event-description">{event.description}</p>
                     <div className="event-footer">
@@ -275,7 +236,7 @@ const Technical = () => {
               ×
             </button>
             <div className="modal-header">
-              <span className="modal-symbol">{selectedEvent.symbol}</span>
+              <span className="modal-symbol">{selectedEvent.symbol || getSymbol(selectedEvent.category || 'technical')}</span>
               <h2>{selectedEvent.name}</h2>
             </div>
             <p className="modal-description">{selectedEvent.description}</p>
@@ -331,7 +292,7 @@ const Technical = () => {
 
       <section className="technical-cta">
         <h2>Ready to Compete?</h2>
-        <p>Register now for ₹299 and get access to all events</p>
+        <p>Register now and get access to all events</p>
         <Link to="/register" className="btn-register-tech">
           Register Now
         </Link>
