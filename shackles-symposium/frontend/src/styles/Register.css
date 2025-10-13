@@ -113,25 +113,27 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.4);
-  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Orbitron', sans-serif;
   font-weight: 700;
   font-size: 1.2rem;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
 }
 
 .progress-step.active .step-number {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8));
-  color: white;
-  border-color: transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 1);
+  border-color: rgba(0, 168, 232, 0.8);
   box-shadow: 
-    0 4px 15px rgba(227, 27, 108, 0.4),
-    0 0 30px rgba(10, 215, 161, 0.3);
+    0 0 20px rgba(0, 168, 232, 0.8),
+    0 0 40px rgba(0, 168, 232, 0.6),
+    0 0 60px rgba(0, 168, 232, 0.4),
+    inset 0 0 20px rgba(0, 168, 232, 0.2);
 }
 
 .step-label {

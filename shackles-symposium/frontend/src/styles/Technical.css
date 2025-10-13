@@ -129,7 +129,7 @@
 
 .event-name {
   font-family: 'Orbitron', sans-serif;
-  font-size: 5.85rem;
+  font-size: 3.9rem;
   font-weight: 800;
   letter-spacing: 1px;
   color: var(--text-primary);
@@ -180,25 +180,27 @@
 }
 
 .btn-view-details {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Orbitron', sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
-  padding: 1rem 2rem;
-  background: rgba(255, 255, 255, 0.8);
-  color: white;
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  padding: 1rem 2.5rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: none;
   border-radius: 50px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
 .btn-view-details:hover {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 20px rgba(0, 168, 232, 0.8),
+              0 0 40px rgba(0, 168, 232, 0.6),
+              0 0 60px rgba(0, 168, 232, 0.4),
+              inset 0 0 20px rgba(0, 168, 232, 0.2);
   transform: translateY(-3px);
-  box-shadow: 0 5px 20px rgba(227, 27, 108, 0.5);
 }
 
 /* Event Modal */
@@ -359,27 +361,30 @@
 .btn-register-modal {
   display: block;
   width: 100%;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Orbitron', sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   padding: 1.2rem;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--bg-primary);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: none;
   border-radius: 50px;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   margin-top: 2rem;
+  cursor: pointer;
 }
 
 .btn-register-modal:hover {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 20px rgba(0, 168, 232, 0.8),
+              0 0 40px rgba(0, 168, 232, 0.6),
+              0 0 60px rgba(0, 168, 232, 0.4),
+              inset 0 0 20px rgba(0, 168, 232, 0.2);
   transform: translateY(-3px);
-  box-shadow: 0 5px 20px rgba(10, 215, 161, 0.5);
 }
 
 .technical-cta {
@@ -404,26 +409,28 @@
 
 .btn-register-tech {
   display: inline-block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Orbitron', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   padding: 1.2rem 3.5rem;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--bg-primary);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: none;
   border-radius: 50px;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 30px rgba(10, 215, 161, 0.4);
+  transition: all 0.4s ease;
+  cursor: pointer;
 }
 
 .btn-register-tech:hover {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.8);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 40px rgba(10, 215, 161, 0.6);
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 20px rgba(0, 168, 232, 0.8),
+              0 0 40px rgba(0, 168, 232, 0.6),
+              0 0 60px rgba(0, 168, 232, 0.4),
+              inset 0 0 20px rgba(0, 168, 232, 0.2);
+  transform: translateY(-3px);
 }
 
 /* Event Actions */
@@ -436,20 +443,19 @@
 }
 
 .btn-register-event {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Orbitron', sans-serif;
   font-size: 1rem;
   font-weight: 700;
   padding: 0.8rem 1.5rem;
-  background: linear-gradient(135deg, #e31b6c, #ff4d94);
-  color: white;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
   border: none;
   border-radius: 50px;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(227, 27, 108, 0.4);
+  transition: all 0.4s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -457,9 +463,12 @@
 }
 
 .btn-register-event:hover {
-  background: linear-gradient(135deg, #ff4d94, #e31b6c);
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 20px rgba(227, 27, 108, 0.8),
+              0 0 40px rgba(227, 27, 108, 0.6),
+              0 0 60px rgba(227, 27, 108, 0.4),
+              inset 0 0 20px rgba(227, 27, 108, 0.2);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(227, 27, 108, 0.6);
 }
 
 .btn-register-event:disabled {
@@ -469,23 +478,28 @@
 }
 
 .btn-register-event.registered {
-  background: linear-gradient(135deg, #0ad7a1, #08b587);
-  box-shadow: 0 4px 15px rgba(10, 215, 161, 0.4);
+  color: rgba(10, 215, 161, 0.9);
+  box-shadow: 0 0 15px rgba(10, 215, 161, 0.3);
 }
 
 .btn-register-event.registered:hover {
-  background: linear-gradient(135deg, #08b587, #0ad7a1);
-  box-shadow: 0 6px 20px rgba(10, 215, 161, 0.6);
+  color: rgba(10, 215, 161, 1);
+  box-shadow: 0 0 20px rgba(10, 215, 161, 0.6),
+              0 0 40px rgba(10, 215, 161, 0.4),
+              inset 0 0 20px rgba(10, 215, 161, 0.1);
 }
 
 .btn-register-modal.registered {
-  background: linear-gradient(135deg, #0ad7a1, #08b587);
-  box-shadow: 0 4px 20px rgba(10, 215, 161, 0.4);
+  color: rgba(10, 215, 161, 0.9);
+  box-shadow: 0 0 15px rgba(10, 215, 161, 0.3);
   cursor: default;
 }
 
 .btn-register-modal.registered:hover {
-  background: linear-gradient(135deg, #08b587, #0ad7a1);
+  color: rgba(10, 215, 161, 1);
+  box-shadow: 0 0 20px rgba(10, 215, 161, 0.6),
+              0 0 40px rgba(10, 215, 161, 0.4),
+              inset 0 0 20px rgba(10, 215, 161, 0.1);
   transform: translateY(-2px);
 }
 
@@ -617,3 +631,99 @@
   }
 }
 
+/* ============================================
+   NON-TECHNICAL EVENTS - BLUE COLOR SCHEME
+   ============================================ */
+.non-technical-page .technical-title,
+.non-technical-page .non-tech-title {
+  text-shadow: 0 0 30px rgba(0, 168, 232, 0.6);
+}
+
+.non-technical-page .hero-symbol {
+  color: rgba(0, 168, 232, 0.8);
+}
+
+.non-technical-page .event-card.non-technical {
+  border-color: rgba(0, 168, 232, 0.3);
+  background: rgba(0, 168, 232, 0.05);
+}
+
+.non-technical-page .event-card.non-technical:hover {
+  border-color: rgba(0, 168, 232, 0.6);
+  box-shadow: 0 8px 30px rgba(0, 168, 232, 0.3);
+}
+
+.non-technical-page .event-symbol {
+  color: rgba(0, 168, 232, 0.9);
+  text-shadow: 0 0 20px rgba(0, 168, 232, 0.6);
+}
+
+.non-technical-page .modal-symbol.non-tech-modal-symbol {
+  color: rgba(0, 168, 232, 0.9);
+  text-shadow: 0 0 30px rgba(0, 168, 232, 0.8);
+}
+
+.non-technical-page .modal-content {
+  border-color: rgba(0, 168, 232, 0.3);
+}
+
+.non-technical-page .btn-register-modal:hover {
+  box-shadow: 0 0 20px rgba(0, 168, 232, 0.8),
+              0 0 40px rgba(0, 168, 232, 0.6),
+              0 0 60px rgba(0, 168, 232, 0.4),
+              inset 0 0 20px rgba(0, 168, 232, 0.2);
+}
+
+/* ============================================
+   SPECIAL EVENTS - GREEN COLOR SCHEME
+   ============================================ */
+.special-page .technical-title,
+.special-page .special-title {
+  text-shadow: 0 0 30px rgba(10, 215, 161, 0.8);
+  color: rgba(10, 215, 161, 1);
+}
+
+.special-page .hero-symbol.special-symbol {
+  color: rgba(10, 215, 161, 1);
+  text-shadow: 0 0 40px rgba(10, 215, 161, 0.8);
+}
+
+.special-page .event-card.special {
+  border-color: rgba(10, 215, 161, 0.5);
+  background: rgba(10, 215, 161, 0.08);
+}
+
+.special-page .event-card.special:hover {
+  border-color: rgba(10, 215, 161, 0.8);
+  box-shadow: 0 8px 30px rgba(10, 215, 161, 0.5);
+}
+
+.special-page .event-symbol {
+  color: rgba(10, 215, 161, 1);
+  text-shadow: 0 0 25px rgba(10, 215, 161, 0.8);
+}
+
+.special-page .modal-symbol.special-modal-symbol {
+  color: rgba(10, 215, 161, 1);
+  text-shadow: 0 0 35px rgba(10, 215, 161, 1);
+}
+
+.special-page .modal-content {
+  border-color: rgba(10, 215, 161, 0.5);
+}
+
+.special-page .btn-register-modal:hover,
+.special-page .btn-view-details.btn-special:hover {
+  box-shadow: 0 0 25px rgba(10, 215, 161, 1),
+              0 0 45px rgba(10, 215, 161, 0.8),
+              0 0 65px rgba(10, 215, 161, 0.6),
+              inset 0 0 25px rgba(10, 215, 161, 0.3);
+}
+
+.special-page .event-name {
+  color: rgba(10, 215, 161, 0.95);
+}
+
+.special-page .btn-register-event {
+  color: rgba(10, 215, 161, 1);
+}

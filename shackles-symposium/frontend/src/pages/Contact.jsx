@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Contact.css';
+import ScrollToTop from '../components/common/ScrollToTop';
+import api from '../services/api';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -12,31 +14,100 @@ const Contact = () => {
   });
 
   const [formStatus, setFormStatus] = useState('');
+  const [errors, setErrors] = useState({});
+
+  const validateName = (name) => {
+    // Only allow letters and spaces
+    const nameRegex = /^[a-zA-Z\s]+$/;
+    if (!name.trim()) {
+      return 'Name is required';
+    }
+    if (!nameRegex.test(name)) {
+      return 'Name should only contain letters and spaces';
+    }
+    if (name.trim().length < 2) {
+      return 'Name must be at least 2 characters';
+    }
+    return '';
+  };
+
+  const validatePhone = (phone) => {
+    // Remove all non-digit characters for validation
+    const digitsOnly = phone.replace(/\D/g, '');
+    
+    if (!digitsOnly) {
+      return 'Phone number is required';
+    }
+    if (digitsOnly.length !== 10) {
+      return 'Phone number must be exactly 10 digits';
+    }
+    return '';
+  };
 
   const handleChange = (e) => {
+    const { name, value } = e.target;
+    let newValue = value;
+    let error = '';
+
+    // Apply field-specific validation and filtering
+    if (name === 'name') {
+      // Only allow letters and spaces
+      newValue = value.replace(/[^a-zA-Z\s]/g, '');
+      error = validateName(newValue);
+    } else if (name === 'phone') {
+      // Only allow digits, limit to 10 digits
+      newValue = value.replace(/\D/g, '').slice(0, 10);
+      error = validatePhone(newValue);
+    }
+
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [name]: newValue,
+    });
+
+    setErrors({
+      ...errors,
+      [name]: error,
     });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validate all fields before submission
+    const nameError = validateName(formData.name);
+    const phoneError = validatePhone(formData.phone);
+    
+    if (nameError || phoneError) {
+      setErrors({
+        name: nameError,
+        phone: phoneError,
+      });
+      setFormStatus('error');
+      return;
+    }
+    
     setFormStatus('sending');
     
-    // In production, this would send to your API
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setFormStatus('success');
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: '',
-      });
+      // Send to backend API
+      const response = await api.post('/contact', formData);
+      
+      if (response.data.success) {
+        setFormStatus('success');
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: '',
+        });
+        setErrors({});
+      } else {
+        setFormStatus('error');
+      }
     } catch (error) {
+      console.error('Error sending message:', error);
       setFormStatus('error');
     }
   };
@@ -44,39 +115,36 @@ const Contact = () => {
   const contactInfo = [
     {
       title: 'General Queries',
-      icon: '📧',
       items: [
         {
           label: 'Killivalavan S',
-          value: '+91 9514585887',
-          link: 'tel:+919514585887',
+          value: '+91 6382853181',
+          link: 'tel:+916382853181',
         },
         {
           label: 'Abirami N',
-          value: '+91 9514585887',
-          link: 'tel:+919514585887',
+          value: '+91 6369234314',
+          link: 'tel:+916369234314',
         },
       ],
     },
     {
       title: 'Event Queries',
-      icon: '',
       items: [
         {
           label: 'Sakthivel K',
-          value: '+91 9384583077',
-          link: 'tel:+919384583077',
+          value: '+91 9342034079',
+          link: 'tel:+919342034079',
         },
         {
-          label: 'Prabhuvelsundhar S R',
-          value: '+91 9384583077',
-          link: 'tel:+919384583077',
+          label: 'Prabuvelsundar S R',
+          value: '+91 9600463229',
+          link: 'tel:+919600463229',
         },
       ],
     },
     {
       title: 'Email',
-      icon: '✉️',
       items: [
         {
           label: 'Official Email',
@@ -87,7 +155,6 @@ const Contact = () => {
     },
     {
       title: 'Registration Support',
-      icon: '📍',
       items: [
         {
           label: 'Harish J',
@@ -102,7 +169,7 @@ const Contact = () => {
     <div className="contact">
       <section className="contact-hero">
         <h1 className="contact-title">Contact Us</h1>
-        <p className="contact-subtitle">Get in Touch with Team SHACKLES</p>
+        <p className="contact-subtitle">Get in Touch with Team SHACKLES 25-26</p>
       </section>
 
       <section className="contact-info-section">
@@ -135,8 +202,8 @@ const Contact = () => {
         <div className="map-container">
           <h2>Find Us</h2>
           <div className="map-wrapper">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3935.5234567890123!2d78.7890123456789!3d9.8765432109876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTInMzUuNiJOIDc4wrA0NycyMC40IkU!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+             <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.1104180374587!2d78.79213707487264!3d10.090037990019967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0067a028f8a8f9%3A0x9c2484c6df0fb26!2sAlagappa%20Chettiar%20Government%20College%20of%20Engineering%20%26%20Technology.!5e0!3m2!1sen!2sin!4v1759495426123!5m2!1sen!2sin"
               width="100%"
               height="450"
               style={{ border: 0, borderRadius: '20px' }}
@@ -173,7 +240,9 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   placeholder="Enter your name"
+                  maxLength="100"
                 />
+                {errors.name && <span className="error-message">{errors.name}</span>}
               </div>
               <div className="form-group">
                 <label htmlFor="email">Email Address *</label>
@@ -199,8 +268,11 @@ const Contact = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   required
-                  placeholder="+91 XXXXX XXXXX"
+                  placeholder="10 digit mobile number"
+                  maxLength="10"
+                  pattern="[0-9]{10}"
                 />
+                {errors.phone && <span className="error-message">{errors.phone}</span>}
               </div>
               <div className="form-group">
                 <label htmlFor="subject">Subject *</label>
@@ -252,40 +324,75 @@ const Contact = () => {
           <h2>Connect With Us</h2>
           <div className="social-links">
             <a 
-              href="https://www.instagram.com/mechasso_acgcet" 
+              href="https://www.instagram.com/mechasso_acgcet"
               target="_blank" 
               rel="noopener noreferrer"
               className="social-link instagram"
+              title="Follow us on Instagram"
             >
-              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="2"/>
-                <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2"/>
-                <circle cx="18" cy="6" r="1" fill="currentColor"/>
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
               </svg>
-              <span>@mechanical_acgcet</span>
             </a>
+            
             <a 
-              href="https://www.linkedin.com/company/mechanical-engineering-association-acgcet" 
+              href="https://www.linkedin.com/company/mechanical-engineering-association-of-acgcet" 
               target="_blank" 
               rel="noopener noreferrer"
               className="social-link linkedin"
+              title="Connect on LinkedIn"
             >
-              <svg viewBox="0 0 24 24" width="32" height="32">
-                <path fill="currentColor" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
               </svg>
-              <span>Mechanical Engineering Association</span>
+            </a>
+
+            <a 
+              href="https://x.com/MechAsso_ACGCET?t=W00Z0T8bQQOGbInXQBHkUA&s=08"
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="social-link twitter"
+              title="Follow us on Twitter/X"
+            >
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+
+            <a 
+              href="https://wa.me/917305432775" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="social-link whatsapp"
+              title="Chat on WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+
+            <a 
+              href="mailto:shackles2k25@gmail.com" 
+              className="social-link email"
+              title="Send us an email"
+            >
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
             </a>
           </div>
         </div>
       </section>
 
       <section className="contact-cta">
-        <h2>Ready to Join SHACKLES 2025?</h2>
+        <h2>Ready to Join SHACKLES 25-26?</h2>
         <p>Register now and be part of an amazing experience</p>
         <Link to="/register" className="btn-register-contact">
           Register Now
         </Link>
       </section>
+      
+      <ScrollToTop theme="contact" />
     </div>
   );
 };

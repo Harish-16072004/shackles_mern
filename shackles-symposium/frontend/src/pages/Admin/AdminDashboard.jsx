@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import Loader from '../../components/common/Loader';
 import '../../styles/AdminDashboard.css';
+import ScrollToTop from '../../components/common/ScrollToTop';
 
 const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -372,6 +373,8 @@ const AdminDashboard = () => {
           </Link>
         </div>
       </div>
+      
+      <ScrollToTop theme="admin" />
     </div>
   );
 };

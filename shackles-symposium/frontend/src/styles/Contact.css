@@ -39,6 +39,18 @@
   gap: 2.5rem;
 }
 
+@media (min-width: 1024px) {
+  .contact-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contact-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .contact-card {
   background: linear-gradient(135deg, rgba(10, 215, 161, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
   border: 2px solid rgba(255, 255, 255, 0.8);
@@ -319,33 +331,49 @@
   min-height: 150px;
 }
 
-.btn-submit {
-  width: 100%;
+.error-message {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  display: block;
   font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+}
+
+.contact-form .btn-submit {
+  width: 100%;
+  font-family: 'Orbitron', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
-  padding: 1.2rem 3rem;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--bg-primary);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  padding: 1.2rem 3.5rem;
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   border-radius: 50px;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: all 0.3s ease;
+  transition: all 0.4s ease;
   margin-top: 1rem;
 }
 
-.btn-submit:hover:not(:disabled) {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.8);
+.contact-form .btn-submit:hover:not(:disabled) {
+  color: rgba(255, 255, 255, 1);
+  border-color: rgba(0, 168, 232, 0.6);
+  background: transparent !important;
+  box-shadow: 0 0 20px rgba(0, 168, 232, 0.8),
+              0 0 40px rgba(0, 168, 232, 0.6),
+              0 0 60px rgba(0, 168, 232, 0.4),
+              inset 0 0 20px rgba(0, 168, 232, 0.2);
   transform: translateY(-3px);
-  box-shadow: 0 5px 20px rgba(10, 215, 161, 0.5);
 }
 
-.btn-submit:disabled {
+.contact-form .btn-submit:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
 .form-message {
@@ -389,50 +417,99 @@
 
 .social-links {
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  justify-content: center;
   align-items: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 .social-link {
+  width: 80px;
+  height: 80px;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem 2.5rem;
-  background: linear-gradient(135deg, rgba(10, 215, 161, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
-  border: 2px solid;
-  border-radius: 50px;
-  text-decoration: none;
-  color: var(--text-primary);
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 1.2rem;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  width: 100%;
-  max-width: 500px;
   justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.social-link svg {
+  transition: all 0.3s ease;
 }
 
 .social-link.instagram {
   border-color: #E4405F;
 }
 
+.social-link.instagram {
+  border-color: rgba(228, 64, 95, 0.5);
+  color: #E4405F;
+}
+
 .social-link.instagram:hover {
   background: #E4405F;
+  border-color: #E4405F;
   color: white;
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(228, 64, 95, 0.4);
+  transform: translateY(-10px) scale(1.1);
+  box-shadow: 0 15px 40px rgba(228, 64, 95, 0.5);
 }
 
 .social-link.linkedin {
-  border-color: #0077B5;
+  border-color: rgba(0, 119, 181, 0.5);
+  color: #0077B5;
 }
 
 .social-link.linkedin:hover {
   background: #0077B5;
+  border-color: #0077B5;
   color: white;
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 119, 181, 0.4);
+  transform: translateY(-10px) scale(1.1);
+  box-shadow: 0 15px 40px rgba(0, 119, 181, 0.5);
+}
+
+.social-link.twitter {
+  border-color: rgba(29, 161, 242, 0.5);
+  color: #1DA1F2;
+}
+
+.social-link.twitter:hover {
+  background: #1DA1F2;
+  border-color: #1DA1F2;
+  color: white;
+  transform: translateY(-10px) scale(1.1);
+  box-shadow: 0 15px 40px rgba(29, 161, 242, 0.5);
+}
+
+.social-link.whatsapp {
+  border-color: rgba(37, 211, 102, 0.5);
+  color: #25D366;
+}
+
+.social-link.whatsapp:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: white;
+  transform: translateY(-10px) scale(1.1);
+  box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+}
+
+.social-link.email {
+  border-color: rgba(234, 67, 53, 0.5);
+  color: #EA4335;
+}
+
+.social-link.email:hover {
+  background: #EA4335;
+  border-color: #EA4335;
+  color: white;
+  transform: translateY(-10px) scale(1.1);
+  box-shadow: 0 15px 40px rgba(234, 67, 53, 0.5);
 }
 
 .contact-cta {
@@ -457,26 +534,28 @@
 
 .btn-register-contact {
   display: inline-block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Orbitron', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   padding: 1.2rem 3.5rem;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--bg-primary);
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border: none;
   border-radius: 50px;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 30px rgba(10, 215, 161, 0.4);
+  transition: all 0.4s ease;
+  cursor: pointer;
 }
 
 .btn-register-contact:hover {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.8);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 40px rgba(10, 215, 161, 0.6);
+  color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 20px rgba(0, 168, 232, 0.8),
+              0 0 40px rgba(0, 168, 232, 0.6),
+              0 0 60px rgba(0, 168, 232, 0.4),
+              inset 0 0 20px rgba(0, 168, 232, 0.2);
+  transform: translateY(-3px);
 }
 
 @media (max-width: 768px) {
@@ -497,11 +576,16 @@
   }
 
   .social-links {
-    width: 100%;
+    gap: 2rem;
   }
 
   .social-link {
-    width: 100%;
+    width: 70px;
+    height: 70px;
+  }
+
+  .social-link svg {
+    width: 35px;
+    height: 35px;
   }
 }
-

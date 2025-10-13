@@ -96,6 +96,7 @@
   border: 1px solid var(--player-green);
   border-radius: 25px;
   transition: all 0.3s ease;
+  max-width: 200px;
 }
 
 .profile-link:hover {
@@ -105,6 +106,11 @@
 
 .user-name {
   color: var(--player-green);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+  display: inline-block;
 }
 
 .admin-link {
@@ -113,6 +119,7 @@
   padding: 0.5rem 1rem;
   border-radius: 25px;
   transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
 .admin-link:hover {
@@ -277,6 +284,11 @@ a.btn-login:focus {
   .admin-link {
     width: 100%;
     justify-content: center;
+    max-width: 100%;
+  }
+
+  .user-name {
+    max-width: 180px;
   }
 
   .btn-login,
@@ -294,6 +306,10 @@ a.btn-login:focus {
 
   .logo-year {
     font-size: 0.9rem;
+  }
+
+  .user-name {
+    max-width: 140px;
   }
 
   .nav {

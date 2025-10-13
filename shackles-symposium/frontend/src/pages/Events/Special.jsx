@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
 import '../../styles/Technical.css';
+import ScrollToTop from '../../components/common/ScrollToTop';
 
 // Updated: Oct 11, 2025 - Latest content changes
 const Special = () => {
@@ -99,7 +100,7 @@ const Special = () => {
       <section className="technical-hero">
         <div className="hero-symbol special-symbol">△</div>
         <h1 className="technical-title special-title">Special Events</h1>
-        <p className="technical-subtitle">2 Premium Events with Bigger Prizes</p>
+        <p className="technical-subtitle">2 Premium Challenging Events</p>
         <Link to="/events" className="btn-back">
           ← Back to Events
         </Link>
@@ -130,13 +131,17 @@ const Special = () => {
                     <p className="coordinator-name">
                       {event.coordinators?.[0]?.name || event.coordinator?.name || 'TBA'}
                     </p>
-                    <p className="coordinator-phone">
+                    <a 
+                      href={`tel:${event.coordinators?.[0]?.phone || event.coordinator?.phone || ''}`}
+                      className="coordinator-phone"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       {event.coordinators?.[0]?.phone || event.coordinator?.phone || 'TBA'}
-                    </p>
+                    </a>
                   </div>
                 </div>
                 <div className="event-actions">
-                  <button className="btn-view-details btn-special">View Details</button>
+                  <button className="btn-view-details btn-special btn-enhanced">View Details</button>
                   {isAuthenticated && (
                     <button 
                       className={`btn-register-event ${isEventRegistered(event._id || event.id) ? 'registered' : ''}`}
@@ -183,23 +188,17 @@ const Special = () => {
             </div>
 
             <div className="modal-section">
-              <h3>Prizes</h3>
-              <p className="modal-prizes special-prizes">
-                {selectedEvent.prizes?.first 
-                  ? `🥇 ${selectedEvent.prizes.first} | 🥈 ${selectedEvent.prizes.second || 'TBA'} | 🥉 ${selectedEvent.prizes.third || 'TBA'}`
-                  : selectedEvent.prizes || 'To be announced'}
-              </p>
-            </div>
-
-            <div className="modal-section">
               <h3>Event Coordinator</h3>
               <div className="modal-coordinator">
                 <p><strong>
                   {selectedEvent.coordinators?.[0]?.name || selectedEvent.coordinator?.name || 'TBA'}
                 </strong></p>
-                <p>
+                <a 
+                  href={`tel:${selectedEvent.coordinators?.[0]?.phone || selectedEvent.coordinator?.phone || ''}`}
+                  onClick={(e) => e.stopPropagation()}
+                >
                   {selectedEvent.coordinators?.[0]?.phone || selectedEvent.coordinator?.phone || 'TBA'}
-                </p>
+                </a>
               </div>
             </div>
 
@@ -226,15 +225,17 @@ const Special = () => {
         <h2>Ready for the Ultimate Challenge?</h2>
         <p>Register now and compete in these premium events</p>
         <Link to="/register" className="btn-register-tech">
-          Register Now
+          REGISTER NOW
         </Link>
       </section>
+
+      <ScrollToTop theme="special"/>
 
       <style jsx>{`
         .special-symbol,
         .special-title {
-          color: var(--vip-gold) !important;
-          text-shadow: 0 0 30px rgba(255, 191, 0, 0.6) !important;
+          color: rgba(10, 215, 161, 1) !important;
+          text-shadow: 0 0 30px rgba(10, 215, 161, 0.8) !important;
         }
 
         .special-container {
@@ -244,54 +245,98 @@ const Special = () => {
         }
 
         .event-card.special {
-          border-color: var(--vip-gold);
-          background: linear-gradient(135deg, rgba(255, 191, 0, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
+          border-color: rgba(10, 215, 161, 0.5);
+          background: linear-gradient(135deg, rgba(10, 215, 161, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
         }
 
         .event-card.special::before {
-          background: radial-gradient(circle, rgba(255, 191, 0, 0.1) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(10, 215, 161, 0.1) 0%, transparent 70%);
         }
 
         .event-card.special:hover {
-          border-color: var(--player-green);
-          box-shadow: 0 20px 60px rgba(255, 191, 0, 0.5);
+          border-color: rgba(10, 215, 161, 0.8);
+          box-shadow: 0 20px 60px rgba(10, 215, 161, 0.5);
         }
 
         .event-card.special .event-symbol {
-          color: var(--vip-gold);
+          color: rgba(10, 215, 161, 1);
         }
 
         .event-card.special:hover .event-symbol {
-          color: var(--player-green);
+          color: rgba(10, 215, 161, 1);
+        }
+
+        .event-card.special .event-name {
+          font-size: 2.6rem !important;
+          font-weight: 800;
+          letter-spacing: 1px;
+          margin-bottom: 0.5rem;
+        }
+
+        .btn-enhanced {
+          background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+          border: 2px solid rgba(10, 215, 161, 0.8) !important;
+          color: rgba(10, 215, 161, 1) !important;
+          border-radius: 8px !important;
+          padding: 10px 20px !important;
+          font-weight: 600 !important;
+          font-size: 0.9rem !important;
+          transition: all 0.3s ease !important;
+          position: relative !important;
+          overflow: hidden !important;
+        }
+
+        .btn-enhanced::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(10, 215, 161, 0.3), transparent);
+          transition: left 0.6s ease;
+        }
+
+        .btn-enhanced:hover::before {
+          left: 100%;
+        }
+
+        .btn-enhanced:hover {
+          background: rgba(10, 215, 161, 1) !important;
+          color: black !important;
+          transform: translateY(-2px) !important;
+          box-shadow: 0 8px 25px rgba(10, 215, 161, 0.4) !important;
         }
 
         .btn-special {
-          background: var(--vip-gold) !important;
-          border-color: var(--vip-gold) !important;
+          background: rgba(10, 215, 161, 1) !important;
+          border-color: rgba(10, 215, 161, 1) !important;
           color: var(--bg-primary) !important;
         }
 
         .btn-special:hover {
           background: transparent !important;
-          color: var(--vip-gold) !important;
-          box-shadow: 0 5px 20px rgba(255, 191, 0, 0.5) !important;
+          color: rgba(10, 215, 161, 1) !important;
+          box-shadow: 0 5px 20px rgba(10, 215, 161, 0.5) !important;
         }
 
         .special-modal-symbol {
-          color: var(--vip-gold) !important;
+          color: rgba(10, 215, 161, 1) !important;
         }
 
         .modal-content {
-          border-color: var(--vip-gold) !important;
+          border-color: rgba(10, 215, 161, 1) !important;
+        }
+
+        .modal-header {
+          background: linear-gradient(135deg, rgba(10, 215, 161, 0.08) 0%, rgba(0, 0, 0, 0.95) 100%) !important;
+          border-radius: 12px 12px 0 0 !important;
+          padding: 2rem !important;
+          border-bottom: 1px solid rgba(10, 215, 161, 0.2) !important;
         }
 
         .modal-rules li::before {
-          color: var(--vip-gold) !important;
-        }
-
-        .special-prizes {
-          background: rgba(255, 191, 0, 0.15) !important;
-          border-color: rgba(255, 191, 0, 0.4) !important;
+          color: rgba(10, 215, 161, 1) !important;
         }
 
         @media (max-width: 768px) {

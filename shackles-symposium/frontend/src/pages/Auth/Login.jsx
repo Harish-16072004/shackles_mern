@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import Loader from '../../components/common/Loader';
 import '../../styles/Login.css';
+import ScrollToTop from '../../components/common/ScrollToTop';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -70,7 +71,7 @@ const Login = () => {
           <div className="login-header">
             <div className="symbol-decoration">■</div>
             <h1 className="login-title">Welcome Back</h1>
-            <p className="login-subtitle">Login to access your SHACKLES 2025 account</p>
+            <p className="login-subtitle">Login to access your SHACKLES 25-26 account</p>
           </div>
 
           {error && (
@@ -165,7 +166,6 @@ const Login = () => {
               ) : (
                 <>
                   <span>Login</span>
-                  <span className="btn-symbol">◈</span>
                 </>
               )}
             </button>
@@ -175,7 +175,7 @@ const Login = () => {
             <p className="footer-text">
               Don't have an account?{' '}
               <Link to="/register" className="register-link">
-                Register for SHACKLES 2025
+                Register for SHACKLES 25-26
               </Link>
             </p>
           </div>
@@ -188,6 +188,8 @@ const Login = () => {
           <div className="decoration-diamond diamond-1">◈</div>
         </div>
       </div>
+      
+      <ScrollToTop theme="default" />
     </div>
   );
 };

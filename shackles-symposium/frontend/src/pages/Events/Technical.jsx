@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
 import '../../styles/Technical.css';
+import ScrollToTop from '../../components/common/ScrollToTop';
 
 // Updated: Oct 11, 2025 - Latest content changes
 const Technical = () => {
@@ -197,13 +198,17 @@ const Technical = () => {
                           <p className="coordinator-name">
                             {event.coordinators?.[0]?.name || event.coordinator?.name || 'TBA'}
                           </p>
-                          <p className="coordinator-phone">
+                          <a 
+                            href={`tel:${event.coordinators?.[0]?.phone || event.coordinator?.phone || ''}`}
+                            className="coordinator-phone"
+                            onClick={(e) => e.stopPropagation()}
+                          >
                             {event.coordinators?.[0]?.phone || event.coordinator?.phone || 'TBA'}
-                          </p>
+                          </a>
                         </div>
                       </div>
                       <div className="event-actions">
-                        <button className="btn-view-details">View Details</button>
+                        <button className="btn-view-details btn-enhanced">View Details</button>
                         {isAuthenticated && (
                           <button 
                             className={`btn-register-event ${isEventRegistered(eventId) ? 'registered' : ''}`}
@@ -251,23 +256,17 @@ const Technical = () => {
             </div>
 
             <div className="modal-section">
-              <h3>Prizes</h3>
-              <p className="modal-prizes">
-                {selectedEvent.prizes?.first 
-                  ? `🥇 ${selectedEvent.prizes.first} | 🥈 ${selectedEvent.prizes.second || 'TBA'} | 🥉 ${selectedEvent.prizes.third || 'TBA'}`
-                  : selectedEvent.prizes || 'To be announced'}
-              </p>
-            </div>
-
-            <div className="modal-section">
               <h3>Event Coordinator</h3>
               <div className="modal-coordinator">
                 <p><strong>
                   {selectedEvent.coordinators?.[0]?.name || selectedEvent.coordinator?.name || 'TBA'}
                 </strong></p>
-                <p>
+                <a 
+                  href={`tel:${selectedEvent.coordinators?.[0]?.phone || selectedEvent.coordinator?.phone || ''}`}
+                  onClick={(e) => e.stopPropagation()}
+                >
                   {selectedEvent.coordinators?.[0]?.phone || selectedEvent.coordinator?.phone || 'TBA'}
-                </p>
+                </a>
               </div>
             </div>
 
@@ -297,6 +296,59 @@ const Technical = () => {
           Register Now
         </Link>
       </section>
+
+      <ScrollToTop theme="technical" />
+
+      <style jsx>{`
+        .event-card.technical .event-name {
+          font-size: 2.6rem !important;
+          font-weight: 800;
+          letter-spacing: 1px;
+          margin-bottom: 0.5rem;
+        }
+
+        .btn-enhanced {
+          background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+          border: 2px solid var(--tech-blue) !important;
+          color: var(--tech-blue) !important;
+          border-radius: 8px !important;
+          padding: 10px 20px !important;
+          font-weight: 600 !important;
+          font-size: 0.9rem !important;
+          transition: all 0.3s ease !important;
+          position: relative !important;
+          overflow: hidden !important;
+        }
+
+        .btn-enhanced::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.3), transparent);
+          transition: left 0.6s ease;
+        }
+
+        .btn-enhanced:hover::before {
+          left: 100%;
+        }
+
+        .btn-enhanced:hover {
+          background: var(--tech-blue) !important;
+          color: white !important;
+          transform: translateY(-2px) !important;
+          box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4) !important;
+        }
+
+        .modal-header {
+          background: linear-gradient(135deg, rgba(52, 152, 219, 0.08) 0%, rgba(0, 0, 0, 0.95) 100%) !important;
+          border-radius: 12px 12px 0 0 !important;
+          padding: 2rem !important;
+          border-bottom: 1px solid rgba(52, 152, 219, 0.2) !important;
+        }
+      `}</style>
     </div>
   );
 };

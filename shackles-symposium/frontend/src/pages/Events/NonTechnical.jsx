@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
 import '../../styles/Technical.css';
+import ScrollToTop from '../../components/common/ScrollToTop';
 
 // Updated: Oct 11, 2025 - Latest content changes
 const NonTechnical = () => {
@@ -157,13 +158,17 @@ const NonTechnical = () => {
                     <p className="coordinator-name">
                       {event.coordinators?.[0]?.name || event.coordinator?.name || 'TBA'}
                     </p>
-                    <p className="coordinator-phone">
+                    <a 
+                      href={`tel:${event.coordinators?.[0]?.phone || event.coordinator?.phone || ''}`}
+                      className="coordinator-phone"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       {event.coordinators?.[0]?.phone || event.coordinator?.phone || 'TBA'}
-                    </p>
+                    </a>
                   </div>
                 </div>
                 <div className="event-actions">
-                  <button className="btn-view-details btn-non-tech">View Details</button>
+                  <button className="btn-view-details btn-non-tech btn-enhanced">View Details</button>
                   {isAuthenticated && (
                     <button 
                       className={`btn-register-event ${isEventRegistered(event._id || event.id) ? 'registered' : ''}`}
@@ -210,23 +215,17 @@ const NonTechnical = () => {
             </div>
 
             <div className="modal-section">
-              <h3>Prizes</h3>
-              <p className="modal-prizes">
-                {selectedEvent.prizes?.first 
-                  ? `🥇 ${selectedEvent.prizes.first} | 🥈 ${selectedEvent.prizes.second || 'TBA'} | 🥉 ${selectedEvent.prizes.third || 'TBA'}`
-                  : selectedEvent.prizes || 'To be announced'}
-              </p>
-            </div>
-
-            <div className="modal-section">
               <h3>Event Coordinator</h3>
               <div className="modal-coordinator">
                 <p><strong>
                   {selectedEvent.coordinators?.[0]?.name || selectedEvent.coordinator?.name || 'TBA'}
                 </strong></p>
-                <p>
+                <a 
+                  href={`tel:${selectedEvent.coordinators?.[0]?.phone || selectedEvent.coordinator?.phone || ''}`}
+                  onClick={(e) => e.stopPropagation()}
+                >
                   {selectedEvent.coordinators?.[0]?.phone || selectedEvent.coordinator?.phone || 'TBA'}
-                </p>
+                </a>
               </div>
             </div>
 
@@ -257,33 +256,35 @@ const NonTechnical = () => {
         </Link>
       </section>
 
+      <ScrollToTop theme="non-technical" />
+
       <style jsx>{`
         .non-tech-symbol,
         .non-tech-title {
-          color: var(--player-green) !important;
-          text-shadow: 0 0 30px rgba(10, 215, 161, 0.6) !important;
+          color: rgba(0, 168, 232, 1) !important;
+          text-shadow: 0 0 30px rgba(0, 168, 232, 0.8) !important;
         }
 
         .event-card.non-technical {
-          border-color: var(--player-green);
-          background: linear-gradient(135deg, rgba(10, 215, 161, 0.05) 0%, rgba(0, 0, 0, 0.8) 100%);
+          border-color: rgba(0, 168, 232, 0.5);
+          background: linear-gradient(135deg, rgba(0, 168, 232, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%);
         }
 
         .event-card.non-technical::before {
-          background: radial-gradient(circle, rgba(10, 215, 161, 0.1) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(0, 168, 232, 0.2) 0%, transparent 70%);
         }
 
         .event-card.non-technical:hover {
-          border-color: var(--guard-pink);
-          box-shadow: 0 20px 60px rgba(10, 215, 161, 0.5);
+          border-color: rgba(0, 168, 232, 0.8);
+          box-shadow: 0 20px 60px rgba(0, 168, 232, 0.5);
         }
 
         .event-card.non-technical .event-symbol {
-          color: var(--player-green);
+          color: rgba(0, 168, 232, 1);
         }
 
         .event-card.non-technical:hover .event-symbol {
-          color: var(--guard-pink);
+          color: rgba(0, 168, 232, 1);
         }
 
         .event-card.non-technical .event-name {
@@ -293,27 +294,69 @@ const NonTechnical = () => {
           margin-bottom: 0.5rem;
         }
 
+        .btn-enhanced {
+          background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+          border: 2px solid rgba(0, 168, 232, 1) !important;
+          color: white !important;
+          border-radius: 8px !important;
+          padding: 10px 20px !important;
+          font-weight: 600 !important;
+          font-size: 0.9rem !important;
+          transition: all 0.3s ease !important;
+          position: relative !important;
+          overflow: hidden !important;
+        }
+
+        .btn-enhanced::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(0, 168, 232, 0.4), transparent);
+          transition: left 0.6s ease;
+        }
+
+        .btn-enhanced:hover::before {
+          left: 100%;
+        }
+
+        .btn-enhanced:hover {
+          background: rgba(0, 168, 232, 1) !important;
+          color: black !important;
+          transform: translateY(-2px) !important;
+          box-shadow: 0 8px 25px rgba(0, 168, 232, 0.5) !important;
+        }
+
         .btn-non-tech {
-          background: var(--player-green) !important;
-          border-color: var(--player-green) !important;
+          background: rgba(0, 168, 232, 1) !important;
+          border-color: rgba(0, 168, 232, 1) !important;
         }
 
         .btn-non-tech:hover {
           background: transparent !important;
-          color: var(--player-green) !important;
-          box-shadow: 0 5px 20px rgba(10, 215, 161, 0.5) !important;
+          color: rgba(0, 168, 232, 1) !important;
+          box-shadow: 0 5px 20px rgba(0, 168, 232, 0.6) !important;
         }
 
         .non-tech-modal-symbol {
-          color: var(--player-green) !important;
+          color: rgba(0, 168, 232, 1) !important;
         }
 
         .modal-content {
-          border-color: var(--player-green) !important;
+          border-color: rgba(0, 168, 232, 1) !important;
+        }
+
+        .modal-header {
+          background: linear-gradient(135deg, rgba(0, 168, 232, 0.1) 0%, rgba(0, 0, 0, 0.95) 100%) !important;
+          border-radius: 12px 12px 0 0 !important;
+          padding: 2rem !important;
+          border-bottom: 1px solid rgba(0, 168, 232, 0.3) !important;
         }
 
         .modal-rules li::before {
-          color: var(--player-green) !important;
+          color: rgba(0, 168, 232, 1) !important;
         }
       `}</style>
     </div>

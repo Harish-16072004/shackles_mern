@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import api from '../services/api';
 import '../styles/Workshop.css';
 import '../styles/Home_NEW.css'; // Import for button styles
+import ScrollToTop from '../components/common/ScrollToTop';
 
 const Workshop = () => {
   const [registeredWorkshops, setRegisteredWorkshops] = useState(new Set());
@@ -20,39 +21,23 @@ const Workshop = () => {
       name: 'Additive Manufacturing Workshop',
       time: '10:00 AM - 1:00 PM',
       date: 'October 23, 2025',
-      description: 'Learn about 3D printing technologies, CAD design for additive manufacturing, and hands-on experience with 3D printers.',
-      topics: [
-        'Introduction to Additive Manufacturing',
-        'Types of 3D Printing Technologies',
-        'CAD Design for 3D Printing',
-        'Material Selection and Properties',
-        'Hands-on 3D Printer Operation',
-        'Post-Processing Techniques',
-      ],
-      trainer: 'Industry Expert from Leading 3D Printing Company',
+      description: 'An additive manufacturing workshop introduces the process of building three-dimensional objects layer-by-layer directly from a digital model. It typically covers various AM technologies, materials (polymers, metals), design principles like Design for Additive Manufacturing (DfAM), and post-processing techniques. Participants learn how AM enables design complexity, rapid prototyping, and the production of customized or lightweight functional parts across multiple industries.',
+      trainer: 'Dr.S.M.Sivagami',
       coordinator: {
         name: 'Workshop Team',
-        phone: '+91 9514585887',
+        phone: '+91 9342034079',
       },
     },
     {
-      id: 'iot-workshop',
-      name: 'IoT (Internet of Things) Workshop',
+      id: 'Smart Manufacturing',
+      name: 'Smart Manufacturing Workshop',
       time: '2:00 PM - 5:00 PM',
       date: 'October 23, 2025',
-      description: 'Explore the world of IoT with hands-on projects using sensors, microcontrollers, and cloud integration.',
-      topics: [
-        'Introduction to IoT Architecture',
-        'Arduino and ESP32 Programming',
-        'Sensor Integration and Data Collection',
-        'Cloud Platforms (ThingSpeak, Blynk)',
-        'Building Smart Home Automation',
-        'Real-world IoT Applications',
-      ],
-      trainer: 'Certified IoT Professional',
+      description: 'A Smart manufacturing workshop explores the integration of advanced technologies like AI, IoT, and data analytics into production systems. Participants will learn how to leverage these tools to optimize operations, enhance efficiency, improve quality control, and enable real-time decision-making, ultimately driving the shift towards a more connected and adaptive industrial landscape.',
+      trainer: 'Certified Professional',
       coordinator: {
         name: 'Workshop Team',
-        phone: '+91 9384583077',
+        phone: '+91 9600463229',
       },
     },
   ];
@@ -132,10 +117,6 @@ const Workshop = () => {
         <div className="workshop-container">
           {workshops.map((workshop) => (
             <div key={workshop._id || workshop.id} className="workshop-card">
-              <div className="workshop-badge">
-                <span className="badge-text">Workshop</span>
-              </div>
-              
               <h2 className="workshop-name">{workshop.name}</h2>
               
               <div className="workshop-timing">
@@ -186,9 +167,13 @@ const Workshop = () => {
                   <p className="coordinator-name">
                     {workshop.coordinators?.[0]?.name || workshop.coordinator?.name || 'Workshop Team'}
                   </p>
-                  <p className="coordinator-phone">
+                  <a 
+                    href={`tel:${workshop.coordinators?.[0]?.phone || workshop.coordinator?.phone || ''}`}
+                    className="coordinator-phone"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     {workshop.coordinators?.[0]?.phone || workshop.coordinator?.phone || 'TBA'}
-                  </p>
+                  </a>
                 </div>
               </div>
 
@@ -255,6 +240,8 @@ const Workshop = () => {
           </Link>
         </div>
       </section>
+      
+      <ScrollToTop theme="workshop" />
     </div>
   );
 };

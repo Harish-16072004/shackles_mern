@@ -7,6 +7,7 @@ import general from '../../assets/images/299_qr.webp';
 import workshop from '../../assets/images/199_qr.webp';
 import both from '../../assets/images/449_qr.webp';
 import dummy from '../../assets/images/ph.webp';
+import ScrollToTop from '../../components/common/ScrollToTop';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -75,11 +76,93 @@ const Register = () => {
   // Fallback placeholder (base64 encoded simple image)
   const fallbackQR = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzFhMWExYSIvPjx0ZXh0IHg9IjUwJSIgeT0iNDUlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlFSIENvZGU8L3RleHQ+PHRleHQgeD0iNTAlIiB5PSI1NSUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2FhYSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UGxhY2Vob2xkZXI8L3RleHQ+PC9zdmc+';
 
+  // Validation functions
+  const validateName = (name) => {
+    // Only letters, spaces, and basic punctuation
+    const nameRegex = /^[a-zA-Z\s.'-]+$/;
+    return nameRegex.test(name);
+  };
+
+  const validateCollegeDept = (text) => {
+    // Only letters and spaces (no numbers)
+    const textRegex = /^[a-zA-Z\s]+$/;
+    return textRegex.test(text);
+  };
+
+  const validatePhone = (phone) => {
+    // Only digits, exactly 10 digits
+    const phoneRegex = /^\d{10}$/;
+    return phoneRegex.test(phone);
+  };
+
+  const validateEmail = (email) => {
+    // Email validation - only @ and . allowed as special characters
+    const emailRegex = /^[a-zA-Z0-9]+@[a-zA-Z0-9]+\.[a-zA-Z]+$/;
+    return emailRegex.test(email);
+  };
+
+  const validateTransactionId = (id) => {
+    // Alphanumeric and basic special characters
+    const idRegex = /^[a-zA-Z0-9\-_]+$/;
+    return idRegex.test(id);
+  };
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+    
+    // Real-time validation and filtering
+    let filteredValue = value;
+    
+    if (type === 'checkbox') {
+      setFormData(prev => ({
+        ...prev,
+        [name]: checked
+      }));
+      setError('');
+      return;
+    }
+
+    // Apply filters based on field name
+    switch(name) {
+      case 'firstName':
+      case 'lastName':
+        // Only allow letters, spaces, and basic punctuation
+        filteredValue = value.replace(/[^a-zA-Z\s.'-]/g, '');
+        break;
+      
+      case 'phone':
+        // Only allow digits, max 10
+        filteredValue = value.replace(/\D/g, '').slice(0, 10);
+        break;
+      
+      case 'email':
+        // Only allow letters, numbers, @, and .
+        filteredValue = value.replace(/[^a-zA-Z0-9@.]/g, '');
+        break;
+      
+      case 'college':
+      case 'department':
+        // Only allow letters and spaces (no numbers or special characters)
+        filteredValue = value.replace(/[^a-zA-Z\s]/g, '');
+        break;
+      
+      case 'collegeLocation':
+        // Allow letters, numbers, spaces, and basic punctuation
+        filteredValue = value.replace(/[^a-zA-Z0-9\s.,'()-]/g, '');
+        break;
+      
+      case 'transactionId':
+        // Only allow alphanumeric, hyphens, and underscores
+        filteredValue = value.replace(/[^a-zA-Z0-9\-_]/g, '');
+        break;
+      
+      default:
+        filteredValue = value;
+    }
+
     setFormData(prev => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: filteredValue
     }));
     setError('');
   };
@@ -137,20 +220,71 @@ const Register = () => {
   };
 
   const validateStep1 = () => {
+    // Check if all required fields are filled
     if (!formData.firstName || !formData.lastName || !formData.email || 
         !formData.phone || !formData.college || !formData.department || 
         !formData.year || !formData.collegeLocation) {
       setError('Please fill in all personal details');
       return false;
     }
-    if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      setError('Please enter a valid email address');
+    
+    // Validate first name
+    if (!validateName(formData.firstName)) {
+      setError('First name should only contain letters, spaces, and basic punctuation');
       return false;
     }
-    if (!/^[6-9]\d{9}$/.test(formData.phone)) {
+    if (formData.firstName.length < 2) {
+      setError('First name must be at least 2 characters long');
+      return false;
+    }
+    
+    // Validate last name
+    if (!validateName(formData.lastName)) {
+      setError('Last name should only contain letters, spaces, and basic punctuation');
+      return false;
+    }
+    if (formData.lastName.length < 2) {
+      setError('Last name must be at least 2 characters long');
+      return false;
+    }
+    
+    // Validate email
+    if (!validateEmail(formData.email)) {
+      setError('Please enter a valid email address (only letters, numbers, @, and . allowed)');
+      return false;
+    }
+    
+    // Validate phone
+    if (!validatePhone(formData.phone)) {
       setError('Please enter a valid 10-digit phone number');
       return false;
     }
+    if (!/^[6-9]/.test(formData.phone)) {
+      setError('Phone number must start with 6, 7, 8, or 9');
+      return false;
+    }
+    
+    // Validate college name
+    if (!validateCollegeDept(formData.college)) {
+      setError('College name should only contain letters and spaces (no numbers)');
+      return false;
+    }
+    if (formData.college.length < 3) {
+      setError('College name must be at least 3 characters long');
+      return false;
+    }
+    
+    // Validate department
+    if (!validateCollegeDept(formData.department)) {
+      setError('Department name should only contain letters and spaces (no numbers)');
+      return false;
+    }
+    if (formData.department.length < 2) {
+      setError('Department name must be at least 2 characters long');
+      return false;
+    }
+    
+    // Validate password
     if (!formData.password || formData.password.length < 6) {
       setError('Password must be at least 6 characters long');
       return false;
@@ -159,6 +293,7 @@ const Register = () => {
       setError('Passwords do not match');
       return false;
     }
+    
     return true;
   };
 
@@ -169,6 +304,14 @@ const Register = () => {
     }
     if (!formData.transactionId) {
       setError('Please enter transaction ID');
+      return false;
+    }
+    if (!validateTransactionId(formData.transactionId)) {
+      setError('Transaction ID should only contain letters, numbers, hyphens, and underscores');
+      return false;
+    }
+    if (formData.transactionId.length < 4) {
+      setError('Transaction ID must be at least 4 characters long');
       return false;
     }
     if (!formData.paymentScreenshot) {
@@ -263,7 +406,7 @@ const Register = () => {
         <div className="register-card">
           <div className="register-header">
             <div className="symbol-decoration">◈</div>
-            <h1 className="register-title">Join SHACKLES 2025</h1>
+            <h1 className="register-title">Join SHACKLES 25-26</h1>
             <p className="register-subtitle">National Level Technical Symposium</p>
             
             <div className="progress-bar">
@@ -303,6 +446,7 @@ const Register = () => {
                       onChange={handleChange}
                       placeholder="Enter your first name"
                       className="form-input"
+                      maxLength="50"
                       required
                     />
                   </div>
@@ -317,6 +461,7 @@ const Register = () => {
                       onChange={handleChange}
                       placeholder="Enter your last name"
                       className="form-input"
+                      maxLength="50"
                       required
                     />
                   </div>
@@ -361,6 +506,7 @@ const Register = () => {
                     onChange={handleChange}
                     placeholder="Your college/institution name"
                     className="form-input"
+                    maxLength="150"
                     required
                   />
                 </div>
@@ -375,6 +521,7 @@ const Register = () => {
                     onChange={handleChange}
                     placeholder="City, State"
                     className="form-input"
+                    maxLength="100"
                     required
                   />
                 </div>
@@ -390,6 +537,7 @@ const Register = () => {
                       onChange={handleChange}
                       placeholder="e.g., Mechanical Engineering"
                       className="form-input"
+                      maxLength="100"
                       required
                     />
                   </div>
@@ -566,6 +714,7 @@ const Register = () => {
                       onChange={handleChange}
                       placeholder="Enter transaction/reference ID"
                       className="form-input"
+                      maxLength="50"
                       required
                     />
                   </div>
@@ -645,6 +794,8 @@ const Register = () => {
           </div>
         </div>
       </div>
+      
+      <ScrollToTop theme="default" />
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import '../styles/Team.css';
+import ScrollToTop from '../components/common/ScrollToTop';
 
 // Import team member images
 import ganeshImage from '../assets/images/GANESH_MOORTHI.webp';
@@ -129,14 +130,14 @@ const Team = () => {
   ];
 
   const officeBearers = [
-    { name: 'KILLIVALAVAN S', designation: 'General Secretary', linkedin: '#', image: getMemberImage('KILLIVALAVAN S') },
+    { name: 'KILLIVALAVAN S', designation: 'General Secretary', linkedin: 'https://www.linkedin.com/in/killivalavan-s05', image: getMemberImage('KILLIVALAVAN S') },
     { name: 'ABIRAMI N', designation: 'General Secretary', linkedin: '#', image: getMemberImage('ABIRAMI N') },
     { name: 'HARISH J', designation: 'Accounts Secretary', linkedin: '#', image: getMemberImage('HARISH J') },
     { name: 'SIVA G', designation: 'Accounts Secretary', linkedin: '#', image: getMemberImage('SIVA G') },
-    { name: 'MOHAN V', designation: 'Technical Director', linkedin: '#', image: getMemberImage('MOHAN V') },
-    { name: 'BAVINA M', designation: 'Technical Director', linkedin: '#', image: getMemberImage('BAVINA M') },
-    { name: 'VIGNESHWARAN K', designation: 'Technical Director', linkedin: '#', image: getMemberImage('VIGNESHWARAN K') },
-    { name: 'PRABUVELSUNDAR S R', designation: 'Event Director', linkedin: '#', image: getMemberImage('PRABUVELSUNDAR S R') },
+    { name: 'MOHAN V', designation: 'Technical Director', linkedin: 'https://www.linkedin.com/in/mohan-v-41988b2a5', image: getMemberImage('MOHAN V') },
+    { name: 'BAVINA M', designation: 'Technical Director', linkedin: 'https://www.linkedin.com/in/bavinamahadevan', image: getMemberImage('BAVINA M') },
+    { name: 'VIGNESHWARAN K', designation: 'Technical Director', linkedin: 'https://www.linkedin.com/in/vignesh-vicky-003b9526a', image: getMemberImage('VIGNESHWARAN K') },
+    { name: 'PRABUVELSUNDAR S R', designation: 'Event Director', linkedin: 'https://www.linkedin.com/in/prabuvelsundar-s-r-0343a2276', image: getMemberImage('PRABUVELSUNDAR S R') },
     { name: 'SAKTHIVEL K', designation: 'Event Director', linkedin: '#', image: getMemberImage('SAKTHIVEL') },
     { name: 'SURYA R', designation: 'Design and Media Director', linkedin: '#', image: getMemberImage('SURYA R') },
     { name: 'NISHWATH FATHIMA M', designation: 'Design and Media Director', linkedin: '#', image: getMemberImage('NISHWATH FATHIMA M') },
@@ -144,31 +145,31 @@ const Team = () => {
   ];
 
   const executives = [
-    { name: 'ASWIN P', role: 'Student Executive', linkedin: '#', image: getMemberImage('ASWIN P') },
+    { name: 'ASWIN P', role: 'Student Executive', linkedin: 'https://www.linkedin.com/in/aswin-padmanapan-97ab25292', image: getMemberImage('ASWIN P') },
     { name: 'MUKILANDRAN C D', role: 'Student Executive', linkedin: '#', image: getMemberImage('MUKILANDRAN C D') },
     { name: 'MANJU S', role: 'Financial Executive', linkedin: '#', image: getMemberImage('MANJU S') },
-    { name: 'PREM K', role: 'Financial Executive', linkedin: '#', image: getMemberImage('PREM K') },
+    { name: 'PREM K', role: 'Financial Executive', linkedin: 'https://www.linkedin.com/in/prem-kumar-1106602a5', image: getMemberImage('PREM K') },
     { name: 'PARAMESWARAN S', role: 'Event Executive', linkedin: '#', image: getMemberImage('PARAMESWARAN S') },
-    { name: 'MAARISH AADITH M', role: 'Event Executive', linkedin: '#', image: getMemberImage('MAARISH AADITH M') },
+    { name: 'MAARISH AADITH M', role: 'Event Executive', linkedin: 'https://www.linkedin.com/in/marish-aadith-m-6303962a6', image: getMemberImage('MAARISH AADITH M') },
     { name: 'VARUNRAJ V', role: 'Design Executive', linkedin: '#', image: getMemberImage('VARUNRAJ V') },
     { name: 'NITHISH KUMAR A', role: 'Design Executive', linkedin: '#', image: getMemberImage('NITHISH KUMAR S') },
-    { name: 'SOWMITHA S', role: 'Media Executive', linkedin: '#', image: getMemberImage('SOWMITHA S') },
+    { name: 'SOWMITHA S', role: 'Media Executive', linkedin: 'https://www.linkedin.com/in/sowmitha-s-8328882a5', image: getMemberImage('SOWMITHA S') },
     { name: 'HARIPRASATH S', role: 'Media Executive', linkedin: '#', image: getMemberImage('HARIPRASATH S') },
   ];
 
   const coordinators = [
     { name: 'AKILAN K', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('AKILAN K') },
-    { name: 'ANITHA M', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('ANITHA M') },
-    { name: 'ARAVIND A', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('ARAVIND A') },
+    { name: 'ANITHA M', role: 'COORDINATOR', linkedin: 'https://www.linkedin.com/in/anitha-m-051625357', image: getMemberImage('ANITHA M') },
+    { name: 'ARAVIND A', role: 'COORDINATOR', linkedin: 'https://www.linkedin.com/in/aravind6626', image: getMemberImage('ARAVIND A') },
     { name: 'GANESH MOORTHI K', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('GANESH MOORTHI K') },
-    { name: 'GNANAPRAKASH D T', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('GNANAPRAKASH D T') },
-    { name: 'KAUSHIK KUMAR', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('KAUSHIK KUMAR') },
+    { name: 'GNANAPRAKASH D T', role: 'COORDINATOR', linkedin: 'https://www.linkedin.com/in/gnanaprakash-dt-463625357', image: getMemberImage('GNANAPRAKASH D T') },
+    { name: 'KAUSHIK KUMAR', role: 'COORDINATOR', linkedin: 'https://www.linkedin.com/in/kaushik-kumar-s-r-4733b3357', image: getMemberImage('KAUSHIK KUMAR') },
     { name: 'NIDHARSHAN S S', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('NIDHARSHAN S S') },
-    { name: 'PADMALOSANA S', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('PADMALOSANA S') },
+    { name: 'PADMALOSANA S', role: 'COORDINATOR', linkedin: 'https://www.linkedin.com/in/padmalosana-s-85b111357', image: getMemberImage('PADMALOSANA S') },
     { name: 'POORNITHA V', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('POORNITHA V') },
     { name: 'PRAJIT AJAY S', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('PRAJIT AJAY S') },
-    { name: 'SATHISH S', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('SATHISH S') },
-    { name: 'SURESH C', role: 'COORDINATOR', linkedin: '#', image: getMemberImage('SURESH C') },
+    { name: 'SATHISH S', role: 'COORDINATOR', linkedin: 'https://www.linkedin.com/in/sathish-sathish-2b8112357', image: getMemberImage('SATHISH S') },
+    { name: 'SURESH C', role: 'COORDINATOR', linkedin: 'https://www.linkedin.com/in/suresh-cithaiah-415aa0327', image: getMemberImage('SURESH C') },
   ];
 
   return (
@@ -177,7 +178,7 @@ const Team = () => {
         <h1 className="team-title">Our Team</h1>
         <p className="team-subtitle">Meet the Mechanical Engineering Association</p>
         <p className="team-desc">
-          The dedicated team behind SHACKLES 2025
+          The dedicated team behind SHACKLES 25-26
         </p>
       </section>
 
@@ -310,12 +311,14 @@ const Team = () => {
 
       {/* CTA */}
       <section className="team-cta">
-        <h2>Join Us at SHACKLES 2025</h2>
+        <h2>Join Us at SHACKLES 25-26</h2>
         <p>Be part of an unforgettable experience</p>
-        <Link to="/maintenance" className="btn-register-base btn-register-maintenance btn-register-large">
-          Registration Coming Soon 🔧
+        <Link to="/register" className="btn-register-base btn-register-maintenance btn-register-large">
+          REGISTER NOW
         </Link>
       </section>
+      
+      <ScrollToTop theme="team" />
     </div>
   );
 };

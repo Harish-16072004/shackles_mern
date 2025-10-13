@@ -4,6 +4,7 @@ import '../styles/Home_NEW.css';
 import acgcetLogo from '../assets/images/ACGCET.webp';
 import departmentLogo from '../assets/images/DEPARTMENT.webp';
 import shacklesLogo from '../assets/images/ASSOLOGO.webp';
+import ScrollToTop from '../components/common/ScrollToTop';
 
 function Home() {
   const location = useLocation();
@@ -319,6 +320,8 @@ function Home() {
           </div>
         </div>
       </section>
+      
+      <ScrollToTop theme="home" />
     </div>
   );
 }

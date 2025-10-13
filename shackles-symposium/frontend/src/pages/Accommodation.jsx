@@ -1,20 +1,26 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/Accommodation.css';
+import ScrollToTop from '../components/common/ScrollToTop';
 
 const Accommodation = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    checkInDate: '',
-    checkOutDate: '',
+    selectedDates: [], // Array to hold selected dates
     gender: '',
     agreedToRules: false
   });
 
-  const handleDateChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
+  const toggleDate = (date) => {
+    setFormData(prevData => {
+      const newSelectedDates = prevData.selectedDates.includes(date)
+        ? prevData.selectedDates.filter(d => d !== date)
+        : [...prevData.selectedDates, date];
+      
+      return {
+        ...prevData,
+        selectedDates: newSelectedDates
+      };
     });
   };
 
@@ -33,8 +39,8 @@ const Accommodation = () => {
   };
 
   const handleRegister = () => {
-    if (!formData.checkInDate || !formData.checkOutDate || !formData.gender) {
-      alert('Please fill all the fields');
+    if (formData.selectedDates.length === 0 || !formData.gender) {
+      alert('Please select at least one date and your gender');
       return;
     }
 
@@ -46,8 +52,7 @@ const Accommodation = () => {
     // Store accommodation data in session storage to pass to registration
     sessionStorage.setItem('accommodationData', JSON.stringify({
       needsAccommodation: true,
-      checkInDate: formData.checkInDate,
-      checkOutDate: formData.checkOutDate,
+      selectedDates: formData.selectedDates,
       gender: formData.gender
     }));
 
@@ -97,14 +102,14 @@ const Accommodation = () => {
             <div className="rule-item">
               <span className="rule-number">5.</span>
               <p className="rule-text">
-                ACCOMMODATION WILL BE PROVIDED STRICTLY FOR THE NIGHTS OF OCTOBER 28 AND 29 ONLY. NO EXTENSIONS WILL BE PERMITTED.
+                ACCOMMODATION WILL BE PROVIDED STRICTLY FOR THE NIGHTS OF OCTOBER 23 AND 24 ONLY. NO EXTENSIONS WILL BE PERMITTED.
               </p>
             </div>
 
             <div className="rule-item">
               <span className="rule-number">6.</span>
               <p className="rule-text">
-                PARTICIPANTS ATTENDING WORKSHOPS SCHEDULED ON OCTOBER 29 WILL BE ELIGIBLE FOR ACCOMMODATION ON THAT DATE.
+                PARTICIPANTS ATTENDING WORKSHOPS SCHEDULED ON OCTOBER 23 WILL BE ELIGIBLE FOR ACCOMMODATION ON THAT DATE.
               </p>
             </div>
 
@@ -122,14 +127,14 @@ const Accommodation = () => {
         <div className="form-container">
           <div className="date-selection">
             <button 
-              className={`date-btn ${formData.checkInDate === '2025-10-23' ? 'active' : ''}`}
-              onClick={() => setFormData({ ...formData, checkInDate: '2025-10-23' })}
+              className={`date-btn ${formData.selectedDates.includes('2025-10-23') ? 'active' : ''}`}
+              onClick={() => toggleDate('2025-10-23')}
             >
               OCT 23
             </button>
             <button 
-              className={`date-btn ${formData.checkOutDate === '2025-10-24' ? 'active' : ''}`}
-              onClick={() => setFormData({ ...formData, checkOutDate: '2025-10-24' })}
+              className={`date-btn ${formData.selectedDates.includes('2025-10-24') ? 'active' : ''}`}
+              onClick={() => toggleDate('2025-10-24')}
             >
               OCT 24
             </button>
@@ -162,12 +167,14 @@ const Accommodation = () => {
           <button 
             className="register-btn"
             onClick={handleRegister}
-            disabled={!formData.agreedToRules || !formData.checkInDate || !formData.checkOutDate || !formData.gender}
+            disabled={!formData.agreedToRules || formData.selectedDates.length === 0 || !formData.gender}
           >
             REGISTER
           </button>
         </div>
       </section>
+      
+      <ScrollToTop theme="default" />
     </div>
   );
 };

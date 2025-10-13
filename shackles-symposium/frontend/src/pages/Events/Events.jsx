@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import '../../styles/Events.css';
+import ScrollToTop from '../../components/common/ScrollToTop';
 
 const Events = () => {
   const location = useLocation();
@@ -93,6 +94,8 @@ const Events = () => {
           REGISTER NOW
         </Link>
       </section>
+      
+      <ScrollToTop theme="default" />
     </div>
   );
 };

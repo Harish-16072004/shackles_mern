@@ -108,6 +108,7 @@ app.use('/api/v1/admin', require('./routes/adminRoutes'));
 app.use('/api/v1/attendance', require('./routes/attendanceRoutes'));
 app.use('/api/v1/qr-scan', require('./routes/qrScanRoutes'));
 app.use('/api/v1/accommodation', require('./routes/accommodationRoutes'));
+app.use('/api/v1/contact', require('./routes/contactRoutes'));
 
 // Root route
 app.get('/', (req, res) => {

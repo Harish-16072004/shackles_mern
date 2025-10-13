@@ -1,0 +1,142 @@
+/* Base scroll to top button styles */
+.scroll-to-top {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.scroll-to-top:hover {
+  transform: translateY(-3px);
+}
+
+/* Default theme (Technical - Blue) */
+.scroll-to-top--default,
+.scroll-to-top--technical {
+  background: linear-gradient(135deg, var(--tech-blue, #3498db) 0%, #2980b9 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.scroll-to-top--default:hover,
+.scroll-to-top--technical:hover {
+  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5);
+  background: linear-gradient(135deg, #2980b9 0%, var(--tech-blue, #3498db) 100%);
+}
+
+/* Non-Technical theme (Green) */
+.scroll-to-top--non-technical {
+  background: linear-gradient(135deg, var(--player-green, #0ad7a1) 0%, #00a085 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(10, 215, 161, 0.3);
+}
+
+.scroll-to-top--non-technical:hover {
+  box-shadow: 0 8px 25px rgba(10, 215, 161, 0.5);
+  background: linear-gradient(135deg, #00a085 0%, var(--player-green, #0ad7a1) 100%);
+}
+
+/* Special theme (Gold) */
+.scroll-to-top--special {
+  background: linear-gradient(135deg, var(--vip-gold, #ffbf00) 0%, #d4a24a 100%);
+  color: black;
+  box-shadow: 0 4px 15px rgba(255, 191, 0, 0.3);
+}
+
+.scroll-to-top--special:hover {
+  box-shadow: 0 8px 25px rgba(255, 191, 0, 0.5);
+  background: linear-gradient(135deg, #d4a24a 0%, var(--vip-gold, #ffbf00) 100%);
+}
+
+/* Home/General theme (Purple/Pink gradient) */
+.scroll-to-top--home {
+  background: linear-gradient(135deg, var(--guard-pink, #ff1493) 0%, #8b008b 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+}
+
+.scroll-to-top--home:hover {
+  box-shadow: 0 8px 25px rgba(255, 20, 147, 0.5);
+  background: linear-gradient(135deg, #8b008b 0%, var(--guard-pink, #ff1493) 100%);
+}
+
+/* Admin theme (Dark red) */
+.scroll-to-top--admin {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.scroll-to-top--admin:hover {
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.5);
+  background: linear-gradient(135deg, #c82333 0%, #dc3545 100%);
+}
+
+/* Workshop theme (Orange) */
+.scroll-to-top--workshop {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.scroll-to-top--workshop:hover {
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.5);
+  background: linear-gradient(135deg, #f7931e 0%, #ff6b35 100%);
+}
+
+/* Contact theme (Teal) */
+.scroll-to-top--contact {
+  background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
+}
+
+.scroll-to-top--contact:hover {
+  box-shadow: 0 8px 25px rgba(23, 162, 184, 0.5);
+  background: linear-gradient(135deg, #138496 0%, #17a2b8 100%);
+}
+
+/* Team theme (Gradient purple-blue) */
+.scroll-to-top--team {
+  background: linear-gradient(135deg, #6f42c1 0%, #007bff 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3);
+}
+
+.scroll-to-top--team:hover {
+  box-shadow: 0 8px 25px rgba(111, 66, 193, 0.5);
+  background: linear-gradient(135deg, #007bff 0%, #6f42c1 100%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .scroll-to-top {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-to-top {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    bottom: 15px !important;
+    right: 15px !important;
+  }
+}

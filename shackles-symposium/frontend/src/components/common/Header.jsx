@@ -52,14 +52,18 @@ const Header = () => {
               {/* Show profile link only for regular users, not admin/coordinator */}
               {user?.role === 'user' && (
                 <Link to="/profile" onClick={closeMenu} className="profile-link">
-                  <span className="user-name">{user?.name}</span>
+                  <span className="user-name" title={user?.name}>
+                    {user?.name && user.name.length > 15 
+                      ? `${user.name.substring(0, 15)}...` 
+                      : user?.name}
+                  </span>
                 </Link>
               )}
               
               {/* Show Admin link only for admin/coordinator */}
               {(user?.role === 'admin' || user?.role === 'coordinator') && (
                 <Link to="/admin" onClick={closeMenu} className="admin-link">
-                  Admin
+                  <span title={user?.name}>Admin</span>
                 </Link>
               )}
               
