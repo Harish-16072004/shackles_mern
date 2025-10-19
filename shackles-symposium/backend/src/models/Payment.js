@@ -97,17 +97,13 @@ PaymentSchema.pre('save', async function(next) {
   }
 });
 
-// Mark payment as success
+// Mark payment as success (Manual UPI verification)
 PaymentSchema.methods.markSuccess = async function(paymentDetails = {}) {
   this.status = 'success';
   this.paymentDate = new Date();
   
-  if (paymentDetails.razorpayPaymentId) {
-    this.razorpayPaymentId = paymentDetails.razorpayPaymentId;
-  }
-  if (paymentDetails.razorpaySignature) {
-    this.razorpaySignature = paymentDetails.razorpaySignature;
-  }
+  // Note: Razorpay fields removed - using manual UPI verification only
+  // Payment screenshot and transaction ID are stored in User/Registration model
   
   await this.save();
 };
