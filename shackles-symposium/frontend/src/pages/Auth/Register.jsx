@@ -201,7 +201,7 @@ const Register = () => {
         baseAmount = 199;
         break;
       case 'both':
-        baseAmount = 499;
+        baseAmount = 449;
         break;
       default:
         baseAmount = 0;
@@ -243,8 +243,8 @@ const Register = () => {
       setError('Last name should only contain letters, spaces, and basic punctuation');
       return false;
     }
-    if (formData.lastName.length < 2) {
-      setError('Last name must be at least 2 characters long');
+    if (formData.lastName.length < 1) {
+      setError('Last name must be at least 1 character long');
       return false;
     }
     

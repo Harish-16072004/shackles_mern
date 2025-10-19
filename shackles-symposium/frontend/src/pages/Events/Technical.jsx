@@ -37,9 +37,8 @@ const Technical = () => {
       name: 'INNOVATION DUEL',
       symbol: '■',
       description: "Paper presentation is a platform for aspiring mechanical engineers to showcase their innovative ideas, research insights, and technical prowess. This event aims to encourage analytical thinking, effective communication, and academic research among students. Present your ideas, defend your concepts, and engage in technical discourse with peers and experts in the field.",
-      rules: [
-        'To be added'
-      ],
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1PbNTv1__ETFxqKw7Ecx2srQwVJA2ErH4/view?usp=sharing',
       coordinator: {
         name: 'MOGITH',
         phone: '+91 6374763740',
@@ -50,9 +49,8 @@ const Technical = () => {
       name: 'BRAIN BUSTERS ARENA',
       symbol: '■',
       description: "Brain busters arena is an exciting knowledge-based competition designed to test the core understanding, problem-solving ability, and quick thinking of participants in the field of Mechanical Engineering. The event aims to encourage students to showcase their technical skills, practical knowledge, and awareness of emerging trends in mechanical industries.",
-      rules: [
-        'TO BE ADDED'
-      ],
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1dqhV_6NLaNNmowBuViQaomPZKmsQOCjL/view?usp=sharing',
       coordinator: {
         name: 'JEFFERY SHAKIL',
         phone: '+91 8778531340',
@@ -63,9 +61,8 @@ const Technical = () => {
       name: 'DIMENSIONS FORGE',
       symbol: '■',
       description: 'In CAD Modeling, the participants create detailed digital representations of objects or system using specialized software. This event involves designing in 3D to visualize and plan how something will look. This event will help to enhance your skills in 3D Modeling, Problem solving and time management. ',
-      rules: [
-        'TO BE ADDED'
-      ],
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1mCSVpoRWhIXZJ_vSpDqT7srDUqiLEdxR/view?usp=sharing',
       coordinator: {
         name: 'KUMARAN',
         phone: '+91 9940518112',
@@ -76,9 +73,8 @@ const Technical = () => {
       name: 'SKY SHOT',
       symbol: '■',
       description: 'The Sky shot Challenge is an exciting event where teams of one or two participants design and launch rockets made from pressure-resistant plastic bottles. The rockets use only air pressure and water as their source of energy. Participants can add creative designs and accessories like fins and nose cones. Each bottle can hold up to 2.5 liters of water, and only safe materials are allowed (no glass, sharp objects, electronics, or explosives). Hand pumps and launching pads will be provided. The winner will be decided based on the longest distance covered by the rocket, with extra points for creativity and design.',
-      rules: [
-        'TO BE ADDED'
-      ],
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1QKDu8oMk59nl64fSqCwN0eAYROMTnBpw/view?usp=sharing',
       coordinator: {
         name: 'MUTHUVEL',
         phone: '+91 7904876985',
@@ -88,10 +84,9 @@ const Technical = () => {
       id: 'engine-gamble',
       name: 'ENGINE GAMBLE',
       symbol: '■',
-      description: 'Engine Gamble is an exciting hands-on event designed for budding mechanical minds! In teams of two, participants will assemble and dismantle an IC engine. The challenge isn’t just about speed—it’s about precision, teamwork, and smart handling of tools while following safety protocols. Once the practical task is done, a short viva will test your technical knowledge and understanding of the engine. It’s the ultimate blend of skill, presence of mind, and mechanical passion! ',
-      rules: [
-        'TO BE ADDED',
-      ],
+      description: 'Engine Gamble is an exciting hands-on event designed for budding mechanical minds! In teams of two, participants will assemble and dismantle an IC engine. The challenge isn\'t just about speed—it\'s about precision, teamwork, and smart handling of tools while following safety protocols. Once the practical task is done, a short viva will test your technical knowledge and understanding of the engine. It\'s the ultimate blend of skill, presence of mind, and mechanical passion!',
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1Yff445SBQxnlGhoptXNQ3M9mstMrqQtQ/view?usp=sharing',
       coordinator: {
         name: 'HARIPRASATH',
         phone: '+91 9626583898',
@@ -102,9 +97,8 @@ const Technical = () => {
       name: 'MECH SHOWDOWN',
       symbol: '■',
       description: 'The Mech Showdown is a dynamic team-based challenge designed for mechanical minds! In teams of two, participants will tackle a series of mechanical engineering-themed puzzles, rapid-fire quizzes, and "odd one out" rounds that test your technical knowledge, logical reasoning, and problem-solving speed. From gears to thermodynamics, from materials to mechanisms — only the sharpest duos will make it to the top. Are you ready to outthink, outsmart, and outmatch the rest? ',
-      rules: [
-        'TO BE ADDED',
-      ],
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1rP3dwNxFs7coFFPHwutfbD4D-06sqf1b/view?usp=sharing',
       coordinator: {
         name: 'ANEES AHAMED',
         phone: '+91 9486213899',
@@ -248,11 +242,24 @@ const Technical = () => {
             
             <div className="modal-section">
               <h3>Rules & Regulations</h3>
-              <ul className="modal-rules">
-                {selectedEvent.rules?.map((rule, index) => (
-                  <li key={index}>{rule}</li>
-                )) || <li>Rules to be announced</li>}
-              </ul>
+              {selectedEvent.rules && selectedEvent.rules.length > 0 && (
+                <ul className="modal-rules">
+                  {selectedEvent.rules.map((rule, index) => (
+                    <li key={index}>{rule}</li>
+                  ))}
+                </ul>
+              )}
+              {selectedEvent.rulesLink && (
+                <a 
+                  href={selectedEvent.rulesLink} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="btn-rules-regulations"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  📄 View Rules & Regulations
+                </a>
+              )}
             </div>
 
             <div className="modal-section">

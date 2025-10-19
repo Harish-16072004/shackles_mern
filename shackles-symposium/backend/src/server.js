@@ -25,6 +25,9 @@ connectRedis().catch(err => {
 
 const app = express();
 
+// Trust proxy - Required when behind Nginx reverse proxy
+app.set('trust proxy', 1);
+
 // Body parser middleware
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));

@@ -122,13 +122,10 @@ exports.verifyPayment = async (req, res) => {
     try {
       await sendEmail({
         to: payment.registration.user.email,
-        subject: 'Payment Successful - SHACKLES 2025',
-        template: 'paymentSuccess',
+        template: 'payment-verified',
         context: {
           name: payment.registration.user.name,
-          registrationNumber: registration.registrationNumber,
-          amount: payment.amount,
-          eventName: registration.event?.name || registration.workshop?.title
+          participantId: registration.registrationNumber
         }
       });
     } catch (emailError) {

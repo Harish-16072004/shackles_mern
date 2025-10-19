@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../services/api';
 import './PaymentVerification.css';
 
 const PaymentVerification = () => {
@@ -14,8 +14,6 @@ const PaymentVerification = () => {
   const [notes, setNotes] = useState('');
   const [reason, setReason] = useState('');
 
-  const API_URL = 'http://localhost:5000/api/v1';
-
   useEffect(() => {
     fetchData();
   }, [activeTab]);
@@ -23,19 +21,14 @@ const PaymentVerification = () => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('token');
-      const config = {
-        headers: { Authorization: `Bearer ${token}` }
-      };
-
       if (activeTab === 'pending') {
-        const res = await axios.get(`${API_URL}/admin/payments/pending`, config);
+        const res = await api.get('/admin/payments/pending');
         setPendingPayments(res.data.data);
       } else if (activeTab === 'verified') {
-        const res = await axios.get(`${API_URL}/admin/payments/verified`, config);
+        const res = await api.get('/admin/payments/verified');
         setVerifiedPayments(res.data.data);
       } else if (activeTab === 'stats') {
-        const res = await axios.get(`${API_URL}/admin/payments/stats`, config);
+        const res = await api.get('/admin/payments/stats');
         setStats(res.data.data);
       }
     } catch (error) {
@@ -48,11 +41,9 @@ const PaymentVerification = () => {
 
   const handleVerify = async () => {
     try {
-      const token = localStorage.getItem('token');
-      await axios.put(
-        `${API_URL}/admin/payments/${selectedPayment._id}/verify`,
-        { notes },
-        { headers: { Authorization: `Bearer ${token}` } }
+      await api.put(
+        `/admin/payments/${selectedPayment._id}/verify`,
+        { notes }
       );
       
       alert('Payment verified successfully!');
@@ -73,11 +64,9 @@ const PaymentVerification = () => {
     }
 
     try {
-      const token = localStorage.getItem('token');
-      await axios.put(
-        `${API_URL}/admin/payments/${selectedPayment._id}/reject`,
-        { reason },
-        { headers: { Authorization: `Bearer ${token}` } }
+      await api.put(
+        `/admin/payments/${selectedPayment._id}/reject`,
+        { reason }
       );
       
       alert('Payment rejected');

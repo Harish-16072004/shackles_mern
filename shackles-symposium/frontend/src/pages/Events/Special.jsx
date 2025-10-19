@@ -30,10 +30,9 @@ const Special = () => {
       id: 'vision-trial',
       name: 'VISION TRIAL',
       symbol: '△',
-      description: 'Vision trial empowers students to present innovative ideas with real-world impact. Participants will pitch their concepts to a panel of judges, focusing on innovation, feasibility, and execution. Whether it’s a startup idea, tech solution, or social initiative, this event fosters creativity and entrepreneurship. Winners receive s and mentorship opportunities. Join us and turn your vision into reality! ',
-      rules: [
-        'TO BE ADDED'
-      ],
+      description: 'Vision trial empowers students to present innovative ideas with real-world impact. Participants will pitch their concepts to a panel of judges, focusing on innovation, feasibility, and execution. Whether it\'s a startup idea, tech solution, or social initiative, this event fosters creativity and entrepreneurship. Winners receive prizes and mentorship opportunities. Join us and turn your vision into reality!',
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1cpP-0Qq0JolVvMRuhgx2q8FZaj7GWC8m/view?usp=sharing',
       coordinator: {
         name: 'VIGNESH',
         phone: '+91 9787537488',
@@ -43,10 +42,9 @@ const Special = () => {
       id: 'robo-rumble',
       name: 'ROBO RUMBLE',
       symbol: '△',
-      description: 'Get ready for a showdown on wheels! Participants will bring their own soccer playing robot cars, each equipped with the necessary attachments to tackle a soccer game on a miniaturized soccer field. The aim? Score more goals than your opponent in a fast-paced, action-packed game of robot soccer. Robots must navigate, dribble, and score using their design and control skills. It\'s where strategy meets skill in the race for robotic glory! ',
-      rules: [
-        'TO BE ADDED'
-      ],
+      description: 'Get ready for a showdown on wheels! Participants will bring their own soccer playing robot cars, each equipped with the necessary attachments to tackle a soccer game on a miniaturized soccer field. The aim? Score more goals than your opponent in a fast-paced, action-packed game of robot soccer. Robots must navigate, dribble, and score using their design and control skills. It\'s where strategy meets skill in the race for robotic glory!',
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1Nig1Hczr4GYHyjlEzGcmLYxmwfPQep0j/view?usp=sharing',
       coordinator: {
         name: 'SHYAM SUNDAR',
         phone: '+91 8072372844',
@@ -180,11 +178,24 @@ const Special = () => {
             
             <div className="modal-section">
               <h3>Rules & Regulations</h3>
-              <ul className="modal-rules">
-                {selectedEvent.rules.map((rule, index) => (
-                  <li key={index}>{rule}</li>
-                ))}
-              </ul>
+              {selectedEvent.rules && selectedEvent.rules.length > 0 && (
+                <ul className="modal-rules">
+                  {selectedEvent.rules.map((rule, index) => (
+                    <li key={index}>{rule}</li>
+                  ))}
+                </ul>
+              )}
+              {selectedEvent.rulesLink && (
+                <a 
+                  href={selectedEvent.rulesLink} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="btn-rules-regulations"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  📄 View Rules & Regulations
+                </a>
+              )}
             </div>
 
             <div className="modal-section">

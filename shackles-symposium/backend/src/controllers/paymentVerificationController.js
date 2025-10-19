@@ -118,18 +118,11 @@ exports.verifyPayment = async (req, res) => {
       try {
         await sendEmail({
           to: registration.user.email,
-          subject: 'Payment Verified - SHACKLES 2025 Registration Confirmed ✅',
-          html: `
-            <h2>Payment Verified Successfully!</h2>
-            <p>Dear ${registration.user.name},</p>
-            <p>Your payment has been verified and your registration is now <strong>CONFIRMED</strong>!</p>
-            <p><strong>Registration Number:</strong> ${registration.registrationNumber}</p>
-            <p><strong>Event:</strong> ${registration.event?.name || registration.workshop?.title}</p>
-            <p><strong>Transaction ID:</strong> ${registration.transactionId}</p>
-            <p>Your QR code has been generated. Please show this QR code at the event entrance.</p>
-            <p><img src="${qrUploadResult.url}" alt="QR Code" style="width:200px;height:200px;"/></p>
-            <p>See you at SHACKLES 2025!</p>
-          `
+          template: 'payment-verified',
+          context: {
+            name: registration.user.name,
+            participantId: registration.registrationNumber
+          }
         });
       } catch (emailError) {
         console.error('Email sending failed:', emailError);
@@ -157,16 +150,10 @@ exports.verifyPayment = async (req, res) => {
       try {
         await sendEmail({
           to: registration.user.email,
-          subject: 'Payment Verification Failed - SHACKLES 2025',
-          html: `
-            <h2>Payment Verification Failed</h2>
-            <p>Dear ${registration.user.name},</p>
-            <p>Unfortunately, we were unable to verify your payment for the following reason:</p>
-            <p><strong>${registration.rejectionReason}</strong></p>
-            <p><strong>Event:</strong> ${registration.event?.name || registration.workshop?.title}</p>
-            <p>Please try registering again with a valid payment proof or contact us for assistance.</p>
-            <p>Email: support@shackles2025.com</p>
-          `
+          template: 'payment-rejected',
+          context: {
+            name: registration.user.name
+          }
         });
       } catch (emailError) {
         console.error('Email sending failed:', emailError);

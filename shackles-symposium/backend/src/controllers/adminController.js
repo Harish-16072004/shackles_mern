@@ -545,105 +545,13 @@ exports.verifyPayment = async (req, res) => {
 
     // Send confirmation email with participant ID and QR code
     try {
-      const emailHtml = `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
-          <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
-            <h1 style="color: #ffffff; margin: 0; font-size: 28px;">🎉 Payment Verified!</h1>
-          </div>
-          
-          <div style="background-color: #ffffff; padding: 30px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-            <p style="font-size: 16px; color: #333; margin-bottom: 20px;">Dear <strong>${user.name}</strong>,</p>
-            
-            <p style="font-size: 14px; color: #555; line-height: 1.6;">
-              Congratulations! Your payment for <strong>SHACKLES 2025</strong> has been successfully verified. 
-              We're excited to have you join us!
-            </p>
-
-            <div style="background: linear-gradient(135deg, #0ad7a1 0%, #08b587 100%); padding: 20px; border-radius: 10px; margin: 25px 0; text-align: center;">
-              <p style="color: #ffffff; font-size: 14px; margin: 0 0 10px 0;">Your Participant ID</p>
-              <h2 style="color: #ffffff; font-size: 36px; margin: 0; font-weight: bold; letter-spacing: 2px;">${participantId}</h2>
-            </div>
-
-            <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-              <h3 style="color: #333; font-size: 18px; margin-top: 0;">Registration Details:</h3>
-              <table style="width: 100%; border-collapse: collapse;">
-                <tr>
-                  <td style="padding: 8px 0; color: #666; font-size: 14px;">Participant ID:</td>
-                  <td style="padding: 8px 0; color: #333; font-weight: bold; font-size: 14px;">${participantId}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 8px 0; color: #666; font-size: 14px;">Registration Type:</td>
-                  <td style="padding: 8px 0; color: #333; font-weight: bold; font-size: 14px;">${regTypeLabel}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 8px 0; color: #666; font-size: 14px;">Amount Paid:</td>
-                  <td style="padding: 8px 0; color: #333; font-weight: bold; font-size: 14px;">₹${user.paymentAmount}</td>
-                </tr>
-                <tr>
-                  <td style="padding: 8px 0; color: #666; font-size: 14px;">Transaction ID:</td>
-                  <td style="padding: 8px 0; color: #333; font-size: 14px;">${user.transactionId}</td>
-                </tr>
-              </table>
-            </div>
-
-            ${qrBase64 ? `
-            <div style="text-align: center; margin: 30px 0;">
-              <p style="color: #333; font-size: 14px; margin-bottom: 15px;">
-                <strong>Your QR Code</strong><br>
-                <span style="color: #666; font-size: 12px;">Present this at the event for check-in</span>
-              </p>
-              <img src="${qrBase64}" alt="QR Code" style="max-width: 300px; border: 2px solid #ddd; border-radius: 10px; padding: 10px; background: white;" />
-              <p style="color: #999; font-size: 11px; margin-top: 10px;">
-                Please save this QR code or take a screenshot
-              </p>
-            </div>
-            ` : ''}
-
-            <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 5px;">
-              <p style="color: #856404; margin: 0; font-size: 13px;">
-                <strong>⚠️ Important:</strong> Please save your Participant ID (<strong>${participantId}</strong>) and QR code. 
-                You will need to present this at the event registration desk.
-              </p>
-            </div>
-
-            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e9ecef;">
-              <p style="color: #666; font-size: 13px; line-height: 1.6; margin: 10px 0;">
-                📅 <strong>Event Date:</strong> [Event dates will be announced soon]<br>
-                📍 <strong>Venue:</strong> Alagappa Chettiar Government College of Engineering and Technology<br>
-                🏢 <strong>Department:</strong> Mechanical Engineering
-              </p>
-            </div>
-
-            <p style="color: #555; font-size: 14px; margin-top: 20px;">
-              Further details about the event schedule, venue, and guidelines will be shared with you soon.
-            </p>
-
-            <p style="color: #555; font-size: 14px; margin-top: 20px;">
-              Looking forward to seeing you at SHACKLES 2025! 🚀
-            </p>
-
-            <p style="color: #333; font-size: 14px; margin-top: 30px;">
-              Best regards,<br>
-              <strong>SHACKLES Team</strong><br>
-              <span style="color: #666; font-size: 12px;">Department of Mechanical Engineering, ACGCET</span>
-            </p>
-          </div>
-
-          <div style="text-align: center; margin-top: 20px; padding: 15px;">
-            <p style="color: #999; font-size: 11px; margin: 5px 0;">
-              This is an automated email. Please do not reply to this email.
-            </p>
-            <p style="color: #999; font-size: 11px; margin: 5px 0;">
-              For queries, contact us at <a href="mailto:shackles@acgcet.ac.in" style="color: #667eea;">shackles@acgcet.ac.in</a>
-            </p>
-          </div>
-        </div>
-      `;
-
       await sendEmail({
-        email: user.email,
-        subject: `✅ Payment Verified - Your Participant ID: ${participantId} | SHACKLES 2025`,
-        message: emailHtml
+        to: user.email,
+        template: 'payment-verified',
+        context: {
+          name: user.name,
+          participantId: participantId
+        }
       });
 
       console.log(`✅ Verification email sent to: ${user.email}`);
@@ -710,25 +618,11 @@ exports.rejectPayment = async (req, res) => {
     // Send rejection email
     try {
       await sendEmail({
-        email: user.email,
-        subject: '⚠️ Payment Verification Issue - SHACKLES 2025',
-        message: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-            <h1 style="color: #e74c3c;">Payment Verification Issue</h1>
-            <p>Dear ${user.name},</p>
-            <p>We encountered an issue with your payment verification for SHACKLES 2025.</p>
-            <p><strong>Reason:</strong> ${reason}</p>
-            <p><strong>Transaction ID:</strong> ${user.transactionId}</p>
-            <p><strong>What to do next:</strong></p>
-            <ul>
-              <li>Please verify your payment details</li>
-              <li>Upload a clear screenshot of the payment</li>
-              <li>Ensure the transaction ID matches your payment</li>
-            </ul>
-            <p>If you have any questions, please contact us.</p>
-            <p>Best regards,<br>SHACKLES Team<br>Department of Mechanical Engineering, ACGCET</p>
-          </div>
-        `
+        to: user.email,
+        template: 'payment-rejected',
+        context: {
+          name: user.name
+        }
       });
     } catch (emailError) {
       console.error('❌ Failed to send rejection email:', emailError.message);
@@ -1001,29 +895,20 @@ exports.sendBulkEmails = async (req, res) => {
     for (const user of users) {
       try {
         let subject = '';
-        let message = '';
+        let announcementTitle = '';
+        let customContent = '';
 
         switch (emailType) {
           case 'welcome':
             subject = 'Welcome to SHACKLES 2025!';
-            message = `
-              <h2>Welcome ${user.name}!</h2>
-              <p>Thank you for registering for SHACKLES 2025.</p>
-              <p>We're excited to have you join us!</p>
-              ${user.participantId ? `<p>Your Participant ID: <strong>${user.participantId}</strong></p>` : ''}
-              <p>Best regards,<br>SHACKLES Team</p>
-            `;
+            announcementTitle = 'Welcome to SHACKLES 2025';
+            customContent = `Thank you for registering for SHACKLES 2025. We're excited to have you join us! ${user.participantId ? `Your Participant ID: ${user.participantId}` : ''}`;
             break;
 
           case 'reminder':
             subject = 'SHACKLES 2025 - Event Reminder';
-            message = `
-              <h2>Hello ${user.name}!</h2>
-              <p>This is a reminder about your upcoming event at SHACKLES 2025.</p>
-              <p>Don't forget to bring your ID card and QR code.</p>
-              ${user.participantId ? `<p>Your Participant ID: <strong>${user.participantId}</strong></p>` : ''}
-              <p>See you there!<br>SHACKLES Team</p>
-            `;
+            announcementTitle = 'Event Reminder';
+            customContent = `This is a reminder about your upcoming event at SHACKLES 2025. Don't forget to bring your ID card and QR code. ${user.participantId ? `Your Participant ID: ${user.participantId}` : ''}`;
             break;
 
           case 'qr':
@@ -1032,28 +917,25 @@ exports.sendBulkEmails = async (req, res) => {
               continue;
             }
             subject = 'Your SHACKLES 2025 QR Code';
-            message = `
-              <h2>Hello ${user.name}!</h2>
-              <p>Here is your QR code for SHACKLES 2025.</p>
-              <p>Participant ID: <strong>${user.participantId}</strong></p>
-              <p>Please save this QR code and present it at the event for check-in.</p>
-              <p>Best regards,<br>SHACKLES Team</p>
-            `;
+            announcementTitle = 'Your QR Code';
+            customContent = `Here is your QR code for SHACKLES 2025. Participant ID: ${user.participantId}. Please save this QR code and present it at the event for check-in.`;
             break;
 
           default:
             subject = 'Message from SHACKLES 2025';
-            message = `
-              <h2>Hello ${user.name}!</h2>
-              <p>This is a message from SHACKLES 2025.</p>
-              <p>Best regards,<br>SHACKLES Team</p>
-            `;
+            announcementTitle = 'Important Announcement';
+            customContent = 'This is a message from SHACKLES 2025.';
         }
 
         await sendEmail({
-          email: user.email,
+          to: user.email,
           subject: subject,
-          message: message
+          template: 'bulk',
+          context: {
+            name: user.name,
+            announcementTitle: announcementTitle,
+            customContent: customContent
+          }
         });
 
         emailsSent++;

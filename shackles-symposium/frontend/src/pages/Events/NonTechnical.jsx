@@ -31,9 +31,8 @@ const NonTechnical = () => {
       name: 'SURVIVAL BID',
       symbol: '○',
       description: 'Experience the thrill of the Indian Premier League like never before! Step into the shoes of a franchise owner in this exciting IPL Auction event. With a fixed budget in hand, teams will bid for real-life IPL players to create their ultimate squad. Strategy, cricket knowledge, and smart bidding will be the key to victory. ',
-      rules: [
-        'TO BE ADDED',
-      ],
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1KTQdrih_bUxXPmjdbSEpjhJNmmHq9Eq-/view?usp=sharing',
       coordinator: {
         name: 'SIVASH',
         phone: '+91 9360462604',
@@ -45,9 +44,8 @@ const NonTechnical = () => {
       name: 'FILM QUEST',
       symbol: '○',
       description: 'Dive deep into the vibrant world of Kollywood! We\'re testing everything: iconic dialogues, chart-busting music, legendary actors and actresses, cult-favorite directors, and unforgettable movie moments. Whether you grew up with the black-and-white era or are addicted to today\'s pan-Indian hits, this quiz is for you. Gather your friends, brush up on your cinema history, and get ready for a fun, thrilling, and nostalgic event! May the best cinephile win!',
-      rules: [
-        'TO BE ADDED',
-      ],
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1-CyDq8UKic_NclmdLZyz0IEcN--tq6UV/view?usp=sharing',
       coordinator: {
         name: 'ILAKKIYA RAJAN KALAI',
         phone: '+91 9360644238',
@@ -57,10 +55,9 @@ const NonTechnical = () => {
       id: 'red-light-green-light',
       name: 'RED LIGHT GREEN LIGHT',
       symbol: '○',
-      description: 'Step into the thrilling world of Squid Game! In this fun-filled challenge, participants must reach the finish line — but beware! Move only on Green Light and freeze instantly on Red Light. Any movement caught during the red signal means elimination! Test your focus, reflexes, and nerves in this exciting survival-style event.',
-      rules: [
-        'TO BE ADDED',
-      ],
+      description: 'Step into the thrilling world of Squid Game! In this fun-filled challenge, participants must reach the finish line — but beware! Move only on Green Light and freeze instantly on Red Light. Any movement caught during the red signal means elimination! Test your focus, reflexes, and nerves in this exciting survival-style event.',
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1OgSj86iz3-rMgmKIOgp36quxQqrklvbq/view?usp=sharing',
       coordinator: {
         name: 'THARUN RAJ',
         phone: '+91 6369516359',
@@ -70,10 +67,9 @@ const NonTechnical = () => {
       id: 'dalgona-candy',
       name: 'DALGONA CANDY',
       symbol: '○',
-      description: 'Put your patience and precision to the test in this sweet yet tricky challenge! Participants must carefully carve out the shape from the dalgona candy without cracking it. One wrong move and you’re out! Can you keep your cool and complete the shape in time?',
-      rules: [
-        'TO BE ADDED',
-      ],
+      description: 'Put your patience and precision to the test in this sweet yet tricky challenge! Participants must carefully carve out the shape from the dalgona candy without cracking it. One wrong move and you\'re out! Can you keep your cool and complete the shape in time?',
+      rules: [],
+      rulesLink: 'https://drive.google.com/file/d/1mjwyhzVdWRutNSB2_ETfj7JGIQDwM0Cj/view?usp=sharing',
       coordinator: {
         name: 'JEYA PRAKASH',
         phone: '+91 6385237887',
@@ -207,11 +203,24 @@ const NonTechnical = () => {
             
             <div className="modal-section">
               <h3>Rules & Regulations</h3>
-              <ul className="modal-rules">
-                {selectedEvent.rules.map((rule, index) => (
-                  <li key={index}>{rule}</li>
-                ))}
-              </ul>
+              {selectedEvent.rules && selectedEvent.rules.length > 0 && (
+                <ul className="modal-rules">
+                  {selectedEvent.rules.map((rule, index) => (
+                    <li key={index}>{rule}</li>
+                  ))}
+                </ul>
+              )}
+              {selectedEvent.rulesLink && (
+                <a 
+                  href={selectedEvent.rulesLink} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="btn-rules-regulations"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  📄 View Rules & Regulations
+                </a>
+              )}
             </div>
 
             <div className="modal-section">

@@ -19,7 +19,7 @@ const Workshop = () => {
     {
       id: 'additive-manufacturing',
       name: 'Additive Manufacturing Workshop',
-      time: '10:00 AM - 1:00 PM',
+      time: '2.00 P.M - 5:00 P.M',
       date: 'October 23, 2025',
       description: 'An additive manufacturing workshop introduces the process of building three-dimensional objects layer-by-layer directly from a digital model. It typically covers various AM technologies, materials (polymers, metals), design principles like Design for Additive Manufacturing (DfAM), and post-processing techniques. Participants learn how AM enables design complexity, rapid prototyping, and the production of customized or lightweight functional parts across multiple industries.',
       trainer: 'Dr.S.M.Sivagami',
@@ -31,7 +31,7 @@ const Workshop = () => {
     {
       id: 'Smart Manufacturing',
       name: 'Smart Manufacturing Workshop',
-      time: '2:00 PM - 5:00 PM',
+      time: '10:00 A.M - 1:00 P.M',
       date: 'October 23, 2025',
       description: 'A Smart manufacturing workshop explores the integration of advanced technologies like AI, IoT, and data analytics into production systems. Participants will learn how to leverage these tools to optimize operations, enhance efficiency, improve quality control, and enable real-time decision-making, ultimately driving the shift towards a more connected and adaptive industrial landscape.',
       trainer: 'Certified Professional',
