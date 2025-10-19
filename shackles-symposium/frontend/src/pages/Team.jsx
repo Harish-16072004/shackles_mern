@@ -313,7 +313,7 @@ const Team = () => {
       <section className="team-cta">
         <h2>Join Us at SHACKLES 25-26</h2>
         <p>Be part of an unforgettable experience</p>
-        <Link to="/register" className="btn-register-base btn-register-primary btn-register-large">
+        <Link to="/register" className="btn-register-base btn-register-maintenance btn-register-large">
           REGISTER NOW
         </Link>
       </section>

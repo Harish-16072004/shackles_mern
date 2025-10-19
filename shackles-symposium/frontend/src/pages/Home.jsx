@@ -261,7 +261,7 @@ function Home() {
             </div>
           </div>
           <div className="cta-actions">
-            <Link to="/register" className="btn-register-base btn-register-primary btn-register-large">
+            <Link to="/maintenance" className="btn-register-base btn-register-maintenance btn-register-large">
               Register Now
             </Link>
             <Link to="/contact" className="btn-register-base btn-register-secondary btn-register-large">
