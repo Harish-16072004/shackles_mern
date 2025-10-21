@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import SEO from '../../components/SEO/SEO';
 import api from '../../services/api';
+import { useFocusTrap } from '../../utils/focusManagement';
 import '../../styles/Technical.css';
 import ScrollToTop from '../../components/common/ScrollToTop';
 
@@ -10,10 +12,13 @@ const Technical = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registeredEvents, setRegisteredEvents] = useState(new Set());
   const [loading, setLoading] = useState(true); // Show loading to prevent content flash
+  // eslint-disable-next-line no-unused-vars
   const [registering, setRegistering] = useState(null);
   const [technicalEvents, setTechnicalEvents] = useState([]);
+  // eslint-disable-next-line no-unused-vars
   const [usingFallback, setUsingFallback] = useState(false);
   const { isAuthenticated } = useAuth();
+  const modalRef = useFocusTrap(!!selectedEvent);
 
   // Helper function to get consistent event ID
   const getEventId = (event) => {
@@ -112,6 +117,7 @@ const Technical = () => {
     setTechnicalEvents(staticTechnicalEvents);
     setUsingFallback(true);
     setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Fetch user's registered events only when authenticated
@@ -141,6 +147,7 @@ const Technical = () => {
       return;
     }
 
+    // eslint-disable-next-line no-unused-vars
     const eventId = getEventId(event);
 
     // Static events don't have database IDs
@@ -155,8 +162,15 @@ const Technical = () => {
 
   return (
     <div className="technical-events">
-      <section className="technical-hero">
-        <div className="hero-symbol">■</div>
+      <SEO 
+        title="Technical Events - Shackles | ACGCET"
+        description="Participate in technical events including Code Hunt, Web Weaver, Paper Presentation, Innovation Expo, Debugging Challenge, and Mobile Maestro at Shackles 2025."
+        keywords="technical events, coding competition, hackathon, debugging challenge, paper presentation, ACGCET"
+        url="https://www.shackles.online/events/technical"
+      />
+      <main id="main-content">
+        <section className="technical-hero">
+          <div className="hero-symbol" aria-hidden="true">■</div>
         <h1 className="technical-title">Technical Events</h1>
         <p className="technical-subtitle">6 Challenging Events for Engineering Minds</p>
         <Link to="/events" className="btn-back">
@@ -180,7 +194,15 @@ const Technical = () => {
                   <div 
                     key={eventId} 
                     className="event-card technical"
+                    role="button"
+                    tabIndex={0}
                     onClick={() => setSelectedEvent(event)}
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedEvent(event);
+                      }
+                    }}
                   >
                     <div className="event-symbol">{symbol}</div>
                     <h3 className="event-name">{event.name}</h3>
@@ -229,14 +251,36 @@ const Technical = () => {
       )}
 
       {selectedEvent && (
-        <div className="event-modal" onClick={() => setSelectedEvent(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedEvent(null)}>
+        <div 
+          className="event-modal" 
+          role="button"
+          tabIndex={-1}
+          onClick={() => setSelectedEvent(null)}
+          onKeyPress={(e) => {
+            if (e.key === 'Escape') {
+              setSelectedEvent(null);
+            }
+          }}
+        >
+          {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
+          <div 
+            ref={modalRef}
+            className="modal-content" 
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button 
+              className="modal-close" 
+              onClick={() => setSelectedEvent(null)}
+              aria-label="Close event details"
+            >
               ×
             </button>
             <div className="modal-header">
-              <span className="modal-symbol">{selectedEvent.symbol || getSymbol(selectedEvent.category || 'technical')}</span>
-              <h2>{selectedEvent.name}</h2>
+              <span className="modal-symbol" aria-hidden="true">{selectedEvent.symbol || getSymbol(selectedEvent.category || 'technical')}</span>
+              <h2 id="modal-title">{selectedEvent.name}</h2>
             </div>
             <p className="modal-description">{selectedEvent.description}</p>
             
@@ -306,7 +350,7 @@ const Technical = () => {
 
       <ScrollToTop theme="technical" />
 
-      <style jsx>{`
+      <style>{`
         .event-card.technical .event-name {
           font-size: 2.6rem !important;
           font-weight: 800;
@@ -356,6 +400,7 @@ const Technical = () => {
           border-bottom: 1px solid rgba(52, 152, 219, 0.2) !important;
         }
       `}</style>
+      </main>
     </div>
   );
 };

@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
 import api from '../../services/api';
-import './PaymentVerification.css';
+import { useFocusTrap } from '../../utils/focusManagement';
+import { useAriaAnnouncer } from '../../components/common/AriaAnnouncer';
+import '../../styles/PaymentVerification.css';
 
 const PaymentVerification = () => {
+  const { announce, Announcer } = useAriaAnnouncer();
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('pending'); // pending, verified, stats
   const [pendingPayments, setPendingPayments] = useState([]);
@@ -10,12 +13,14 @@ const PaymentVerification = () => {
   const [stats, setStats] = useState(null);
   const [selectedPayment, setSelectedPayment] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const modalRef = useFocusTrap(showModal);
   const [actionType, setActionType] = useState(''); // verify or reject
   const [notes, setNotes] = useState('');
   const [reason, setReason] = useState('');
 
   useEffect(() => {
     fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
 
   const fetchData = async () => {
@@ -46,6 +51,7 @@ const PaymentVerification = () => {
         { notes }
       );
       
+      announce(`Payment verified successfully for ${selectedPayment.name}`, 'polite');
       alert('Payment verified successfully!');
       setShowModal(false);
       setNotes('');
@@ -53,12 +59,14 @@ const PaymentVerification = () => {
       fetchData();
     } catch (error) {
       console.error('Failed to verify payment:', error);
+      announce('Failed to verify payment. Please try again.', 'assertive');
       alert('Failed to verify payment');
     }
   };
 
   const handleReject = async () => {
     if (!reason.trim()) {
+      announce('Please provide a reason for rejection', 'assertive');
       alert('Please provide a reason for rejection');
       return;
     }
@@ -69,6 +77,7 @@ const PaymentVerification = () => {
         { reason }
       );
       
+      announce(`Payment rejected for ${selectedPayment.name}`, 'polite');
       alert('Payment rejected');
       setShowModal(false);
       setReason('');
@@ -76,6 +85,7 @@ const PaymentVerification = () => {
       fetchData();
     } catch (error) {
       console.error('Failed to reject payment:', error);
+      announce('Failed to reject payment. Please try again.', 'assertive');
       alert('Failed to reject payment');
     }
   };
@@ -131,10 +141,12 @@ const PaymentVerification = () => {
 
   return (
     <div className="payment-verification-container">
-      <div className="verification-header">
-        <h1>💳 Payment Verification</h1>
-        <p>Manage and verify user registrations</p>
-      </div>
+      <Announcer />
+      <main id="main-content">
+        <div className="verification-header">
+          <h1>💳 Payment Verification</h1>
+          <p>Manage and verify user registrations</p>
+        </div>
 
       {/* Tabs */}
       <div className="verification-tabs">
@@ -337,13 +349,38 @@ const PaymentVerification = () => {
 
       {/* Modal */}
       {showModal && selectedPayment && (
-        <div className="modal-overlay" onClick={closeModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        <div 
+          className="modal-overlay"
+          role="button"
+          tabIndex={-1}
+          onClick={closeModal}
+          onKeyPress={(e) => {
+            if (e.key === 'Escape') {
+              closeModal();
+            }
+          }}
+        >
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
+          <div 
+            ref={modalRef}
+            className="modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="payment-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            onKeyPress={(e) => e.stopPropagation()}
+          >
             <div className="modal-header">
-              <h2>
+              <h2 id="payment-modal-title">
                 {actionType === 'verify' ? '✅ Verify Payment' : '❌ Reject Payment'}
               </h2>
-              <button className="close-btn" onClick={closeModal}>×</button>
+              <button 
+                className="close-btn" 
+                onClick={closeModal} 
+                aria-label="Close payment verification modal"
+              >
+                ×
+              </button>
             </div>
 
             <div className="modal-body">
@@ -356,8 +393,9 @@ const PaymentVerification = () => {
 
               {actionType === 'verify' ? (
                 <div className="form-group">
-                  <label>Notes (Optional):</label>
+                  <label htmlFor="verification-notes">Notes (Optional):</label>
                   <textarea
+                    id="verification-notes"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Add any verification notes..."
@@ -366,8 +404,9 @@ const PaymentVerification = () => {
                 </div>
               ) : (
                 <div className="form-group">
-                  <label>Reason for Rejection *:</label>
+                  <label htmlFor="rejection-reason">Reason for Rejection *:</label>
                   <textarea
+                    id="rejection-reason"
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
                     placeholder="Please provide a clear reason for rejection..."
@@ -395,6 +434,7 @@ const PaymentVerification = () => {
           </div>
         </div>
       )}
+      </main>
     </div>
   );
 };

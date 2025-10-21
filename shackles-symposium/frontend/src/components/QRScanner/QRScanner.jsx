@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Html5QrcodeScanner } from 'html5-qrcode';
 import './QRScanner.css';
 
-const QRScanner = ({ onScan, onError, isActive = true }) => {
+const QRScanner = ({ onScan, isActive = true }) => {
   const scannerRef = useRef(null);
   const [scanner, setScanner] = useState(null);
   const [isScanning, setIsScanning] = useState(false);

@@ -11,13 +11,17 @@ const {
   updateProfile
 } = require('../controllers/authController');
 const { protect } = require('../middleware/auth');
-const { uploadPaymentProof } = require('../middleware/upload');
+const {
+  authLimiter,
+  registrationLimiter,
+  passwordResetLimiter
+} = require('../middleware/rateLimiter');
 
-// Public routes
-router.post('/register', uploadPaymentProof, register);
-router.post('/login', login);
-router.post('/forgot-password', forgotPassword);
-router.put('/reset-password/:resetToken', resetPassword);
+// Public routes with rate limiting
+router.post('/register', registrationLimiter, register); // 3 registrations/hour
+router.post('/login', authLimiter, login); // 5 login attempts/15min
+router.post('/forgot-password', passwordResetLimiter, forgotPassword); // 3 requests/hour
+router.put('/reset-password/:resetToken', authLimiter, resetPassword); // 5 attempts/15min
 
 // Protected routes
 router.use(protect); // All routes below this are protected

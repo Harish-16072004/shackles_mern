@@ -8,10 +8,10 @@
   --color-green: #0AD7A1;
   --color-gold: #FFBF00;
   --color-text: #E8E8E8;
-  --color-text-muted: #A0A0A0;
+  --color-text-muted: #B8B8B8; /* Improved from #A0A0A0 for better contrast (WCAG AA) */
   --color-background: #0F0F0F;
   --color-background-light: #1A1A1A;
-  --color-border: #2A2A2A;
+  --color-border: #3A3A3A; /* Improved from #2A2A2A for better visibility */
 
   /* === Alias Variables for Components === */
   --guard-pink: #E31B6C;
@@ -19,7 +19,7 @@
   --vip-gold: #FFC107;
   --accent-blue: #3498DB;
   --text-primary: #E8E8E8;
-  --text-secondary: #A0A0A0;
+  --text-secondary: #B8B8B8; /* Improved from #A0A0A0 for better contrast */
 
   /* === Typography === */
   --font-title: 'GameOfSquids', sans-serif;

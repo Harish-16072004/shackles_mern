@@ -66,26 +66,26 @@ const Login = () => {
 
   return (
     <div className="login-page">
-      <div className="login-container">
+      <main id="main-content" className="login-container">
         <div className="login-card">
           <div className="login-header">
-            <div className="symbol-decoration">■</div>
+            <div className="symbol-decoration" aria-hidden="true">■</div>
             <h1 className="login-title">Welcome Back</h1>
             <p className="login-subtitle">Login to access your SHACKLES 25-26 account</p>
           </div>
 
           {error && (
-            <div className="error-message">
-              <span className="error-icon">⚠</span>
+            <div className="error-message" role="alert" aria-live="assertive">
+              <span className="error-icon" aria-hidden="true">⚠</span>
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="login-form">
+          <form onSubmit={handleSubmit} className="login-form" noValidate>
             <div className="form-group">
               <label htmlFor="email" className="form-label">
                 <span className="label-text">Email Address</span>
-                <span className="label-symbol">○</span>
+                <span className="label-symbol" aria-hidden="true">○</span>
               </label>
               <input
                 type="email"
@@ -96,13 +96,20 @@ const Login = () => {
                 placeholder="your.email@example.com"
                 className="form-input"
                 disabled={loading}
+                required
+                aria-required="true"
+                aria-invalid={error && !formData.email ? 'true' : 'false'}
+                aria-describedby="email-hint"
               />
+              <span id="email-hint" className="sr-only">
+                Enter your registered email address
+              </span>
             </div>
 
             <div className="form-group">
               <label htmlFor="password" className="form-label">
                 <span className="label-text">Password</span>
-                <span className="label-symbol">△</span>
+                <span className="label-symbol" aria-hidden="true">△</span>
               </label>
               <div className="password-input-wrapper">
                 <input
@@ -114,12 +121,20 @@ const Login = () => {
                   placeholder="Enter your password"
                   className="form-input"
                   disabled={loading}
+                  required
+                  aria-required="true"
+                  aria-invalid={error && formData.password.length < 6 ? 'true' : 'false'}
+                  aria-describedby="password-hint"
                 />
+                <span id="password-hint" className="sr-only">
+                  Password must be at least 6 characters long
+                </span>
                 <button
                   type="button"
                   className="password-toggle-btn"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
                   disabled={loading}
                 >
                   {showPassword ? (
@@ -173,7 +188,7 @@ const Login = () => {
 
           <div className="login-footer">
             <p className="footer-text">
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
               <Link to="/register" className="register-link">
                 Register for SHACKLES 25-26
               </Link>
@@ -181,13 +196,13 @@ const Login = () => {
           </div>
         </div>
 
-        <div className="login-decoration">
+        <div className="login-decoration" aria-hidden="true">
           <div className="decoration-circle circle-1">○</div>
           <div className="decoration-square square-1">■</div>
           <div className="decoration-triangle triangle-1">△</div>
           <div className="decoration-diamond diamond-1">◈</div>
         </div>
-      </div>
+      </main>
       
       <ScrollToTop theme="default" />
     </div>

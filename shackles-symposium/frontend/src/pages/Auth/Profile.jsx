@@ -10,6 +10,7 @@ const Profile = () => {
   const { user, logout } = useAuth();
   const [loading, setLoading] = useState(true);
   const [profileData, setProfileData] = useState(null);
+  // eslint-disable-next-line no-unused-vars
   const [registrations, setRegistrations] = useState([]);
   const qrRef = useRef();
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import { useAriaAnnouncer } from '../../components/common/AriaAnnouncer';
 import Loader from '../../components/common/Loader';
 import '../../styles/Register.css';
 import general from '../../assets/images/299_qr.webp';
@@ -10,8 +11,10 @@ import dummy from '../../assets/images/ph.webp';
 import ScrollToTop from '../../components/common/ScrollToTop';
 
 const Register = () => {
+  // eslint-disable-next-line no-unused-vars
   const navigate = useNavigate();
   const { register } = useAuth();
+  const { announce, Announcer } = useAriaAnnouncer();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -368,8 +371,11 @@ const Register = () => {
 
       await register(submitData);
       setSubmitted(true);
+      announce('Registration submitted successfully! You will receive a confirmation email after verification.', 'polite');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed. Please try again.');
+      const errorMessage = err.response?.data?.message || 'Registration failed. Please try again.';
+      setError(errorMessage);
+      announce(`Registration error: ${errorMessage}`, 'assertive');
     } finally {
       setLoading(false);
     }
@@ -402,6 +408,7 @@ const Register = () => {
 
   return (
     <div className="register-page">
+      <Announcer />
       <div className="register-container">
         <div className="register-card">
           <div className="register-header">
@@ -478,7 +485,10 @@ const Register = () => {
                     placeholder="your.email@example.com"
                     className="form-input"
                     required
+                    aria-required="true"
+                    aria-describedby="email-hint"
                   />
+                  <span id="email-hint" className="sr-only">Enter a valid email address for registration confirmation</span>
                 </div>
 
                 <div className="form-group">
@@ -493,7 +503,10 @@ const Register = () => {
                     className="form-input"
                     maxLength="10"
                     required
+                    aria-required="true"
+                    aria-describedby="phone-hint"
                   />
+                  <span id="phone-hint" className="sr-only">Enter your 10-digit mobile number</span>
                 </div>
 
                 <div className="form-group">
@@ -574,12 +587,16 @@ const Register = () => {
                         placeholder="Enter password (min 6 characters)"
                         className="form-input"
                         required
+                        aria-required="true"
+                        aria-describedby="password-hint"
                       />
+                      <span id="password-hint" className="sr-only">Password must be at least 6 characters long</span>
                       <button
                         type="button"
                         className="password-toggle-btn"
                         onClick={() => setShowPassword(!showPassword)}
                         aria-label={showPassword ? "Hide password" : "Show password"}
+                        aria-pressed={showPassword}
                       >
                         {showPassword ? (
                           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -608,7 +625,10 @@ const Register = () => {
                         placeholder="Re-enter password"
                         className="form-input"
                         required
+                        aria-required="true"
+                        aria-describedby="confirm-password-hint"
                       />
+                      <span id="confirm-password-hint" className="sr-only">Re-enter your password to confirm</span>
                       <button
                         type="button"
                         className="password-toggle-btn"

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/TermsAndConditions.css';
 
@@ -37,7 +36,7 @@ const TermsAndConditions = () => {
           <div className="term-item">
             <div className="term-number">4</div>
             <div className="term-text">
-              PARTICIPANTS CAN JOIN MULTIPLE EVENTS IF SCHEDULES DON'T CLASH. JUDGES' DECISIONS ARE FINAL.
+              PARTICIPANTS CAN JOIN MULTIPLE EVENTS IF SCHEDULES DON&apos;T CLASH. JUDGES&apos; DECISIONS ARE FINAL.
             </div>
           </div>
 

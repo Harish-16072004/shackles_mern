@@ -1,0 +1,36 @@
+# robots.txt for www.shackles.online
+# This file tells search engines which pages they can crawl
+
+# Allow all search engines to crawl everything
+User-agent: *
+Allow: /
+
+# Disallow admin pages from being indexed
+Disallow: /admin/
+Disallow: /profile/
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# Point to sitemap
+Sitemap: https://www.shackles.online/sitemap.xml
+
+# Crawl delay (optional, helps prevent server overload)
+# Crawl-delay: 1
+
+# Specific rules for major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Block bad bots (optional)
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /

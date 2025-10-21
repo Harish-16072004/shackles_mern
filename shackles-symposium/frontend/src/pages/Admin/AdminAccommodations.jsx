@@ -29,6 +29,7 @@ const AdminAccommodations = () => {
 
   useEffect(() => {
     applyFilters();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, accommodations]);
 
   const fetchAccommodations = async () => {

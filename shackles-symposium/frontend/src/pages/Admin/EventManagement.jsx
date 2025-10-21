@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
-import './EventManagement.css';
+import { useFocusTrap } from '../../utils/focusManagement';
+import '../../styles/EventManagement.css';
 
 const EventManagement = () => {
   const [activeTab, setActiveTab] = useState('events'); // 'events' or 'workshops'
@@ -8,10 +9,12 @@ const EventManagement = () => {
   const [workshops, setWorkshops] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const modalRef = useFocusTrap(showModal);
   const [modalMode, setModalMode] = useState('create'); // 'create' or 'edit'
   const [selectedItem, setSelectedItem] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
+  // eslint-disable-next-line no-unused-vars
   const [stats, setStats] = useState({
     totalEvents: 0,
     totalWorkshops: 0,
@@ -66,10 +69,10 @@ const EventManagement = () => {
   });
 
   useEffect(() => {
-    fetchData();
-  }, [activeTab]);
+    fetchData(); // TEMP
+  }, [activeTab, fetchData]);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const token = localStorage.getItem('token');
@@ -94,7 +97,7 @@ const EventManagement = () => {
       console.error('Error fetching data:', error);
       setLoading(false);
     }
-  };
+  }, [activeTab]);
 
   const calculateStats = () => {
     const now = new Date();
@@ -203,7 +206,7 @@ const EventManagement = () => {
       );
 
       alert('Deleted successfully!');
-      fetchData();
+      fetchData(); // TEMP
     } catch (error) {
       console.error('Error deleting:', error);
       alert('Failed to delete. Check console.');
@@ -236,7 +239,7 @@ const EventManagement = () => {
       }
 
       setShowModal(false);
-      fetchData();
+      fetchData(); // TEMP
     } catch (error) {
       console.error('Error saving:', error);
       alert('Failed to save. Check console.');
@@ -296,12 +299,13 @@ const EventManagement = () => {
 
   return (
     <div className="event-management">
-      {/* Header */}
-      <div className="em-header">
-        <div className="em-title">
-          <h1>🎭 Event Management</h1>
-          <p>Manage events, workshops, and schedules</p>
-        </div>
+      <main id="main-content">
+        {/* Header */}
+        <div className="em-header">
+          <div className="em-title">
+            <h1>🎭 Event Management</h1>
+            <p>Manage events, workshops, and schedules</p>
+          </div>
         <button className="btn-create" onClick={handleCreateNew}>
           ➕ Create New {activeTab === 'events' ? 'Event' : 'Workshop'}
         </button>
@@ -500,12 +504,37 @@ const EventManagement = () => {
 
       {/* Modal for Create/Edit */}
       {showModal && (
-        <div className="modal-overlay" onClick={() => setShowModal(false)}>
-          <div className="modal-content large" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setShowModal(false)}>×</button>
+        <div 
+          className="modal-overlay"
+          role="button"
+          tabIndex={-1}
+          onClick={() => setShowModal(false)}
+          onKeyPress={(e) => {
+            if (e.key === 'Escape') {
+              setShowModal(false);
+            }
+          }}
+        >
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
+          <div 
+            ref={modalRef}
+            className="modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+            onClick={(e) => e.stopPropagation()}
+            onKeyPress={(e) => e.stopPropagation()}
+          >
+            <button 
+              className="modal-close" 
+              onClick={() => setShowModal(false)} 
+              aria-label="Close modal"
+            >
+              ×
+            </button>
             
             <div className="modal-header">
-              <h2>
+              <h2 id="modal-title">
                 {modalMode === 'create' ? '➕ Create' : '✏️ Edit'}{' '}
                 {activeTab === 'events' ? 'Event' : 'Workshop'}
               </h2>
@@ -517,8 +546,9 @@ const EventManagement = () => {
                   // Event Form
                   <div className="form-grid">
                     <div className="form-group full-width">
-                      <label>Event Name *</label>
+                      <label htmlFor="event-name">Event Name *</label>
                       <input
+                        id="event-name"
                         type="text"
                         value={eventForm.name}
                         onChange={(e) => setEventForm({ ...eventForm, name: e.target.value })}
@@ -527,8 +557,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group full-width">
-                      <label>Description *</label>
+                      <label htmlFor="event-description">Description *</label>
                       <textarea
+                        id="event-description"
                         value={eventForm.description}
                         onChange={(e) => setEventForm({ ...eventForm, description: e.target.value })}
                         rows="4"
@@ -537,8 +568,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Category *</label>
+                      <label htmlFor="event-category">Category *</label>
                       <select
+                        id="event-category"
                         value={eventForm.category}
                         onChange={(e) => setEventForm({ ...eventForm, category: e.target.value })}
                         required
@@ -550,8 +582,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Type *</label>
+                      <label htmlFor="event-type">Type *</label>
                       <select
+                        id="event-type"
                         value={eventForm.type}
                         onChange={(e) => setEventForm({ ...eventForm, type: e.target.value })}
                         required
@@ -562,8 +595,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Venue *</label>
+                      <label htmlFor="event-venue">Venue *</label>
                       <input
+                        id="event-venue"
                         type="text"
                         value={eventForm.venue}
                         onChange={(e) => setEventForm({ ...eventForm, venue: e.target.value })}
@@ -572,8 +606,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Date *</label>
+                      <label htmlFor="event-date">Date *</label>
                       <input
+                        id="event-date"
                         type="date"
                         value={eventForm.date}
                         onChange={(e) => setEventForm({ ...eventForm, date: e.target.value })}
@@ -582,8 +617,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Start Time *</label>
+                      <label htmlFor="event-start-time">Start Time *</label>
                       <input
+                        id="event-start-time"
                         type="time"
                         value={eventForm.time.start}
                         onChange={(e) => setEventForm({
@@ -595,8 +631,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>End Time *</label>
+                      <label htmlFor="event-end-time">End Time *</label>
                       <input
+                        id="event-end-time"
                         type="time"
                         value={eventForm.time.end}
                         onChange={(e) => setEventForm({
@@ -608,8 +645,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Max Participants *</label>
+                      <label htmlFor="event-max-participants">Max Participants *</label>
                       <input
+                        id="event-max-participants"
                         type="number"
                         value={eventForm.maxParticipants}
                         onChange={(e) => setEventForm({ ...eventForm, maxParticipants: parseInt(e.target.value) })}
@@ -619,8 +657,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Registration Deadline *</label>
+                      <label htmlFor="event-deadline">Registration Deadline *</label>
                       <input
+                        id="event-deadline"
                         type="datetime-local"
                         value={eventForm.registrationDeadline}
                         onChange={(e) => setEventForm({ ...eventForm, registrationDeadline: e.target.value })}
@@ -629,8 +668,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Status *</label>
+                      <label htmlFor="event-status">Status *</label>
                       <select
+                        id="event-status"
                         value={eventForm.status}
                         onChange={(e) => setEventForm({ ...eventForm, status: e.target.value })}
                         required
@@ -643,7 +683,7 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group full-width">
-                      <label>Rules</label>
+                      <h4 id="rules-label">Rules</h4>
                       {eventForm.rules.map((rule, index) => (
                         <div key={index} className="array-field">
                           <input
@@ -651,11 +691,14 @@ const EventManagement = () => {
                             value={rule}
                             onChange={(e) => updateArrayField('rules', index, e.target.value)}
                             placeholder={`Rule ${index + 1}`}
+                            aria-label={`Event rule ${index + 1}`}
+                            aria-describedby="rules-label"
                           />
                           <button
                             type="button"
                             className="btn-remove"
                             onClick={() => removeArrayField('rules', index)}
+                            aria-label={`Remove rule ${index + 1}`}
                           >
                             ✕
                           </button>
@@ -665,6 +708,7 @@ const EventManagement = () => {
                         type="button"
                         className="btn-add"
                         onClick={() => addArrayField('rules', '')}
+                        aria-label="Add new rule"
                       >
                         + Add Rule
                       </button>
@@ -674,8 +718,9 @@ const EventManagement = () => {
                       <h4>Prizes</h4>
                       <div className="form-grid">
                         <div className="form-group">
-                          <label>First Prize</label>
+                          <label htmlFor="event-prize-first">First Prize</label>
                           <input
+                            id="event-prize-first"
                             type="text"
                             value={eventForm.prizes.first}
                             onChange={(e) => setEventForm({
@@ -685,8 +730,9 @@ const EventManagement = () => {
                           />
                         </div>
                         <div className="form-group">
-                          <label>Second Prize</label>
+                          <label htmlFor="event-prize-second">Second Prize</label>
                           <input
+                            id="event-prize-second"
                             type="text"
                             value={eventForm.prizes.second}
                             onChange={(e) => setEventForm({
@@ -696,8 +742,9 @@ const EventManagement = () => {
                           />
                         </div>
                         <div className="form-group">
-                          <label>Third Prize</label>
+                          <label htmlFor="event-prize-third">Third Prize</label>
                           <input
+                            id="event-prize-third"
                             type="text"
                             value={eventForm.prizes.third}
                             onChange={(e) => setEventForm({
@@ -713,8 +760,9 @@ const EventManagement = () => {
                   // Workshop Form
                   <div className="form-grid">
                     <div className="form-group full-width">
-                      <label>Workshop Title *</label>
+                      <label htmlFor="workshop-title">Workshop Title *</label>
                       <input
+                        id="workshop-title"
                         type="text"
                         value={workshopForm.title}
                         onChange={(e) => setWorkshopForm({ ...workshopForm, title: e.target.value })}
@@ -723,8 +771,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group full-width">
-                      <label>Description *</label>
+                      <label htmlFor="workshop-description">Description *</label>
                       <textarea
+                        id="workshop-description"
                         value={workshopForm.description}
                         onChange={(e) => setWorkshopForm({ ...workshopForm, description: e.target.value })}
                         rows="4"
@@ -736,8 +785,9 @@ const EventManagement = () => {
                       <h4>Instructor Details</h4>
                       <div className="form-grid">
                         <div className="form-group">
-                          <label>Name *</label>
+                          <label htmlFor="instructor-name">Name *</label>
                           <input
+                            id="instructor-name"
                             type="text"
                             value={workshopForm.instructor.name}
                             onChange={(e) => setWorkshopForm({
@@ -748,8 +798,9 @@ const EventManagement = () => {
                           />
                         </div>
                         <div className="form-group">
-                          <label>Designation</label>
+                          <label htmlFor="instructor-designation">Designation</label>
                           <input
+                            id="instructor-designation"
                             type="text"
                             value={workshopForm.instructor.designation}
                             onChange={(e) => setWorkshopForm({
@@ -759,8 +810,9 @@ const EventManagement = () => {
                           />
                         </div>
                         <div className="form-group">
-                          <label>Organization</label>
+                          <label htmlFor="instructor-organization">Organization</label>
                           <input
+                            id="instructor-organization"
                             type="text"
                             value={workshopForm.instructor.organization}
                             onChange={(e) => setWorkshopForm({
@@ -773,8 +825,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Duration (hours) *</label>
+                      <label htmlFor="workshop-duration">Duration (hours) *</label>
                       <input
+                        id="workshop-duration"
                         type="number"
                         value={workshopForm.duration.hours}
                         onChange={(e) => setWorkshopForm({
@@ -787,8 +840,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Venue *</label>
+                      <label htmlFor="workshop-venue">Venue *</label>
                       <input
+                        id="workshop-venue"
                         type="text"
                         value={workshopForm.venue}
                         onChange={(e) => setWorkshopForm({ ...workshopForm, venue: e.target.value })}
@@ -797,8 +851,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Max Participants *</label>
+                      <label htmlFor="workshop-max-participants">Max Participants *</label>
                       <input
+                        id="workshop-max-participants"
                         type="number"
                         value={workshopForm.maxParticipants}
                         onChange={(e) => setWorkshopForm({ ...workshopForm, maxParticipants: parseInt(e.target.value) })}
@@ -808,8 +863,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Fee (₹)</label>
+                      <label htmlFor="workshop-fee">Fee (₹)</label>
                       <input
+                        id="workshop-fee"
                         type="number"
                         value={workshopForm.fee}
                         onChange={(e) => setWorkshopForm({ ...workshopForm, fee: parseInt(e.target.value) })}
@@ -818,8 +874,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Registration Deadline *</label>
+                      <label htmlFor="workshop-deadline">Registration Deadline *</label>
                       <input
+                        id="workshop-deadline"
                         type="datetime-local"
                         value={workshopForm.registrationDeadline}
                         onChange={(e) => setWorkshopForm({ ...workshopForm, registrationDeadline: e.target.value })}
@@ -828,8 +885,9 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group">
-                      <label>Status *</label>
+                      <label htmlFor="workshop-status">Status *</label>
                       <select
+                        id="workshop-status"
                         value={workshopForm.status}
                         onChange={(e) => setWorkshopForm({ ...workshopForm, status: e.target.value })}
                         required
@@ -842,7 +900,7 @@ const EventManagement = () => {
                     </div>
 
                     <div className="form-group full-width">
-                      <label>Prerequisites</label>
+                      <h4 id="prerequisites-label">Prerequisites</h4>
                       {workshopForm.prerequisites.map((prereq, index) => (
                         <div key={index} className="array-field">
                           <input
@@ -850,11 +908,14 @@ const EventManagement = () => {
                             value={prereq}
                             onChange={(e) => updateArrayField('prerequisites', index, e.target.value)}
                             placeholder={`Prerequisite ${index + 1}`}
+                            aria-label={`Workshop prerequisite ${index + 1}`}
+                            aria-describedby="prerequisites-label"
                           />
                           <button
                             type="button"
                             className="btn-remove"
                             onClick={() => removeArrayField('prerequisites', index)}
+                            aria-label={`Remove prerequisite ${index + 1}`}
                           >
                             ✕
                           </button>
@@ -864,13 +925,14 @@ const EventManagement = () => {
                         type="button"
                         className="btn-add"
                         onClick={() => addArrayField('prerequisites', '')}
+                        aria-label="Add new prerequisite"
                       >
                         + Add Prerequisite
                       </button>
                     </div>
 
                     <div className="form-group full-width">
-                      <label>Learning Outcomes</label>
+                      <h4 id="learning-outcomes-label">Learning Outcomes</h4>
                       {workshopForm.learningOutcomes.map((outcome, index) => (
                         <div key={index} className="array-field">
                           <input
@@ -878,11 +940,14 @@ const EventManagement = () => {
                             value={outcome}
                             onChange={(e) => updateArrayField('learningOutcomes', index, e.target.value)}
                             placeholder={`Outcome ${index + 1}`}
+                            aria-label={`Learning outcome ${index + 1}`}
+                            aria-describedby="learning-outcomes-label"
                           />
                           <button
                             type="button"
                             className="btn-remove"
                             onClick={() => removeArrayField('learningOutcomes', index)}
+                            aria-label={`Remove learning outcome ${index + 1}`}
                           >
                             ✕
                           </button>
@@ -892,6 +957,7 @@ const EventManagement = () => {
                         type="button"
                         className="btn-add"
                         onClick={() => addArrayField('learningOutcomes', '')}
+                        aria-label="Add new learning outcome"
                       >
                         + Add Outcome
                       </button>
@@ -912,6 +978,7 @@ const EventManagement = () => {
           </div>
         </div>
       )}
+      </main>
     </div>
   );
 };

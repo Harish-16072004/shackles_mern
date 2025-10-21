@@ -163,11 +163,12 @@ const AdminDashboard = () => {
 
   return (
     <div className="admin-dashboard">
-      <div className="dashboard-container">
-        <div className="dashboard-header">
-          <h1 className="dashboard-title">Admin Dashboard</h1>
-          <p className="dashboard-subtitle">SHACKLES 2025 Management</p>
-        </div>
+      <main id="main-content">
+        <div className="dashboard-container">
+          <div className="dashboard-header">
+            <h1 className="dashboard-title">Admin Dashboard</h1>
+            <p className="dashboard-subtitle">SHACKLES 2025 Management</p>
+          </div>
 
         {/* Stats Cards */}
         <div className="stats-grid">
@@ -298,6 +299,10 @@ const AdminDashboard = () => {
               <span className="action-icon">🏠</span>
               <span className="action-label">Accommodations</span>
             </Link>
+            <Link to="/admin/messages" className="action-card">
+              <span className="action-icon">📧</span>
+              <span className="action-label">Contact Messages</span>
+            </Link>
             <Link to="/admin/scanner" className="action-card">
               <span className="action-icon">📷</span>
               <span className="action-label">QR Scanner</span>
@@ -373,6 +378,7 @@ const AdminDashboard = () => {
           </Link>
         </div>
       </div>
+      </main>
       
       <ScrollToTop theme="admin" />
     </div>

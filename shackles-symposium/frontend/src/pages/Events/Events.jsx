@@ -1,5 +1,5 @@
-import React from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
+import SEO from '../../components/SEO/SEO';
 import '../../styles/Events.css';
 import ScrollToTop from '../../components/common/ScrollToTop';
 
@@ -13,6 +13,12 @@ const Events = () => {
 
   return (
     <div className="events">
+      <SEO 
+        title="Events - Shackles | ACGCET"
+        description="Explore technical, non-technical, and special events at Shackles 2025. Participate in hackathons, coding competitions, and more."
+        keywords="shackles events, technical events, hackathon, coding competition, ACGCET events, karaikudi tech fest"
+        url="https://www.shackles.online/events"
+      />
       <section className="events-hero">
         <h1 className="events-title">
           <span className="glitch-events" data-text="EVENTS">EVENTS</span>

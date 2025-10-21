@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO/SEO';
 import '../styles/Contact.css';
 import ScrollToTop from '../components/common/ScrollToTop';
 import api from '../services/api';
@@ -28,6 +29,23 @@ const Contact = () => {
     if (name.trim().length < 2) {
       return 'Name must be at least 2 characters';
     }
+    if (name.trim().length > 100) {
+      return 'Name must not exceed 100 characters';
+    }
+    return '';
+  };
+
+  const validateEmail = (email) => {
+    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!email.trim()) {
+      return 'Email is required';
+    }
+    if (!emailRegex.test(email)) {
+      return 'Please enter a valid email address';
+    }
+    if (email.length > 100) {
+      return 'Email must not exceed 100 characters';
+    }
     return '';
   };
 
@@ -41,6 +59,36 @@ const Contact = () => {
     if (digitsOnly.length !== 10) {
       return 'Phone number must be exactly 10 digits';
     }
+    // Check if phone starts with valid Indian mobile digits (6-9)
+    if (!['6', '7', '8', '9'].includes(digitsOnly[0])) {
+      return 'Phone number must start with 6, 7, 8, or 9';
+    }
+    return '';
+  };
+
+  const validateSubject = (subject) => {
+    if (!subject.trim()) {
+      return 'Subject is required';
+    }
+    if (subject.trim().length < 3) {
+      return 'Subject must be at least 3 characters';
+    }
+    if (subject.trim().length > 200) {
+      return 'Subject must not exceed 200 characters';
+    }
+    return '';
+  };
+
+  const validateMessage = (message) => {
+    if (!message.trim()) {
+      return 'Message is required';
+    }
+    if (message.trim().length < 10) {
+      return 'Message must be at least 10 characters';
+    }
+    if (message.trim().length > 1000) {
+      return 'Message must not exceed 1000 characters';
+    }
     return '';
   };
 
@@ -53,11 +101,25 @@ const Contact = () => {
     if (name === 'name') {
       // Only allow letters and spaces
       newValue = value.replace(/[^a-zA-Z\s]/g, '');
-      error = validateName(newValue);
+      if (newValue.length <= 100) {
+        error = validateName(newValue);
+      }
     } else if (name === 'phone') {
       // Only allow digits, limit to 10 digits
       newValue = value.replace(/\D/g, '').slice(0, 10);
       error = validatePhone(newValue);
+    } else if (name === 'email') {
+      // Trim spaces and limit length
+      newValue = value.trim().slice(0, 100);
+      error = validateEmail(newValue);
+    } else if (name === 'subject') {
+      // Limit subject length
+      newValue = value.slice(0, 200);
+      error = validateSubject(newValue);
+    } else if (name === 'message') {
+      // Limit message length
+      newValue = value.slice(0, 1000);
+      error = validateMessage(newValue);
     }
 
     setFormData({
@@ -76,13 +138,24 @@ const Contact = () => {
     
     // Validate all fields before submission
     const nameError = validateName(formData.name);
+    const emailError = validateEmail(formData.email);
     const phoneError = validatePhone(formData.phone);
+    const subjectError = validateSubject(formData.subject);
+    const messageError = validateMessage(formData.message);
     
-    if (nameError || phoneError) {
-      setErrors({
-        name: nameError,
-        phone: phoneError,
-      });
+    // Collect all errors
+    const newErrors = {
+      name: nameError,
+      email: emailError,
+      phone: phoneError,
+      subject: subjectError,
+      message: messageError,
+    };
+    
+    setErrors(newErrors);
+    
+    // Check if any errors exist
+    if (nameError || emailError || phoneError || subjectError || messageError) {
       setFormStatus('error');
       return;
     }
@@ -103,6 +176,11 @@ const Contact = () => {
           message: '',
         });
         setErrors({});
+        
+        // Reset success message after 5 seconds
+        setTimeout(() => {
+          setFormStatus('');
+        }, 5000);
       } else {
         setFormStatus('error');
       }
@@ -167,10 +245,17 @@ const Contact = () => {
 
   return (
     <div className="contact">
-      <section className="contact-hero">
-        <h1 className="contact-title">Contact Us</h1>
-        <p className="contact-subtitle">Get in Touch with Team SHACKLES 25-26</p>
-      </section>
+      <SEO 
+        title="Contact Us - Shackles | ACGCET"
+        description="Get in touch with Team Shackles. Contact us for queries, sponsorships, or collaborations. Located at ACGCET, Karaikudi, Tamil Nadu."
+        keywords="contact shackles, ACGCET contact, karaikudi, event queries, sponsorship"
+        url="https://www.shackles.online/contact"
+      />
+      <main id="main-content">
+        <section className="contact-hero">
+          <h1 className="contact-title">Contact Us</h1>
+          <p className="contact-subtitle">Get in Touch with Team SHACKLES 25-26</p>
+        </section>
 
       <section className="contact-info-section">
         <div className="contact-container">
@@ -226,9 +311,9 @@ const Contact = () => {
       <section className="contact-form-section">
         <div className="form-container">
           <h2>Send Us a Message</h2>
-          <p className="form-desc">Have a question? Drop us a message and we'll get back to you soon!</p>
+          <p className="form-desc">Have a question? Drop us a message and we&apos;ll get back to you soon!</p>
           
-          <form onSubmit={handleSubmit} className="contact-form">
+          <form onSubmit={handleSubmit} className="contact-form" noValidate>
             <div className="form-row">
               <div className="form-group">
                 <label htmlFor="name">Your Name *</label>
@@ -239,10 +324,16 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  placeholder="Enter your name"
+                  placeholder="Enter your full name"
                   maxLength="100"
+                  className={errors.name ? 'input-error' : ''}
+                  aria-required="true"
+                  aria-invalid={errors.name ? 'true' : 'false'}
+                  aria-describedby="name-hint"
                 />
+                <span id="name-hint" className="sr-only">Enter your full name (maximum 100 characters)</span>
                 {errors.name && <span className="error-message">{errors.name}</span>}
+                <span className="char-count">{formData.name.length}/100</span>
               </div>
               <div className="form-group">
                 <label htmlFor="email">Email Address *</label>
@@ -254,7 +345,15 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   placeholder="your.email@example.com"
+                  maxLength="100"
+                  className={errors.email ? 'input-error' : ''}
+                  aria-required="true"
+                  aria-invalid={errors.email ? 'true' : 'false'}
+                  aria-describedby="email-hint"
                 />
+                <span id="email-hint" className="sr-only">Enter a valid email address</span>
+                {errors.email && <span className="error-message">{errors.email}</span>}
+                <span className="char-count">{formData.email.length}/100</span>
               </div>
             </div>
 
@@ -271,8 +370,14 @@ const Contact = () => {
                   placeholder="10 digit mobile number"
                   maxLength="10"
                   pattern="[0-9]{10}"
+                  className={errors.phone ? 'input-error' : ''}
+                  aria-required="true"
+                  aria-invalid={errors.phone ? 'true' : 'false'}
+                  aria-describedby="phone-hint"
                 />
+                <span id="phone-hint" className="sr-only">Enter your 10-digit mobile number</span>
                 {errors.phone && <span className="error-message">{errors.phone}</span>}
+                <span className="char-count">{formData.phone.length}/10</span>
               </div>
               <div className="form-group">
                 <label htmlFor="subject">Subject *</label>
@@ -284,7 +389,15 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   placeholder="What is this about?"
+                  maxLength="200"
+                  className={errors.subject ? 'input-error' : ''}
+                  aria-required="true"
+                  aria-invalid={errors.subject ? 'true' : 'false'}
+                  aria-describedby="subject-hint"
                 />
+                <span id="subject-hint" className="sr-only">Enter the subject of your message (maximum 200 characters)</span>
+                {errors.subject && <span className="error-message">{errors.subject}</span>}
+                <span className="char-count">{formData.subject.length}/200</span>
               </div>
             </div>
 
@@ -297,8 +410,12 @@ const Contact = () => {
                 onChange={handleChange}
                 required
                 rows="6"
-                placeholder="Write your message here..."
+                placeholder="Write your message here... (minimum 10 characters)"
+                maxLength="1000"
+                className={errors.message ? 'input-error' : ''}
               ></textarea>
+              {errors.message && <span className="error-message">{errors.message}</span>}
+              <span className="char-count">{formData.message.length}/1000</span>
             </div>
 
             <button 
@@ -310,7 +427,7 @@ const Contact = () => {
             </button>
 
             {formStatus === 'success' && (
-              <p className="form-message success">✓ Message sent successfully! We'll get back to you soon.</p>
+              <p className="form-message success">✓ Message sent successfully! We&apos;ll get back to you soon.</p>
             )}
             {formStatus === 'error' && (
               <p className="form-message error">✗ Failed to send message. Please try again or contact us directly.</p>
@@ -391,6 +508,7 @@ const Contact = () => {
           Register Now
         </Link>
       </section>
+      </main>
       
       <ScrollToTop theme="contact" />
     </div>

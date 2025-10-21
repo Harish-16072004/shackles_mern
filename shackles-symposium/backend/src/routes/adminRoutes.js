@@ -24,17 +24,39 @@ const {
   generateUserParticipantId
 } = require('../controllers/adminController');
 const { protect, authorize } = require('../middleware/auth');
+const {
+  cacheDashboardStats,
+  cacheAnalytics,
+  cachePaymentStats,
+  cacheEventStats,
+  cacheKitStats,
+  cacheUserList,
+  invalidateCache,
+  getCacheStats,
+  clearAllCache
+} = require('../middleware/cache');
+const {
+  adminLimiter,
+  exportLimiter,
+  emailLimiter,
+  qrLimiter
+} = require('../middleware/rateLimiter');
 
 // All routes require admin authorization
 router.use(protect);
 router.use(authorize('admin'));
+router.use(adminLimiter); // Apply admin rate limiting (200 requests/15min)
 
-// Dashboard
-router.get('/dashboard', getDashboardStats);
-router.get('/analytics', getAnalytics);
+// Cache management (admin only)
+router.get('/cache/stats', getCacheStats);
+router.delete('/cache/clear', clearAllCache);
 
-// User management
-router.get('/users', getAllUsers);
+// Dashboard (with caching - 2 min TTL)
+router.get('/dashboard', cacheDashboardStats, getDashboardStats);
+router.get('/analytics', cacheAnalytics, getAnalytics);
+
+// User management (with caching - 2 min TTL)
+router.get('/users', cacheUserList, getAllUsers);
 
 // Registration management
 router.get('/registrations', getAllRegistrations);
@@ -42,9 +64,9 @@ router.get('/registrations', getAllRegistrations);
 // Payment Verification (NEW - Direct Registration Model)
 router.get('/payments/pending', getPendingPayments);
 router.get('/payments/verified', getVerifiedPayments);
-router.get('/payments/stats', getPaymentStats);
-router.put('/payments/:userId/verify', verifyPayment);
-router.put('/payments/:userId/reject', rejectPayment);
+router.get('/payments/stats', cachePaymentStats, getPaymentStats);
+router.put('/payments/:userId/verify', invalidateCache('cache:*'), verifyPayment);
+router.put('/payments/:userId/reject', invalidateCache('cache:*'), rejectPayment);
 
 // Payment Verification (OLD - Event Registration Model)
 router.get('/registrations/pending-verification', getPendingVerifications);
@@ -54,23 +76,23 @@ router.put('/registrations/:id/verify', verifyPaymentManually);
 router.get('/payments', getAllPayments);
 router.post('/payments/:id/verify', verifyPaymentManually);
 
-// Data export
-router.post('/export/excel', exportDataToExcel);
-router.post('/export/google-sheets', exportDataToGoogleSheets);
+// Data export (with stricter rate limiting - 10/hour)
+router.post('/export/excel', exportLimiter, exportDataToExcel);
+router.post('/export/google-sheets', exportLimiter, exportDataToGoogleSheets);
 
-// Communications
-router.post('/send-bulk-email', sendBulkEmail);
-router.post('/bulk-email', sendBulkEmails);
+// Communications (with email rate limiting - 5/hour)
+router.post('/send-bulk-email', emailLimiter, sendBulkEmail);
+router.post('/bulk-email', emailLimiter, sendBulkEmails);
 
-// Participant management (NEW)
+// Participant management (with QR rate limiting - 20/15min)
 router.get('/participant/:participantId', getParticipantById);
-router.post('/participant/:participantId/regenerate-qr', regenerateQRCode);
+router.post('/participant/:participantId/regenerate-qr', qrLimiter, regenerateQRCode);
 
-// Kit distribution stats
-router.get('/kit-stats', getKitStats);
+// Kit distribution stats (with caching - 3 min TTL)
+router.get('/kit-stats', cacheKitStats, getKitStats);
 
-// Event statistics
-router.get('/event-stats', getEventStats);
+// Event statistics (with caching - 3 min TTL)
+router.get('/event-stats', cacheEventStats, getEventStats);
 
 // Generate participant ID
 router.post('/generate-participant-id/:userId', generateUserParticipantId);

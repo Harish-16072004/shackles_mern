@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import SEO from '../components/SEO/SEO';
 import '../styles/Accommodation.css';
 import ScrollToTop from '../components/common/ScrollToTop';
 
@@ -62,9 +63,16 @@ const Accommodation = () => {
 
   return (
     <div className="accommodation">
-      <section className="accommodation-hero">
-        <h1 className="accommodation-title">ACCOMMODATION</h1>
-      </section>
+      <SEO 
+        title="Accommodation - Shackles | ACGCET"
+        description="Book accommodation for Shackles 2025 at ACGCET, Karaikudi. Comfortable stay options for outstation participants during the fest."
+        keywords="accommodation, lodging, hostel, ACGCET karaikudi, shackles stay"
+        url="https://www.shackles.online/accommodation"
+      />
+      <main id="main-content">
+        <section className="accommodation-hero">
+          <h1 className="accommodation-title">ACCOMMODATION</h1>
+        </section>
 
       <section className="accommodation-rules-section">
         <div className="rules-container">
@@ -173,6 +181,7 @@ const Accommodation = () => {
           </button>
         </div>
       </section>
+      </main>
       
       <ScrollToTop theme="default" />
     </div>

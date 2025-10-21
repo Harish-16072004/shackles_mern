@@ -1,0 +1,1411 @@
+openapi: 3.0.0
+
+info:
+  title: SHACKLES Symposium API
+  description: |
+    Complete REST API documentation for SHACKLES 25-26 Symposium event management platform.
+    
+    ## Features
+    - User registration and authentication with JWT
+    - Event and workshop management
+    - Payment verification system
+    - QR code generation and scanning
+    - Kit distribution tracking
+    - Accommodation booking
+    - Contact form submissions
+    - Admin dashboard with analytics
+    
+    ## Authentication
+    Most endpoints require JWT authentication. Include the token in the Authorization header:
+    ```
+    Authorization: Bearer <your_jwt_token>
+    ```
+    
+    ## Rate Limiting
+    API endpoints are rate-limited to prevent abuse:
+    - Auth endpoints: 5 requests/15min
+    - Registration: 3 requests/hour
+    - Contact form: 5 requests/hour
+    - General API: 100 requests/15min
+    - Admin operations: 200 requests/15min
+    
+    ## Caching
+    Frequently accessed endpoints are cached with Redis:
+    - Events: 5 minutes TTL
+    - Workshops: 5 minutes TTL
+    - Dashboard stats: 2 minutes TTL
+    
+    Check the `X-Cache` header in responses (HIT/MISS)
+  
+  version: 2.0.0
+  contact:
+    name: SHACKLES Development Team
+    email: harish16072004@gmail.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:5000/api
+    description: Development server
+  - url: https://api.shackles-symposium.com/api
+    description: Production server
+
+tags:
+  - name: Authentication
+    description: User authentication and authorization endpoints
+  - name: Users
+    description: User profile management
+  - name: Events
+    description: Event listing and management
+  - name: Workshops
+    description: Workshop listing and registration
+  - name: Accommodation
+    description: Accommodation booking and management
+  - name: Contact
+    description: Contact form submissions
+  - name: QR Scanning
+    description: QR code scanning and kit distribution
+  - name: Admin
+    description: Administrative operations (admin only)
+  - name: Cache
+    description: Cache management endpoints
+
+paths:
+  # ==================== AUTHENTICATION ====================
+  /auth/register:
+    post:
+      tags: [Authentication]
+      summary: Register new user
+      description: |
+        Register a new user account. Creates participant ID automatically.
+        Rate limited to 3 registrations per hour per IP.
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - password
+                - phoneNumber
+                - college
+                - department
+                - year
+                - registrationType
+              properties:
+                name:
+                  type: string
+                  example: "Harish Kumar"
+                email:
+                  type: string
+                  format: email
+                  example: "harish@example.com"
+                password:
+                  type: string
+                  format: password
+                  minLength: 6
+                  example: "SecurePass123!"
+                phoneNumber:
+                  type: string
+                  pattern: '^\d{10}$'
+                  example: "9876543210"
+                college:
+                  type: string
+                  example: "Sri Sairam Engineering College"
+                department:
+                  type: string
+                  example: "Mechanical Engineering"
+                year:
+                  type: string
+                  enum: ['1', '2', '3', '4']
+                  example: "3"
+                registrationType:
+                  type: string
+                  enum: ['general', 'workshop', 'both']
+                  example: "both"
+                workshopPreferences:
+                  type: array
+                  items:
+                    type: string
+                  example: ["CAD/CAM Workshop", "Robotics Workshop"]
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Registration successful! Please upload payment proof to complete registration."
+                  token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+
+  /auth/login:
+    post:
+      tags: [Authentication]
+      summary: User login
+      description: |
+        Authenticate user and receive JWT token.
+        Rate limited to 5 login attempts per 15 minutes.
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: "harish@example.com"
+                password:
+                  type: string
+                  format: password
+                  example: "SecurePass123!"
+      responses:
+        '200':
+          description: Login successful
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+                example: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...; Path=/; HttpOnly
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+
+  /auth/logout:
+    post:
+      tags: [Authentication]
+      summary: User logout
+      description: Logout current user and clear authentication token
+      operationId: logoutUser
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Logged out successfully"
+
+  /auth/me:
+    get:
+      tags: [Authentication]
+      summary: Get current user
+      description: Get currently authenticated user's profile
+      operationId: getCurrentUser
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current user data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/forgot-password:
+    post:
+      tags: [Authentication]
+      summary: Forgot password
+      description: |
+        Send password reset email with reset token.
+        Rate limited to 3 requests per hour.
+      operationId: forgotPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: "harish@example.com"
+      responses:
+        '200':
+          description: Reset email sent
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Password reset email sent"
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+
+  /auth/reset-password/{resetToken}:
+    put:
+      tags: [Authentication]
+      summary: Reset password
+      description: Reset password using token from email
+      operationId: resetPassword
+      parameters:
+        - in: path
+          name: resetToken
+          required: true
+          schema:
+            type: string
+          description: Password reset token from email
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - password
+              properties:
+                password:
+                  type: string
+                  format: password
+                  minLength: 6
+                  example: "NewSecurePass123!"
+      responses:
+        '200':
+          description: Password reset successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  token:
+                    type: string
+                  message:
+                    type: string
+                    example: "Password reset successful"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /auth/update-password:
+    put:
+      tags: [Authentication]
+      summary: Update password
+      description: Update password for authenticated user
+      operationId: updatePassword
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - currentPassword
+                - newPassword
+              properties:
+                currentPassword:
+                  type: string
+                  format: password
+                newPassword:
+                  type: string
+                  format: password
+                  minLength: 6
+      responses:
+        '200':
+          description: Password updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  token:
+                    type: string
+                  message:
+                    type: string
+                    example: "Password updated successfully"
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /auth/update-profile:
+    put:
+      tags: [Authentication]
+      summary: Update user profile
+      description: Update current user's profile information
+      operationId: updateProfile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                phoneNumber:
+                  type: string
+                college:
+                  type: string
+                department:
+                  type: string
+                year:
+                  type: string
+      responses:
+        '200':
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # ==================== EVENTS ====================
+  /events:
+    get:
+      tags: [Events]
+      summary: Get all events
+      description: |
+        Get list of all events. Results are cached for 5 minutes.
+        Check X-Cache header to see if response was cached.
+      operationId: getEvents
+      parameters:
+        - in: query
+          name: category
+          schema:
+            type: string
+            enum: [technical, non-technical, special]
+          description: Filter by event category
+      responses:
+        '200':
+          description: List of events
+          headers:
+            X-Cache:
+              schema:
+                type: string
+                enum: [HIT, MISS]
+              description: Cache status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  count:
+                    type: integer
+                    example: 11
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Event'
+
+  /events/category/{category}:
+    get:
+      tags: [Events]
+      summary: Get events by category
+      description: Get events filtered by category (technical/non-technical/special)
+      operationId: getEventsByCategory
+      parameters:
+        - in: path
+          name: category
+          required: true
+          schema:
+            type: string
+            enum: [technical, non-technical, special]
+      responses:
+        '200':
+          description: List of events in category
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Event'
+
+  /events/{id}:
+    get:
+      tags: [Events]
+      summary: Get single event
+      description: Get detailed information about a specific event
+      operationId: getEvent
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Event ID
+      responses:
+        '200':
+          description: Event details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Event'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==================== WORKSHOPS ====================
+  /workshops:
+    get:
+      tags: [Workshops]
+      summary: Get all workshops
+      description: |
+        Get list of all available workshops. Results are cached for 5 minutes.
+      operationId: getWorkshops
+      responses:
+        '200':
+          description: List of workshops
+          headers:
+            X-Cache:
+              schema:
+                type: string
+                enum: [HIT, MISS]
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Workshop'
+
+  /workshops/{id}:
+    get:
+      tags: [Workshops]
+      summary: Get single workshop
+      description: Get detailed information about a specific workshop
+      operationId: getWorkshop
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Workshop details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Workshop'
+
+  # ==================== ACCOMMODATION ====================
+  /accommodation:
+    post:
+      tags: [Accommodation]
+      summary: Request accommodation
+      description: Submit accommodation request for the symposium
+      operationId: createAccommodation
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - arrivalDate
+                - departureDate
+                - roomType
+                - numberOfGuests
+              properties:
+                arrivalDate:
+                  type: string
+                  format: date
+                  example: "2025-02-20"
+                departureDate:
+                  type: string
+                  format: date
+                  example: "2025-02-22"
+                roomType:
+                  type: string
+                  enum: [shared, private]
+                  example: "shared"
+                numberOfGuests:
+                  type: integer
+                  minimum: 1
+                  maximum: 4
+                  example: 2
+                specialRequests:
+                  type: string
+                  example: "Ground floor preferred"
+      responses:
+        '201':
+          description: Accommodation request created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Accommodation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /accommodation/my-requests:
+    get:
+      tags: [Accommodation]
+      summary: Get my accommodation requests
+      description: Get all accommodation requests for current user
+      operationId: getMyAccommodations
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of accommodation requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Accommodation'
+
+  # ==================== CONTACT ====================
+  /contact:
+    post:
+      tags: [Contact]
+      summary: Submit contact form
+      description: |
+        Submit contact/inquiry message. 
+        Rate limited to 5 messages per hour to prevent spam.
+      operationId: submitContact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - subject
+                - message
+              properties:
+                name:
+                  type: string
+                  example: "John Doe"
+                email:
+                  type: string
+                  format: email
+                  example: "john@example.com"
+                subject:
+                  type: string
+                  example: "Question about workshop registration"
+                message:
+                  type: string
+                  example: "I would like to know more about the CAD/CAM workshop..."
+      responses:
+        '201':
+          description: Message submitted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Message sent successfully. We'll get back to you soon!"
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+
+  # ==================== QR SCANNING ====================
+  /qr-scan/scan-qr:
+    post:
+      tags: [QR Scanning]
+      summary: Scan QR code
+      description: |
+        Scan and validate participant QR code.
+        Rate limited to 20 scans per 15 minutes.
+        Requires admin or coordinator role.
+      operationId: scanQRCode
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - participantId
+              properties:
+                participantId:
+                  type: string
+                  example: "SHGN456"
+      responses:
+        '200':
+          description: QR code validated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      participantId:
+                        type: string
+                      name:
+                        type: string
+                      college:
+                        type: string
+                      registrationType:
+                        type: string
+                      paymentStatus:
+                        type: string
+                      kitIssued:
+                        type: boolean
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+
+  /qr-scan/issue-kit:
+    post:
+      tags: [QR Scanning]
+      summary: Issue kit to participant
+      description: Mark kit as issued for participant after QR validation
+      operationId: issueKit
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - participantId
+              properties:
+                participantId:
+                  type: string
+                  example: "SHGN456"
+      responses:
+        '200':
+          description: Kit issued successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: "Kit issued successfully"
+
+  # ==================== ADMIN ====================
+  /admin/dashboard:
+    get:
+      tags: [Admin]
+      summary: Get dashboard statistics
+      description: |
+        Get admin dashboard statistics including total users, registrations, payments, etc.
+        Results are cached for 2 minutes.
+        Requires admin role.
+      operationId: getDashboardStats
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dashboard statistics
+          headers:
+            X-Cache:
+              schema:
+                type: string
+                enum: [HIT, MISS]
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      totalUsers:
+                        type: integer
+                      totalRegistrations:
+                        type: integer
+                      pendingPayments:
+                        type: integer
+                      verifiedPayments:
+                        type: integer
+                      totalRevenue:
+                        type: number
+                      kitsIssued:
+                        type: integer
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: Get all users
+      description: |
+        Get paginated list of all users.
+        Results are cached for 2 minutes.
+      operationId: getAllUsers
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Search by name, email, or participant ID
+      responses:
+        '200':
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  pagination:
+                    type: object
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/User'
+
+  /admin/payments/pending:
+    get:
+      tags: [Admin]
+      summary: Get pending payments
+      description: Get all users with pending payment verification
+      operationId: getPendingPayments
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of pending payments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/User'
+
+  /admin/payments/{userId}/verify:
+    put:
+      tags: [Admin]
+      summary: Verify payment
+      description: |
+        Verify user payment and generate QR code.
+        Sends confirmation email to user.
+        Invalidates related caches.
+      operationId: verifyPayment
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+          description: User ID
+      responses:
+        '200':
+          description: Payment verified successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: "Payment verified and QR code generated successfully"
+                  data:
+                    $ref: '#/components/schemas/User'
+
+  /admin/payments/{userId}/reject:
+    put:
+      tags: [Admin]
+      summary: Reject payment
+      description: |
+        Reject user payment with reason.
+        Sends rejection email to user explaining the reason.
+        Invalidates related caches.
+      operationId: rejectPayment
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - reason
+              properties:
+                reason:
+                  type: string
+                  example: "Payment screenshot is unclear. Please upload a clearer image showing transaction details."
+      responses:
+        '200':
+          description: Payment rejected successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: "Payment rejected and email sent to user"
+
+  /admin/export/excel:
+    post:
+      tags: [Admin]
+      summary: Export data to Excel
+      description: |
+        Export user/registration data to Excel file.
+        Rate limited to 10 exports per hour.
+      operationId: exportToExcel
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                exportType:
+                  type: string
+                  enum: [users, registrations, payments]
+                  example: "users"
+      responses:
+        '200':
+          description: Excel file generated
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+
+  /admin/bulk-email:
+    post:
+      tags: [Admin]
+      summary: Send bulk email
+      description: |
+        Send email to multiple users.
+        Rate limited to 5 bulk emails per hour.
+      operationId: sendBulkEmail
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - subject
+                - message
+                - recipients
+              properties:
+                subject:
+                  type: string
+                  example: "Important Event Update"
+                message:
+                  type: string
+                  example: "Dear participants, please note the venue change..."
+                recipients:
+                  type: string
+                  enum: [all, verified, pending]
+                  example: "verified"
+      responses:
+        '200':
+          description: Bulk email sent successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: "Bulk email sent to 150 recipients"
+        '429':
+          $ref: '#/components/responses/RateLimitExceeded'
+
+  /admin/cache/stats:
+    get:
+      tags: [Cache]
+      summary: Get cache statistics
+      description: |
+        View cache hit/miss rates and performance metrics.
+        Requires admin role.
+      operationId: getCacheStats
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cache statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  stats:
+                    type: object
+                    properties:
+                      hits:
+                        type: integer
+                        example: 1542
+                      misses:
+                        type: integer
+                        example: 328
+                      hitRate:
+                        type: string
+                        example: "82.45%"
+                      totalKeys:
+                        type: integer
+                        example: 45
+
+  /admin/cache/clear:
+    delete:
+      tags: [Cache]
+      summary: Clear all cache
+      description: |
+        Clear all cached data. Use this after major data updates.
+        Requires admin role.
+      operationId: clearCache
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Cache cleared successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                    example: "All cache cleared successfully"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        JWT token obtained from login or registration.
+        Include in Authorization header: `Bearer <token>`
+
+  schemas:
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: "507f1f77bcf86cd799439011"
+        name:
+          type: string
+          example: "Harish Kumar"
+        email:
+          type: string
+          format: email
+          example: "harish@example.com"
+        participantId:
+          type: string
+          example: "SHGN456"
+        phoneNumber:
+          type: string
+          example: "9876543210"
+        college:
+          type: string
+          example: "Sri Sairam Engineering College"
+        department:
+          type: string
+          example: "Mechanical Engineering"
+        year:
+          type: string
+          example: "3"
+        registrationType:
+          type: string
+          enum: [general, workshop, both]
+          example: "both"
+        paymentStatus:
+          type: string
+          enum: [pending, verified, rejected]
+          example: "verified"
+        paymentScreenshot:
+          type: string
+          example: "https://s3.amazonaws.com/bucket/payment-123.jpg"
+        qrCode:
+          type: string
+          example: "https://s3.amazonaws.com/bucket/qr-SHGN456.png"
+        kitIssued:
+          type: boolean
+          example: false
+        checkInStatus:
+          type: boolean
+          example: false
+        role:
+          type: string
+          enum: [user, admin, coordinator]
+          example: "user"
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Event:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+          example: "Paper Presentation"
+        description:
+          type: string
+          example: "Present your research papers and innovative ideas"
+        category:
+          type: string
+          enum: [technical, non-technical, special]
+          example: "technical"
+        date:
+          type: string
+          format: date-time
+        venue:
+          type: string
+          example: "Main Auditorium"
+        maxParticipants:
+          type: integer
+          example: 100
+        registeredCount:
+          type: integer
+          example: 45
+        fees:
+          type: number
+          example: 200
+        imageUrl:
+          type: string
+        coordinators:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              phone:
+                type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    Workshop:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+          example: "CAD/CAM Workshop"
+        description:
+          type: string
+          example: "Learn advanced CAD/CAM techniques"
+        duration:
+          type: string
+          example: "2 days"
+        instructor:
+          type: string
+          example: "Dr. Smith"
+        fees:
+          type: number
+          example: 500
+        maxParticipants:
+          type: integer
+          example: 50
+        registeredCount:
+          type: integer
+          example: 32
+        date:
+          type: string
+          format: date-time
+        venue:
+          type: string
+        topics:
+          type: array
+          items:
+            type: string
+
+    Accommodation:
+      type: object
+      properties:
+        _id:
+          type: string
+        user:
+          type: string
+          description: User ID reference
+        arrivalDate:
+          type: string
+          format: date
+        departureDate:
+          type: string
+          format: date
+        roomType:
+          type: string
+          enum: [shared, private]
+        numberOfGuests:
+          type: integer
+        specialRequests:
+          type: string
+        status:
+          type: string
+          enum: [pending, confirmed, cancelled, checkedIn, checkedOut]
+          example: "confirmed"
+        roomNumber:
+          type: string
+        totalCost:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+
+  responses:
+    BadRequest:
+      description: Bad request - Invalid input
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: "Invalid email format"
+
+    Unauthorized:
+      description: Unauthorized - Authentication required
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: "Not authorized to access this route"
+
+    Forbidden:
+      description: Forbidden - Insufficient permissions
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: "User role 'user' is not authorized to access this route"
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              error:
+                type: string
+                example: "Resource not found"
+
+    RateLimitExceeded:
+      description: Too many requests - Rate limit exceeded
+      headers:
+        RateLimit-Limit:
+          schema:
+            type: integer
+          description: Request limit per window
+        RateLimit-Remaining:
+          schema:
+            type: integer
+          description: Remaining requests in current window
+        RateLimit-Reset:
+          schema:
+            type: integer
+          description: Time when limit resets (Unix timestamp)
+        Retry-After:
+          schema:
+            type: integer
+          description: Seconds to wait before retrying
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: false
+              message:
+                type: string
+                example: "Too many login attempts. Please try again after 15 minutes."
+              retryAfter:
+                type: string
+                example: "15 minutes"

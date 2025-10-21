@@ -1,5 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import SEO from '../components/SEO/SEO';
+import { getEventSchema, getOrganizationSchema, getWebsiteSchema } from '../components/SEO/structuredData';
 import '../styles/Home_NEW.css';
 import acgcetLogo from '../assets/images/ACGCET.webp';
 import departmentLogo from '../assets/images/DEPARTMENT.webp';
@@ -7,6 +9,15 @@ import shacklesLogo from '../assets/images/ASSOLOGO.webp';
 import ScrollToTop from '../components/common/ScrollToTop';
 
 function Home() {
+  // Combine Event, Organization, and Website schemas for homepage
+  const combinedSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      getEventSchema(),
+      getOrganizationSchema(),
+      getWebsiteSchema()
+    ]
+  };
   const location = useLocation();
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -84,51 +95,60 @@ function Home() {
 
   return (
     <div className="home">
+      <SEO structuredData={combinedSchema} />
       {showSparkles && (
-        <div className="sparkles-container">
+        <div className="sparkles-container" aria-hidden="true">
           {createSparkles()}
         </div>
       )}
       
       {/* Hero Section */}
-      <section className="hero">
+      <section className="hero" aria-labelledby="hero-title">
         <div className="hero-content">
           <p className="college-name">Alagappa Chettiar Government College of Engineering and Technology</p>
-          <h1 className="hero-title">
+          <h1 id="hero-title" className="hero-title">
             <span className="title-main">SHACKLES</span>
             <span className="title-year">25-26</span>
           </h1>
           <p className="hero-subtitle">Break Free From The Ordinary</p>
           
           <div className="hero-date-card">
-            <div className="date-shape-left">■</div>
+            <div className="date-shape-left" aria-hidden="true">■</div>
             <div className="date-content">
-              <span className="date-value">October 23-24, 2025</span>
+              <span className="date-value">
+                <time dateTime="2025-10-23">October 23-24, 2025</time>
+              </span>
             </div>
-            <div className="date-shape-right">■</div>
+            <div className="date-shape-right" aria-hidden="true">■</div>
           </div>
 
           {/* Countdown Timer - Integrated */}
-          <div className="hero-countdown">
+          <div 
+            className="hero-countdown" 
+            role="timer" 
+            aria-live="polite" 
+            aria-atomic="true"
+            aria-label="Event countdown timer"
+          >
             <div className="countdown-box">
-              <span className="countdown-number">{timeLeft.days}</span>
-              <span className="countdown-label">DAYS</span>
+              <span className="countdown-number" aria-label={`${timeLeft.days} days`}>{timeLeft.days}</span>
+              <span className="countdown-label" aria-hidden="true">DAYS</span>
             </div>
             <div className="countdown-box">
-              <span className="countdown-number">{timeLeft.hours}</span>
-              <span className="countdown-label">HOURS</span>
+              <span className="countdown-number" aria-label={`${timeLeft.hours} hours`}>{timeLeft.hours}</span>
+              <span className="countdown-label" aria-hidden="true">HOURS</span>
             </div>
             <div className="countdown-box">
-              <span className="countdown-number">{timeLeft.minutes}</span>
-              <span className="countdown-label">MINUTES</span>
+              <span className="countdown-number" aria-label={`${timeLeft.minutes} minutes`}>{timeLeft.minutes}</span>
+              <span className="countdown-label" aria-hidden="true">MINUTES</span>
             </div>
             <div className="countdown-box">
-              <span className="countdown-number">{timeLeft.seconds}</span>
-              <span className="countdown-label">SECONDS</span>
+              <span className="countdown-number" aria-label={`${timeLeft.seconds} seconds`}>{timeLeft.seconds}</span>
+              <span className="countdown-label" aria-hidden="true">SECONDS</span>
             </div>
           </div>
 
-          <p className="hero-tagline">Let's Begin the Game</p>
+          <p className="hero-tagline">Let&apos;s Begin the Game</p>
 
           <div className="hero-actions">
             <Link to="/register" className="btn-register-base btn-register-primary btn-register-large">
@@ -168,21 +188,22 @@ function Home() {
       </section>
 
       {/* About Section */}
-      <section className="about">
-        <h2 className="section-title">Welcome, Player</h2>
+      <main id="main-content">
+      <section className="about" aria-labelledby="about-title">
+        <h2 id="about-title" className="section-title">Welcome, Player</h2>
         <div className="about-grid">
           <div className="about-card">
-            <div className="about-icon">◈</div>
+            <div className="about-icon" aria-hidden="true">◈</div>
             <h3>The Challenge</h3>
             <p>
-              SHACKLES 25-26 is not just a symposium—it's a survival game where only 
+              SHACKLES 25-26 is not just a symposium—it&apos;s a survival game where only 
               the sharpest minds break free. Face technical gauntlets, strategic puzzles, 
               and innovation challenges. Will you emerge as a survivor or be eliminated?
             </p>
           </div>
 
           <div className="about-card">
-            <div className="about-icon">△</div>
+            <div className="about-icon" aria-hidden="true">△</div>
             <h3>The Rules</h3>
             <p>
               2 days of intense competition. 
@@ -192,7 +213,7 @@ function Home() {
           </div>
 
           <div className="about-card">
-            <div className="about-icon">○</div>
+            <div className="about-icon" aria-hidden="true">○</div>
             <h3>The Prize</h3>
             <p>
               Beyond glory and certificates, winners unlock cash prizes. 
@@ -313,13 +334,14 @@ function Home() {
             <h3>SHACKLES 25-26: The Ultimate Test</h3>
             <p>
               Organized by the Mechanical Engineering Association, SHACKLES is not just a symposium—
-              it's a battlefield where theory meets practice. We've designed this game to push boundaries, 
+              it&apos;s a battlefield where theory meets practice. We&apos;ve designed this game to push boundaries, 
               test limits, and separate the skilled from the average. Only those who dare to break free 
               from conventional thinking will claim victory. Are you ready to face the challenge?
             </p>
           </div>
         </div>
       </section>
+      </main>
       
       <ScrollToTop theme="home" />
     </div>

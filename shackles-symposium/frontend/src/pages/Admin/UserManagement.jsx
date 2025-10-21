@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { QRCodeCanvas } from 'qrcode.react';
-import './UserManagement.css';
+import { useFocusTrap } from '../../utils/focusManagement';
+import { useAriaAnnouncer } from '../../components/common/AriaAnnouncer';
+import '../../styles/UserManagement.css';
 
 const UserManagement = () => {
+  const { announce, Announcer } = useAriaAnnouncer();
   const [users, setUsers] = useState([]);
   const [filteredUsers, setFilteredUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -15,6 +18,7 @@ const UserManagement = () => {
   });
   const [selectedUser, setSelectedUser] = useState(null);
   const [showUserModal, setShowUserModal] = useState(false);
+  const modalRef = useFocusTrap(showUserModal);
   const [stats, setStats] = useState({
     total: 0,
     verified: 0,
@@ -39,6 +43,7 @@ const UserManagement = () => {
   useEffect(() => {
     fetchUsers();
     fetchKitStats();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchUsers = async () => {
@@ -246,11 +251,13 @@ const UserManagement = () => {
         }
       }
       
+      announce(`Payments verified successfully for ${selectedUsers.length} users`, 'polite');
       alert('Payments verified successfully!');
       setSelectedUsers([]);
       fetchUsers();
     } catch (error) {
       console.error('Error verifying payments:', error);
+      announce('Failed to verify some payments', 'assertive');
       alert('Failed to verify some payments. Check console.');
     }
     setBulkActionLoading(false);
@@ -305,6 +312,7 @@ const UserManagement = () => {
     setBulkActionLoading(true);
     try {
       const token = localStorage.getItem('token');
+      // eslint-disable-next-line no-unused-vars
       const selectedUserData = users.filter(u => selectedUsers.includes(u._id));
       
       await axios.post(
@@ -389,8 +397,10 @@ const UserManagement = () => {
 
   return (
     <div className="user-management">
-      {/* Header */}
-      <div className="um-header">
+      <Announcer />
+      <main id="main-content">
+        {/* Header */}
+        <div className="um-header">
         <div className="um-title">
           <h1>👥 User Management</h1>
           <p>Manage all registered participants</p>
@@ -399,10 +409,15 @@ const UserManagement = () => {
           <button 
             className="bulk-actions-toggle"
             onClick={() => setShowBulkActions(!showBulkActions)}
+            aria-label={`Toggle bulk selection mode. Currently ${showBulkActions ? 'ON' : 'OFF'}`}
           >
             {showBulkActions ? '✓ Bulk Mode ON' : '☐ Bulk Mode OFF'}
           </button>
-          <button className="export-btn" onClick={exportToExcel}>
+          <button 
+            className="export-btn" 
+            onClick={exportToExcel}
+            aria-label="Export all participants to Excel file"
+          >
             📊 Export All
           </button>
         </div>
@@ -475,6 +490,7 @@ const UserManagement = () => {
             placeholder="🔍 Search by name, email, phone, participant ID, or college..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
+            aria-label="Search participants by name, email, phone, participant ID, or college"
           />
         </div>
 
@@ -482,6 +498,7 @@ const UserManagement = () => {
           <select
             value={filters.registrationType}
             onChange={(e) => setFilters({ ...filters, registrationType: e.target.value })}
+            aria-label="Filter by registration type"
           >
             <option value="all">All Types</option>
             <option value="general">General</option>
@@ -492,6 +509,7 @@ const UserManagement = () => {
           <select
             value={filters.paymentStatus}
             onChange={(e) => setFilters({ ...filters, paymentStatus: e.target.value })}
+            aria-label="Filter by payment status"
           >
             <option value="all">All Payment Status</option>
             <option value="verified">Verified</option>
@@ -502,6 +520,7 @@ const UserManagement = () => {
           <select
             value={filters.kitStatus}
             onChange={(e) => setFilters({ ...filters, kitStatus: e.target.value })}
+            aria-label="Filter by kit status"
           >
             <option value="all">All Kit Status</option>
             <option value="issued">Kit Issued</option>
@@ -511,6 +530,7 @@ const UserManagement = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
+            aria-label="Sort participants by"
           >
             <option value="createdAt">Sort by Date</option>
             <option value="name">Sort by Name</option>
@@ -520,6 +540,7 @@ const UserManagement = () => {
           <button 
             className="sort-order-btn"
             onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
+            aria-label={`Sort order: ${sortOrder === 'asc' ? 'Ascending' : 'Descending'}. Click to toggle.`}
           >
             {sortOrder === 'asc' ? '↑' : '↓'}
           </button>
@@ -549,6 +570,7 @@ const UserManagement = () => {
               className="bulk-btn verify"
               onClick={handleBulkVerifyPayments}
               disabled={bulkActionLoading}
+              aria-label={`Verify payments for ${selectedUsers.length} selected participants`}
             >
               ✅ Verify Payments
             </button>
@@ -556,6 +578,7 @@ const UserManagement = () => {
               className="bulk-btn generate"
               onClick={handleBulkGenerateIDs}
               disabled={bulkActionLoading}
+              aria-label={`Generate participant IDs for ${selectedUsers.length} selected participants`}
             >
               🆔 Generate IDs
             </button>
@@ -563,6 +586,7 @@ const UserManagement = () => {
               className="bulk-btn email"
               onClick={handleBulkSendEmails}
               disabled={bulkActionLoading}
+              aria-label={`Send emails to ${selectedUsers.length} selected participants`}
             >
               📧 Send Emails
             </button>
@@ -570,12 +594,14 @@ const UserManagement = () => {
               className="bulk-btn export"
               onClick={handleBulkExport}
               disabled={bulkActionLoading}
+              aria-label={`Export ${selectedUsers.length} selected participants to CSV`}
             >
               📥 Export Selected
             </button>
             <button 
               className="bulk-btn clear"
               onClick={() => setSelectedUsers([])}
+              aria-label="Clear all selections"
             >
               ✕ Clear
             </button>
@@ -586,27 +612,29 @@ const UserManagement = () => {
       {/* Users Table */}
       <div className="users-table-container">
         <table className="users-table">
+          <caption className="sr-only">List of registered participants with their details, payment status, and available actions</caption>
           <thead>
             <tr>
               {showBulkActions && (
-                <th className="checkbox-col">
+                <th scope="col" className="checkbox-col">
                   <input
                     type="checkbox"
                     checked={selectedUsers.length === currentUsers.length && currentUsers.length > 0}
                     onChange={toggleSelectAll}
                     title="Select all on this page"
+                    aria-label="Select all participants on this page"
                   />
                 </th>
               )}
-              <th>Participant ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>College</th>
-              <th>Type</th>
-              <th>Payment</th>
-              <th>Kit Status</th>
-              <th>Actions</th>
+              <th scope="col">Participant ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Phone</th>
+              <th scope="col">College</th>
+              <th scope="col">Type</th>
+              <th scope="col">Payment</th>
+              <th scope="col">Kit Status</th>
+              <th scope="col">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -618,6 +646,7 @@ const UserManagement = () => {
                       type="checkbox"
                       checked={selectedUsers.includes(user._id)}
                       onChange={() => toggleSelectUser(user._id)}
+                      aria-label={`Select ${user.name}`}
                     />
                   </td>
                 )}
@@ -699,12 +728,37 @@ const UserManagement = () => {
 
       {/* User Details Modal */}
       {showUserModal && selectedUser && (
-        <div className="modal-overlay" onClick={() => setShowUserModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setShowUserModal(false)}>×</button>
+        <div 
+          className="modal-overlay"
+          role="button"
+          tabIndex={-1}
+          onClick={() => setShowUserModal(false)}
+          onKeyPress={(e) => {
+            if (e.key === 'Escape') {
+              setShowUserModal(false);
+            }
+          }}
+        >
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
+          <div 
+            ref={modalRef}
+            className="modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="user-details-modal-title"
+            onClick={(e) => e.stopPropagation()}
+            onKeyPress={(e) => e.stopPropagation()}
+          >
+            <button 
+              className="modal-close" 
+              onClick={() => setShowUserModal(false)} 
+              aria-label="Close participant details"
+            >
+              ×
+            </button>
             
             <div className="modal-header">
-              <h2>Participant Details</h2>
+              <h2 id="user-details-modal-title">Participant Details</h2>
               {selectedUser.participantId && (
                 <div className="participant-id-badge">{selectedUser.participantId}</div>
               )}
@@ -716,28 +770,28 @@ const UserManagement = () => {
                 <h3>👤 Personal Information</h3>
                 <div className="detail-grid">
                   <div className="detail-item">
-                    <label>Name:</label>
-                    <span>{selectedUser.name}</span>
+                    <dt>Name:</dt>
+                    <dd>{selectedUser.name}</dd>
                   </div>
                   <div className="detail-item">
-                    <label>Email:</label>
-                    <span>{selectedUser.email}</span>
+                    <dt>Email:</dt>
+                    <dd>{selectedUser.email}</dd>
                   </div>
                   <div className="detail-item">
-                    <label>Phone:</label>
-                    <span>{selectedUser.phone}</span>
+                    <dt>Phone:</dt>
+                    <dd>{selectedUser.phone}</dd>
                   </div>
                   <div className="detail-item">
-                    <label>College:</label>
-                    <span>{selectedUser.college}</span>
+                    <dt>College:</dt>
+                    <dd>{selectedUser.college}</dd>
                   </div>
                   <div className="detail-item">
-                    <label>Department:</label>
-                    <span>{selectedUser.department}</span>
+                    <dt>Department:</dt>
+                    <dd>{selectedUser.department}</dd>
                   </div>
                   <div className="detail-item">
-                    <label>Year:</label>
-                    <span>{selectedUser.year}</span>
+                    <dt>Year:</dt>
+                    <dd>{selectedUser.year}</dd>
                   </div>
                 </div>
               </div>
@@ -747,29 +801,29 @@ const UserManagement = () => {
                 <h3>📝 Registration Details</h3>
                 <div className="detail-grid">
                   <div className="detail-item">
-                    <label>Registration Type:</label>
-                    <span className={`badge ${getRegistrationTypeBadge(selectedUser.registrationType)}`}>
+                    <dt>Registration Type:</dt>
+                    <dd className={`badge ${getRegistrationTypeBadge(selectedUser.registrationType)}`}>
                       {selectedUser.registrationType}
-                    </span>
+                    </dd>
                   </div>
                   <div className="detail-item">
-                    <label>Payment Status:</label>
-                    <span className={`badge ${getStatusBadgeClass(selectedUser.paymentStatus)}`}>
+                    <dt>Payment Status:</dt>
+                    <dd className={`badge ${getStatusBadgeClass(selectedUser.paymentStatus)}`}>
                       {selectedUser.paymentStatus}
-                    </span>
+                    </dd>
                   </div>
                   <div className="detail-item">
-                    <label>Payment Amount:</label>
-                    <span>₹{selectedUser.paymentAmount}</span>
+                    <dt>Payment Amount:</dt>
+                    <dd>₹{selectedUser.paymentAmount}</dd>
                   </div>
                   <div className="detail-item">
-                    <label>Registration Date:</label>
-                    <span>{new Date(selectedUser.createdAt).toLocaleString()}</span>
+                    <dt>Registration Date:</dt>
+                    <dd>{new Date(selectedUser.createdAt).toLocaleString()}</dd>
                   </div>
                   {selectedUser.verifiedAt && (
                     <div className="detail-item">
-                      <label>Verified Date:</label>
-                      <span>{new Date(selectedUser.verifiedAt).toLocaleString()}</span>
+                      <dt>Verified Date:</dt>
+                      <dd>{new Date(selectedUser.verifiedAt).toLocaleString()}</dd>
                     </div>
                   )}
                 </div>
@@ -845,6 +899,7 @@ const UserManagement = () => {
           </div>
         </div>
       )}
+      </main>
     </div>
   );
 };

@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import SEO from '../../components/SEO/SEO';
 import api from '../../services/api';
-import '../../styles/Technical.css';
+import { useFocusTrap } from '../../utils/focusManagement';
+import '../../styles/Events.css';
 import ScrollToTop from '../../components/common/ScrollToTop';
 
 // Updated: Oct 11, 2025 - Latest content changes
@@ -10,9 +12,13 @@ const Special = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [registeredEvents, setRegisteredEvents] = useState(new Set());
   const [loading, setLoading] = useState(true); // Show loading to prevent content flash
+  // eslint-disable-next-line no-unused-vars
   const [registering, setRegistering] = useState(null);
   const [specialEvents, setSpecialEvents] = useState([]);
-  const { isAuthenticated} = useAuth();
+  const { isAuthenticated } = useAuth();
+
+  // Focus trap for modal
+  const modalRef = useFocusTrap(!!selectedEvent);
 
   // Helper function to get symbol based on category
   const getSymbol = (category) => {
@@ -57,6 +63,7 @@ const Special = () => {
     console.log('✅ Using static special events data');
     setSpecialEvents(staticSpecialEvents);
     setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Fetch user's registered events only when authenticated
@@ -95,29 +102,44 @@ const Special = () => {
 
   return (
     <div className="technical-events special-page">
-      <section className="technical-hero">
-        <div className="hero-symbol special-symbol">△</div>
-        <h1 className="technical-title special-title">Special Events</h1>
-        <p className="technical-subtitle">2 Premium Challenging Events</p>
-        <Link to="/events" className="btn-back">
-          ← Back to Events
-        </Link>
-      </section>
+      <SEO 
+        title="Special Events - Shackles | ACGCET"
+        description="Participate in premium special events including 24-Hour Hackathon and Robo Race at Shackles 2025. Challenge yourself with these exclusive competitions."
+        keywords="hackathon, robo race, special events, coding marathon, robotics, ACGCET"
+        url="https://www.shackles.online/events/special"
+      />
+      <main id="main-content">
+        <section className="technical-hero">
+          <div className="hero-symbol special-symbol" aria-hidden="true">△</div>
+          <h1 className="technical-title special-title">Special Events</h1>
+          <p className="technical-subtitle">2 Premium Challenging Events</p>
+          <Link to="/events" className="btn-back">
+            ← Back to Events
+          </Link>
+        </section>
 
-      {loading ? (
-        <div className="loading-container">
-          <p>Loading events...</p>
-        </div>
-      ) : (
-      <section className="technical-grid">
-        <div className="container special-container">
-          {specialEvents.map((event) => {
+        {loading ? (
+          <div className="loading-container">
+            <p>Loading events...</p>
+          </div>
+        ) : (
+        <section className="technical-grid">
+          <div className="container special-container">
+            {specialEvents.map((event) => {
             const symbol = event.symbol || getSymbol(event.category || 'special');
             return (
             <div 
               key={event._id || event.id} 
               className="event-card special"
+              role="button"
+              tabIndex={0}
               onClick={() => setSelectedEvent(event)}
+              onKeyPress={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedEvent(event);
+                }
+              }}
             >
               <div className="event-symbol">{symbol}</div>
               <h3 className="event-name">{event.name}</h3>
@@ -165,14 +187,36 @@ const Special = () => {
       )}
 
       {selectedEvent && (
-        <div className="event-modal" onClick={() => setSelectedEvent(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedEvent(null)}>
+        <div 
+          className="event-modal" 
+          role="button"
+          tabIndex={-1}
+          onClick={() => setSelectedEvent(null)}
+          onKeyPress={(e) => {
+            if (e.key === 'Escape') {
+              setSelectedEvent(null);
+            }
+          }}
+        >
+          {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
+          <div 
+            ref={modalRef}
+            className="modal-content" 
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button 
+              className="modal-close" 
+              onClick={() => setSelectedEvent(null)}
+              aria-label="Close event details"
+            >
               ×
             </button>
             <div className="modal-header">
-              <span className="modal-symbol special-modal-symbol">{selectedEvent.symbol}</span>
-              <h2>{selectedEvent.name}</h2>
+              <span className="modal-symbol special-modal-symbol" aria-hidden="true">{selectedEvent.symbol}</span>
+              <h2 id="modal-title">{selectedEvent.name}</h2>
             </div>
             <p className="modal-description">{selectedEvent.description}</p>
             
@@ -242,7 +286,7 @@ const Special = () => {
 
       <ScrollToTop theme="special"/>
 
-      <style jsx>{`
+      <style>{`
         .special-symbol,
         .special-title {
           color: rgba(10, 215, 161, 1) !important;
@@ -356,6 +400,7 @@ const Special = () => {
           }
         }
       `}</style>
+      </main>
     </div>
   );
 };

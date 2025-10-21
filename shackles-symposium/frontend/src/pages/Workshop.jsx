@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import SEO from '../components/SEO/SEO';
 import api from '../services/api';
 import '../styles/Workshop.css';
 import '../styles/Home_NEW.css'; // Import for button styles
@@ -8,6 +9,7 @@ import ScrollToTop from '../components/common/ScrollToTop';
 
 const Workshop = () => {
   const [registeredWorkshops, setRegisteredWorkshops] = useState(new Set());
+  // eslint-disable-next-line no-unused-vars
   const [registering, setRegistering] = useState(null);
   const [loading, setLoading] = useState(true);
   const [workshops, setWorkshops] = useState([]);
@@ -44,9 +46,10 @@ const Workshop = () => {
 
   // Use static workshops directly - no API calls
   useEffect(() => {
-    console.log('✅ Using static workshop data');
+    console.log('✅ Using static workshops data');
     setWorkshops(staticWorkshops);
     setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Fetch user's registered workshops on mount
@@ -101,21 +104,28 @@ const Workshop = () => {
 
   return (
     <div className="workshop">
-      <section className="workshop-hero">
-        <div className="workshop-symbol">◈</div>
-        <h1 className="workshop-title">Workshops</h1>
-        <p className="workshop-subtitle">Skill-Building Sessions by Industry Experts</p>
-        <p className="workshop-date">October 23, 2025 | ACGCET Karaikudi</p>
-      </section>
+      <SEO 
+        title="Workshops - Shackles | ACGCET"
+        description="Join hands-on workshops on Additive Manufacturing and Web3 & Blockchain at Shackles 2025. Learn from industry experts and enhance your skills."
+        keywords="workshops, additive manufacturing, web3, blockchain, industry experts, ACGCET, karaikudi"
+        url="https://www.shackles.online/workshops"
+      />
+      <main id="main-content">
+        <section className="workshop-hero">
+          <div className="workshop-symbol" aria-hidden="true">◈</div>
+          <h1 className="workshop-title">Workshops</h1>
+          <p className="workshop-subtitle">Skill-Building Sessions by Industry Experts</p>
+          <p className="workshop-date">October 23, 2025 | ACGCET Karaikudi</p>
+        </section>
 
-      {loading ? (
-        <div className="loading-container">
-          <p>Loading workshops...</p>
-        </div>
-      ) : (
-      <section className="workshop-grid">
-        <div className="workshop-container">
-          {workshops.map((workshop) => (
+        {loading ? (
+          <div className="loading-container">
+            <p>Loading workshops...</p>
+          </div>
+        ) : (
+        <section className="workshop-grid">
+          <div className="workshop-container">
+            {workshops.map((workshop) => (
             <div key={workshop._id || workshop.id} className="workshop-card">
               <h2 className="workshop-name">{workshop.name}</h2>
               
@@ -134,7 +144,7 @@ const Workshop = () => {
 
               {workshop.topics && workshop.topics.length > 0 && (
                 <div className="workshop-topics">
-                  <h3>What You'll Learn:</h3>
+                  <h3>What You&apos;ll Learn:</h3>
                   <ul>
                     {workshop.topics.map((topic, index) => (
                       <li key={index}>{topic}</li>
@@ -240,6 +250,7 @@ const Workshop = () => {
           </Link>
         </div>
       </section>
+      </main>
       
       <ScrollToTop theme="workshop" />
     </div>

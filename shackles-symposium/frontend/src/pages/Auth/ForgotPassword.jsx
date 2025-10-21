@@ -54,7 +54,7 @@ const ForgotPassword = () => {
                 <div className="symbol-decoration">△</div>
                 <h1 className="forgot-password-title">Forgot Password?</h1>
                 <p className="forgot-password-subtitle">
-                  Enter your email and we'll send you a link to reset your password
+                  Enter your email and we&apos;ll send you a link to reset your password
                 </p>
               </div>
 
@@ -65,7 +65,7 @@ const ForgotPassword = () => {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="forgot-password-form">
+              <form onSubmit={handleSubmit} className="forgot-password-form" noValidate>
                 <div className="form-group">
                   <label htmlFor="email" className="form-label">Email Address</label>
                   <input
@@ -77,7 +77,12 @@ const ForgotPassword = () => {
                     placeholder="your.email@example.com"
                     className="form-input"
                     disabled={loading}
+                    required
+                    aria-required="true"
+                    aria-invalid={error ? 'true' : 'false'}
+                    aria-describedby="email-hint"
                   />
+                  <span id="email-hint" className="sr-only">Enter your registered email address to receive a password reset link</span>
                 </div>
 
                 <button type="submit" className="submit-btn" disabled={loading}>
@@ -96,10 +101,10 @@ const ForgotPassword = () => {
               <div className="success-icon">✓</div>
               <h2 className="success-title">Check Your Email</h2>
               <p className="success-message">
-                We've sent a password reset link to <strong>{email}</strong>
+                We&apos;ve sent a password reset link to <strong>{email}</strong>
               </p>
               <p className="success-note">
-                Didn't receive the email? Check your spam folder or{' '}
+                Didn&apos;t receive the email? Check your spam folder or{' '}
                 <button onClick={() => setSuccess(false)} className="retry-link">
                   try again
                 </button>

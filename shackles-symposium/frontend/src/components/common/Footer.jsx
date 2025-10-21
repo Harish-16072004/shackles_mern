@@ -1,22 +1,23 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
 const Footer = () => {
   return (
-    <footer className="footer">
+    <footer className="footer" role="contentinfo">
       <div className="footer-container">
         <div className="footer-section">
           <h3 className="footer-title">SHACKLES 25-26</h3>
           <p className="footer-desc">
             National Level Technical Symposium organized by Mechanical Engineering Association, ACGCET Karaikudi.
           </p>
-          <p className="footer-date">October 23-24, 2025</p>
+          <p className="footer-date">
+            <time dateTime="2025-10-23">October 23-24, 2025</time>
+          </p>
         </div>
 
         <div className="footer-section">
           <h4>Quick Links</h4>
-          <nav className="footer-links">
+          <nav className="footer-links" aria-label="Footer navigation">
             <Link to="/events">Events</Link>
             <Link to="/workshops">Workshops</Link>
             <Link to="/accommodation">Accommodation</Link>
@@ -27,36 +28,36 @@ const Footer = () => {
 
         <div className="footer-section">
           <h4>Contact Us</h4>
-          <div className="contact-info">
+          <address className="contact-info">
             <p>
               <strong>General Queries:</strong><br />
-              Killivalavan S: <a href="tel:+916382853181">+91 6382853181</a><br />
-              Abirami N: <a href="tel:+916369234314">+91 6369234314</a>
+              Killivalavan S: <a href="tel:+916382853181" className="phone-link" aria-label="Call Killivalavan S at +91 6382853181"><span aria-hidden="true">📞 </span>+91 6382853181</a><br />
+              Abirami N: <a href="tel:+916369234314" className="phone-link" aria-label="Call Abirami N at +91 6369234314"><span aria-hidden="true">📞 </span>+91 6369234314</a>
             </p>
             <p>
               <strong>Event Queries:</strong><br />
-              Sakthivel K: <a href="tel:+919342034079">+91 9342034079</a><br />
-              Prabuvelsundar S R: <a href="tel:+919600463229">+91 9600463229</a>
+              Sakthivel K: <a href="tel:+919342034079" className="phone-link" aria-label="Call Sakthivel K at +91 9342034079"><span aria-hidden="true">📞 </span>+91 9342034079</a><br />
+              Prabuvelsundar S R: <a href="tel:+919600463229" className="phone-link" aria-label="Call Prabuvelsundar S R at +91 9600463229"><span aria-hidden="true">📞 </span>+91 9600463229</a>
             </p>
             <p>
               <strong>Registration Queries:</strong><br />
-              Harish J: <a href="tel:+917305432775">+91 7305432775</a>
+              Harish J: <a href="tel:+917305432775" className="phone-link" aria-label="Call Harish J at +91 7305432775"><span aria-hidden="true">📞 </span>+91 7305432775</a>
             </p>
             <p>
               <strong>Email:</strong><br />
-              <a href="mailto:shackles2k25@gmail.com">shackles2k25@gmail.com</a>
+              <a href="mailto:shackles2k25@gmail.com" aria-label="Email us at shackles2k25@gmail.com"><span aria-hidden="true">✉️ </span>shackles2k25@gmail.com</a>
             </p>
-          </div>
+          </address>
         </div>
 
         <div className="footer-section">
           <h4>Follow Us</h4>
-          <div className="social-links">
+          <div className="social-links" aria-label="Social media links">
             <a 
               href="https://www.instagram.com/mechasso_acgcet" 
               target="_blank" 
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="Follow us on Instagram (opens in new window)"
               title="Follow us on Instagram"
             >
               <svg viewBox="0 0 24 24" width="24" height="24">
@@ -67,7 +68,7 @@ const Footer = () => {
               href="https://www.linkedin.com/company/mechanical-engineering-association-of-acgcet" 
               target="_blank" 
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label="Connect on LinkedIn (opens in new window)"
               title="Connect on LinkedIn"
             >
               <svg viewBox="0 0 24 24" width="24" height="24">
@@ -78,7 +79,7 @@ const Footer = () => {
               href="https://x.com/MechAsso_ACGCET?t=W00Z0T8bQQOGbInXQBHkUA&s=08"
               target="_blank" 
               rel="noopener noreferrer"
-              aria-label="Twitter/X"
+              aria-label="Follow us on X/Twitter (opens in new window)"
               title="Follow us on X"
             >
               <svg viewBox="0 0 24 24" width="24" height="24">

@@ -151,7 +151,11 @@ const ResetPassword = () => {
                     className="form-input"
                     disabled={loading}
                     autoComplete="new-password"
+                    required
+                    aria-required="true"
+                    aria-describedby="password-hint"
                   />
+                  <span id="password-hint" className="sr-only">Password must be at least 6 characters long</span>
                 </div>
 
                 <div className="form-group">
@@ -168,7 +172,11 @@ const ResetPassword = () => {
                     className="form-input"
                     disabled={loading}
                     autoComplete="new-password"
+                    required
+                    aria-required="true"
+                    aria-describedby="confirm-password-hint"
                   />
+                  <span id="confirm-password-hint" className="sr-only">Re-enter your new password to confirm</span>
                 </div>
 
                 <div className="password-requirements">

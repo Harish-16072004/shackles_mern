@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import './Header.css';
@@ -23,23 +23,33 @@ const Header = () => {
   };
 
   return (
-    <header className="header">
+    <header className="header" role="banner">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <div className="header-container">
-        <Link to="/" className="logo" onClick={closeMenu}>
+        <Link to="/" className="logo" onClick={closeMenu} aria-label="SHACKLES 25-26 Home">
           <span className="logo-text">SHACKLES 25-26</span>
         </Link>
 
         <button 
           className={`menu-toggle ${menuOpen ? 'active' : ''}`} 
           onClick={toggleMenu}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <nav className={`nav ${menuOpen ? 'active' : ''}`}>
+        <nav 
+          className={`nav ${menuOpen ? 'active' : ''}`}
+          id="main-navigation"
+          role="navigation"
+          aria-label="Main navigation"
+        >
           <Link to="/" onClick={closeMenu}>Home</Link>
           <Link to="/events" onClick={closeMenu}>Events</Link>
           <Link to="/workshops" onClick={closeMenu}>Workshops</Link>

@@ -7,7 +7,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import QRScanner from '../../components/QRScanner/QRScanner';
 import axios from 'axios';
-import './EventCheckIn.css';
+import '../../styles/EventCheckIn.css';
 
 const EventCheckIn = () => {
   const { eventId } = useParams();
@@ -175,13 +175,14 @@ const EventCheckIn = () => {
 
   return (
     <div className="checkin-page">
-      <div className="checkin-header">
-        <button className="back-button" onClick={() => navigate(-1)}>
-          ← Back
-        </button>
-        <div className="event-info">
-          <h1>📋 Event Check-In</h1>
-          <h2>{event?.name}</h2>
+      <main id="main-content">
+        <div className="checkin-header">
+          <button className="back-button" onClick={() => navigate(-1)}>
+            ← Back
+          </button>
+          <div className="event-info">
+            <h1>📋 Event Check-In</h1>
+            <h2>{event?.name}</h2>
           <div className="event-meta">
             <span className="category">{event?.category}</span>
             <span className="venue">📍 {event?.venue}</span>
@@ -366,6 +367,7 @@ const EventCheckIn = () => {
           </div>
         )}
       </div>
+      </main>
     </div>
   );
 };

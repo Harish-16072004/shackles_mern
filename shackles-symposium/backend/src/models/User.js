@@ -162,6 +162,30 @@ const UserSchema = new mongoose.Schema({
     type: Number,
     default: 0
   },
+  // Kit Distribution Fields
+  kitIssued: {
+    type: Boolean,
+    default: false
+  },
+  kitIssuedAt: {
+    type: Date,
+    default: null
+  },
+  kitIssuedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    default: null
+  },
+  kitCollectionPoint: {
+    type: String,
+    enum: ['main-desk', 'workshop-desk', 'event-venue'],
+    default: null
+  },
+  kitIssuanceMethod: {
+    type: String,
+    enum: ['qr-scan', 'manual'],
+    default: null
+  },
   resetPasswordToken: String,
   resetPasswordExpire: Date,
   verificationToken: String,

@@ -23,6 +23,7 @@ import EventRegistrations from './pages/Admin/EventRegistrations';
 import UserManagement from './pages/Admin/UserManagement';
 import PaymentVerification from './pages/Admin/PaymentVerification';
 import AdminAccommodations from './pages/Admin/AdminAccommodations';
+import ContactMessages from './pages/Admin/ContactMessages';
 import QRScannerPage from './pages/Admin/QRScannerPage';
 import EventCheckIn from './pages/Admin/EventCheckIn';
 import KitDistribution from './pages/Admin/KitDistribution';
@@ -84,6 +85,11 @@ function App() {
               <Route path="/admin/accommodations" element={
                 <PrivateRoute adminOnly>
                   <AdminAccommodations />
+                </PrivateRoute>
+              } />
+              <Route path="/admin/messages" element={
+                <PrivateRoute adminOnly>
+                  <ContactMessages />
                 </PrivateRoute>
               } />
               <Route path="/admin/scanner" element={

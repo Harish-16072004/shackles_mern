@@ -1,3 +1,27 @@
+/* Skip to Content Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--guard-pink);
+  color: white;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  font-weight: bold;
+  font-family: 'Rajdhani', sans-serif;
+  z-index: 10000;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 20px rgba(227, 27, 108, 0.5);
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid var(--player-green);
+  outline-offset: 3px;
+}
+
 .header {
   position: fixed;
   top: 0;
@@ -65,26 +89,37 @@
   transition: color 0.3s ease;
   letter-spacing: 0.5px;
   cursor: pointer;
+  padding-bottom: 5px; /* Add space for underline */
 }
 
 .nav a::after {
   content: '';
   position: absolute;
-  bottom: -5px;
+  bottom: 0; /* Changed from -5px to 0 */
   left: 0;
-  width: 0;
+  width: 30%; /* Show partial underline by default for link indication */
   height: 2px;
-  background: var(--accent-blue);
-  transition: width 0.3s ease;
+  background: var(--color-border); /* Subtle default underline */
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.nav a:hover::after,
+.nav a:focus::after {
+  width: 100%;
+  background: var(--accent-blue); /* Full colored underline on hover/focus */
 }
 
 .nav a:hover,
 .nav a:focus {
   color: var(--accent-blue) !important;
+  outline: none; /* Remove default outline */
 }
 
-.nav a:hover::after {
-  width: 100%;
+/* Add focus-visible for keyboard navigation */
+.nav a:focus-visible {
+  outline: 3px solid var(--color-pink); /* Increased from 2px to 3px */
+  outline-offset: 4px;
+  border-radius: 3px;
 }
 
 .profile-link {
@@ -179,6 +214,11 @@ a.btn-login:focus {
   transform: translateY(-3px);
 }
 
+.btn-login:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
+}
+
 .btn-register {
   background: var(--guard-pink);
   border-color: var(--guard-pink);
@@ -190,6 +230,11 @@ a.btn-login:focus {
   color: var(--guard-pink);
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(227, 27, 108, 0.4);
+}
+
+.btn-register:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 4px;
 }
 
 .btn-logout {
@@ -205,6 +250,11 @@ a.btn-login:focus {
   box-shadow: 0 4px 15px rgba(255, 191, 0, 0.4);
 }
 
+.btn-logout:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
+}
+
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -213,7 +263,14 @@ a.btn-login:focus {
   border: none;
   cursor: pointer;
   padding: 0.5rem;
+  position: relative; /* For focus outline positioning */
   z-index: 1001;
+}
+
+.menu-toggle:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .menu-toggle span {

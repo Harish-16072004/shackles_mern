@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import SEO from '../components/SEO/SEO';
 import '../styles/Team.css';
 import ScrollToTop from '../components/common/ScrollToTop';
 
@@ -174,13 +175,20 @@ const Team = () => {
 
   return (
     <div className="team">
-      <section className="team-hero">
-        <h1 className="team-title">Our Team</h1>
-        <p className="team-subtitle">Meet the Mechanical Engineering Association</p>
-        <p className="team-desc">
-          The dedicated team behind SHACKLES 25-26
-        </p>
-      </section>
+      <SEO 
+        title="Our Team - Shackles | ACGCET"
+        description="Meet the organizing team of Shackles 2025 from the Mechanical Engineering Association at ACGCET, Karaikudi."
+        keywords="shackles team, organizing committee, ACGCET mechanical engineering, student team"
+        url="https://www.shackles.online/team"
+      />
+      <main id="main-content">
+        <section className="team-hero">
+          <h1 className="team-title">Our Team</h1>
+          <p className="team-subtitle">Meet the Mechanical Engineering Association</p>
+          <p className="team-desc">
+            The dedicated team behind SHACKLES 25-26
+          </p>
+        </section>
 
       {/* Staff-In-Charge */}
       <section className="team-section staff-section">
@@ -317,6 +325,7 @@ const Team = () => {
           REGISTER NOW
         </Link>
       </section>
+      </main>
       
       <ScrollToTop theme="team" />
     </div>

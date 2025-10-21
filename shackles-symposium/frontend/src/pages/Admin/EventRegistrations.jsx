@@ -1,13 +1,16 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import Loader from '../../components/common/Loader';
-import './EventRegistrations.css';
+import '../../styles/EventRegistrations.css';
 
 const EventRegistrations = () => {
   const [loading, setLoading] = useState(true);
   const [registrations, setRegistrations] = useState([]);
+  // eslint-disable-next-line no-unused-vars
   const [events, setEvents] = useState([]);
+  // eslint-disable-next-line no-unused-vars
   const [workshops, setWorkshops] = useState([]);
+  // eslint-disable-next-line no-unused-vars
   const [selectedEvent, setSelectedEvent] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
@@ -116,8 +119,9 @@ const EventRegistrations = () => {
         {/* Filters */}
         <div className="filters-section">
           <div className="filter-group">
-            <label>Event Type:</label>
+            <label htmlFor="filter-event-type">Event Type:</label>
             <select
+              id="filter-event-type"
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
               className="filter-select"
@@ -131,8 +135,9 @@ const EventRegistrations = () => {
           </div>
 
           <div className="filter-group">
-            <label>Search Participant:</label>
+            <label htmlFor="filter-search-participant">Search Participant:</label>
             <input
+              id="filter-search-participant"
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}

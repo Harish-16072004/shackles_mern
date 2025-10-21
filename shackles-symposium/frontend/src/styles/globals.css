@@ -18,6 +18,19 @@
   box-sizing: border-box;
 }
 
+/* === Accessibility - Screen Reader Only === */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -62,6 +75,36 @@ body {
   margin-bottom: var(--spacing-lg);
   text-transform: uppercase;
   letter-spacing: 1.5px;
+}
+
+/* === Links & Accessibility === */
+/* WCAG 2.1: Links must be distinguishable without relying solely on color */
+a {
+  color: var(--color-pink);
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+  transition: all var(--transition-base);
+}
+
+a:hover {
+  color: var(--color-green);
+  text-decoration-thickness: 2px;
+}
+
+a:focus {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 /* === Messages & Alerts === */
@@ -125,7 +168,7 @@ body {
 .form-group textarea,
 .form-group select {
   background-color: var(--color-background);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border); /* Increased from 1px for better visibility */
   border-radius: var(--radius-md);
   padding: 0.75rem;
   color: var(--color-text);
@@ -139,7 +182,20 @@ body {
 .form-group select:focus {
   outline: none;
   border-color: var(--color-green);
-  box-shadow: 0 0 0 3px rgba(10, 215, 161, 0.2);
+  box-shadow: 0 0 0 4px rgba(10, 215, 161, 0.3); /* Increased from 3px to 4px for better visibility */
+}
+
+.form-group input:invalid,
+.form-group textarea:invalid,
+.form-group select:invalid {
+  border-color: var(--color-pink);
+}
+
+.form-group input:invalid:focus,
+.form-group textarea:invalid:focus,
+.form-group select:invalid:focus {
+  border-color: var(--color-pink);
+  box-shadow: 0 0 0 4px rgba(227, 27, 108, 0.3); /* Increased from 3px to 4px */
 }
 
 .form-group input:disabled,
@@ -172,9 +228,15 @@ body {
   cursor: not-allowed;
 }
 
+.btn:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
+}
+
 .btn-primary {
   background: linear-gradient(135deg, var(--color-green) 0%, var(--player-green) 100%);
-  color: var(--color-background);
+  color: #000000; /* Changed from var(--color-background) for better contrast */
+  font-weight: 700; /* Bolder text for better readability */
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -182,14 +244,25 @@ body {
   transform: translateY(-2px);
 }
 
+.btn-primary:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
 .btn-secondary {
   background: linear-gradient(135deg, var(--color-pink) 0%, var(--guard-pink) 100%);
-  color: var(--color-text);
+  color: #FFFFFF; /* Changed from var(--color-text) for maximum contrast */
+  font-weight: 700;
 }
 
 .btn-secondary:hover:not(:disabled) {
   box-shadow: var(--shadow-glow-pink);
   transform: translateY(-2px);
+}
+
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 4px;
 }
 
 .btn-outline {
@@ -200,7 +273,13 @@ body {
 
 .btn-outline:hover:not(:disabled) {
   background-color: var(--color-green);
-  color: var(--color-background);
+  color: #000000; /* Black text for better contrast on green background */
+  font-weight: 700;
+}
+
+.btn-outline:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
 }
 
 /* === Cards === */
