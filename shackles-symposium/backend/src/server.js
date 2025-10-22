@@ -53,9 +53,9 @@ async function startServer() {
   console.log('  Department of Mechanical Engineering, ACGCET'.gray);
   console.log('═'.repeat(70).cyan + '\n');
   console.log(`  ⚡ Server:      ${`http://localhost:${PORT}`.green}`);
-  console.log(`  🌍 Environment: ${process.env.NODE_ENV.yellow}`);
+  console.log(`  🌍 Environment: ${(process.env.NODE_ENV || 'development').yellow}`);
   console.log(`  📊 Database:    ${process.env.MONGODB_URI ? 'Connected'.green : 'Not Connected'.red}`);
-  console.log(`  🔒 CORS:        ${process.env.FRONTEND_URL.cyan}`);
+  console.log(`  🔒 CORS:        ${(process.env.FRONTEND_URL || 'Not configured').cyan}`);
   console.log(`  📝 API Docs:    ${`http://localhost:${PORT}/api-docs`.cyan}`);
   console.log(`  📋 Logs:        ${`logs/ directory`.yellow}`);
   console.log('\n' + '═'.repeat(70).cyan + '\n');
