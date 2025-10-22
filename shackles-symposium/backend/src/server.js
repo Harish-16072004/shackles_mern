@@ -1,5 +1,5 @@
 const dotenv = require('dotenv');
-const colors = require('colors');
+require('colors'); // Enable colors for string prototype
 const connectDB = require('./config/database');
 const { connectRedis } = require('./config/redis');
 const app = require('./app');  // ✅ Import app from app.js
