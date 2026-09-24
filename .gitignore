@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build and coverage output
+dist/
+build/
+coverage/
+.nyc_output/
+.vite/
+
+# Logs and runtime files
+*.log
+logs/
+pids/
+*.pid
+*.pid.lock
+
+# Test and tooling output
+test-results/
+playwright-report/
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.code-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local Docker and process-manager overrides
+docker-compose.override.yml
+ecosystem.config.js
+
+# Certificates, keys, and cloud credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.crt
+*.cer
+.aws/
+credentials
+gcloud/
