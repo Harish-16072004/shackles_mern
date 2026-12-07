@@ -1,64 +1,49 @@
 # Dependencies
 node_modules/
 
-# Environment and secrets
+# Environment files
 .env
 .env.*
 !.env.example
 
-# Build and coverage output
+# Build and test output
 dist/
 build/
 coverage/
 .nyc_output/
-.vite/
 
-# Logs and runtime files
-*.log
+# Runtime logs
 logs/
-pids/
-*.pid
-*.pid.lock
+*.log
 
-# Test and tooling output
-test-results/
-playwright-report/
-.cache/
-.parcel-cache/
-.eslintcache
+# User uploads
+shackles-symposium/backend/uploads/*
 
-# Temporary files
-*.tmp
-*.temp
-*.swp
-*.swo
-*~
+# Security scan output
+.scannerwork/
+.sonar/
+shackles-symposium/security/dast/reports/*.html
+shackles-symposium/security/dast/reports/*.xml
+shackles-symposium/security/dast/reports/*.json
+shackles-symposium/security/dast/reports/*.md
+shackles-symposium/security/dependency-check/reports/*.txt
+shackles-symposium/security/dependency-check/reports/*.json
+shackles-symposium/security/dependency-check/reports/*.html
 
 # IDE and editor files
 .idea/
 .vscode/
-*.iml
-*.iws
-*.ipr
-*.code-workspace
 
 # Operating system files
 .DS_Store
 Thumbs.db
 Desktop.ini
 
-# Local Docker and process-manager overrides
+# Local Docker configuration
 docker-compose.override.yml
-ecosystem.config.js
 
-# Certificates, keys, and cloud credentials
+# Cloud credentials and private keys
+.aws/
+credentials/
 *.pem
 *.key
-*.p12
-*.pfx
-*.jks
-*.crt
-*.cer
-.aws/
-credentials
-gcloud/
