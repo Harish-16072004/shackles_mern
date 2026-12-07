@@ -175,6 +175,7 @@ a:focus-visible {
   font-size: 1rem;
   font-family: var(--font-body);
   transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  text-transform: none !important;
 }
 
 .form-group input:focus,

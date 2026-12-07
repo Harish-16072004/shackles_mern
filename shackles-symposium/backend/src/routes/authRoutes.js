@@ -16,9 +16,10 @@ const {
   registrationLimiter,
   passwordResetLimiter
 } = require('../middleware/rateLimiter');
+const { uploadSingle } = require('../middleware/upload');
 
 // Public routes with rate limiting
-router.post('/register', registrationLimiter, register); // 3 registrations/hour
+router.post('/register', registrationLimiter, uploadSingle('paymentScreenshot'), register); // 3 registrations/hour
 router.post('/login', authLimiter, login); // 5 login attempts/15min
 router.post('/forgot-password', passwordResetLimiter, forgotPassword); // 3 requests/hour
 router.put('/reset-password/:resetToken', authLimiter, resetPassword); // 5 attempts/15min

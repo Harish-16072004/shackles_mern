@@ -1,5 +1,6 @@
 const User = require('../models/User');
 const EventRegistration = require('../models/EventRegistration');
+const Payment = require('../models/Payment');
 const ErrorResponse = require('../utils/errorResponse');
 const asyncHandler = require('../middleware/async');
 const QRCode = require('qrcode');
@@ -212,3 +213,72 @@ exports.getUserStats = asyncHandler(async (req, res, next) => {
     }
   });
 });
+
+/**
+ * @desc    Get all users (Admin)
+ * @route   GET /api/v1/users
+ * @access  Private/Admin
+ */
+exports.getUsers = asyncHandler(async (req, res, next) => {
+  const users = await User.find().select('-password');
+  res.status(200).json({ success: true, count: users.length, data: users });
+});
+
+/**
+ * @desc    Get single user (Admin)
+ * @route   GET /api/v1/users/:id
+ * @access  Private/Admin
+ */
+exports.getUser = asyncHandler(async (req, res, next) => {
+  const user = await User.findById(req.params.id).select('-password');
+  if (!user) return next(new ErrorResponse('User not found', 404));
+  res.status(200).json({ success: true, data: user });
+});
+
+/**
+ * @desc    Update user (Admin)
+ * @route   PUT /api/v1/users/:id
+ * @access  Private/Admin
+ */
+exports.updateUser = asyncHandler(async (req, res, next) => {
+  const user = await User.findByIdAndUpdate(req.params.id, req.body, {
+    new: true,
+    runValidators: true
+  }).select('-password');
+  if (!user) return next(new ErrorResponse('User not found', 404));
+  res.status(200).json({ success: true, data: user });
+});
+
+/**
+ * @desc    Delete user (Admin)
+ * @route   DELETE /api/v1/users/:id
+ * @access  Private/Admin
+ */
+exports.deleteUser = asyncHandler(async (req, res, next) => {
+  const user = await User.findById(req.params.id);
+  if (!user) return next(new ErrorResponse('User not found', 404));
+  await user.deleteOne();
+  res.status(200).json({ success: true, data: {} });
+});
+
+/**
+ * @desc    Get user registrations (Admin)
+ * @route   GET /api/v1/users/:id/registrations
+ * @access  Private/Admin
+ */
+exports.getUserRegistrations = asyncHandler(async (req, res, next) => {
+  const registrations = await EventRegistration.find({ user: req.params.id })
+    .populate('event', 'name category');
+  res.status(200).json({ success: true, count: registrations.length, data: registrations });
+});
+
+/**
+ * @desc    Get user payments (Admin)
+ * @route   GET /api/v1/users/:id/payments
+ * @access  Private/Admin
+ */
+exports.getUserPayments = asyncHandler(async (req, res, next) => {
+  const payments = await Payment.find({ user: req.params.id });
+  res.status(200).json({ success: true, count: payments.length, data: payments });
+});
+

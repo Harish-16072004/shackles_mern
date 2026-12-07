@@ -52,7 +52,7 @@ const Login = () => {
       const response = await login(formData.email, formData.password, formData.rememberMe);
       
       // Redirect based on user role
-      if (response.data.role === 'admin' || response.data.role === 'coordinator') {
+      if (response.user.role === 'admin' || response.user.role === 'coordinator') {
         navigate('/admin');
       } else {
         navigate('/profile');

@@ -41,7 +41,11 @@ const KitDistribution = () => {
         `${import.meta.env.VITE_API_URL}/api/v1/qr-scan/kit-stats`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      setStats(response.data.data);
+      setStats(response.data.data || {
+        totalIssued: 0,
+        todayIssued: 0,
+        pending: 0
+      });
     } catch (error) {
       console.error('Failed to fetch stats:', error);
     }

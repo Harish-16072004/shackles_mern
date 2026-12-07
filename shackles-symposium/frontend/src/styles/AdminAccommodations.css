@@ -4,7 +4,7 @@
 
 .admin-accommodations {
   min-height: 100vh;
-  background: linear-gradient(135deg, #1a0a14 0%, #000000 50%, #0a1a14 100%);
+  background: #000000;
   padding: 2rem;
 }
 
@@ -181,8 +181,8 @@
 
 .btn-export {
   padding: 0.8rem 1.5rem;
-  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
-  border: none;
+  background: rgba(76, 175, 80, 0.8);
+  border: 1px solid #45a049;
   border-radius: 8px;
   color: #ffffff;
   font-family: 'Rajdhani', sans-serif;

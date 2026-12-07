@@ -68,10 +68,6 @@ const EventManagement = () => {
     status: 'upcoming'
   });
 
-  useEffect(() => {
-    fetchData(); // TEMP
-  }, [activeTab, fetchData]);
-
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
@@ -98,6 +94,10 @@ const EventManagement = () => {
       setLoading(false);
     }
   }, [activeTab]);
+
+  useEffect(() => {
+    fetchData();
+  }, [activeTab, fetchData]);
 
   const calculateStats = () => {
     const now = new Date();
@@ -738,18 +738,6 @@ const EventManagement = () => {
                             onChange={(e) => setEventForm({
                               ...eventForm,
                               prizes: { ...eventForm.prizes, second: e.target.value }
-                            })}
-                          />
-                        </div>
-                        <div className="form-group">
-                          <label htmlFor="event-prize-third">Third Prize</label>
-                          <input
-                            id="event-prize-third"
-                            type="text"
-                            value={eventForm.prizes.third}
-                            onChange={(e) => setEventForm({
-                              ...eventForm,
-                              prizes: { ...eventForm.prizes, third: e.target.value }
                             })}
                           />
                         </div>

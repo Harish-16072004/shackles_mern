@@ -1,4 +1,5 @@
 const Event = require('../models/Event');
+const EventRegistration = require('../models/EventRegistration');
 const ErrorResponse = require('../utils/errorResponse');
 const asyncHandler = require('../middleware/async');
 
@@ -167,3 +168,20 @@ exports.getUpcomingEvents = asyncHandler(async (req, res, next) => {
     data: events
   });
 });
+
+/**
+ * @desc    Get event registrations (Admin)
+ * @route   GET /api/v1/events/:id/registrations
+ * @access  Private/Admin
+ */
+exports.getEventRegistrations = asyncHandler(async (req, res, next) => {
+  const registrations = await EventRegistration.find({ event: req.params.id })
+    .populate('user', 'name email college');
+
+  res.status(200).json({
+    success: true,
+    count: registrations.length,
+    data: registrations
+  });
+});
+

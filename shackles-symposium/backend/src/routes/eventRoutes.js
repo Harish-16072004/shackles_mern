@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const {
-  getEvents,
-  getEvent,
+  getAllEvents: getEvents,
+  getSingleEvent: getEvent,
   createEvent,
   updateEvent,
   deleteEvent,

@@ -30,6 +30,32 @@ async function startServer() {
       // Connect to database
       await connectDB();
 
+      // Auto-Seed Admin if using Memory DB
+      if (process.env.IS_MEMORY_DB === 'true') {
+         console.log('🌱 Seeding Admin User into Memory DB...'.magenta);
+         try {
+             // Use require inside to avoid top-level load before db connection
+             const User = require('./models/User'); 
+             const adminUser = {
+               name: 'Admin User',
+               email: 'admin@shackles.com',
+               password: 'admin@123',
+               phone: '9999999999',
+               college: 'ACGCET',
+               department: 'Mechanical',
+               year: '4',
+               collegeLocation: 'Karaikudi',
+               role: 'admin',
+               isVerified: true,
+               termsAccepted: true
+             };
+             await User.create(adminUser);
+             console.log('👤 Admin Access: admin@shackles.com / admin@123'.green.bold);
+         } catch(e) {
+             console.error('Seed Error:', e.message);
+         }
+      }
+
       // Connect to Redis (optional - won't crash if unavailable)
       await connectRedis().catch(err => {
         logger.warn('Redis not available - running without cache', { error: err.message });

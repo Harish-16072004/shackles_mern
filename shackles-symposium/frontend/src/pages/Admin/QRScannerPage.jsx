@@ -117,7 +117,7 @@ const QRScannerPage = () => {
 
         {/* Quick Actions */}
         <div className="quick-actions">
-          <Link to="/admin/events" className="action-btn events">
+          <Link to="/admin/events" className="action-btn btn-events">
             <span className="icon">📅</span>
             <span className="label">Event Check-In</span>
           </Link>

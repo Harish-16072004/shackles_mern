@@ -8,7 +8,7 @@
   margin: 0 auto;
   padding: 20px;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0a0a 0%, #1a0a14 50%, #0a0a0a 100%);
+  background: #000000;
   font-family: 'Rajdhani', sans-serif;
   position: relative;
 }
@@ -99,7 +99,7 @@
 .tab-button.active {
   color: white;
   border-color: #E31B6C;
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(227, 27, 108, 0.8);
   box-shadow: 0 0 20px rgba(227, 27, 108, 0.5);
 }
 
@@ -174,7 +174,7 @@
 }
 
 .card-header {
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(0, 0, 0, 0.8);
   color: white;
   padding: 20px;
   display: flex;
@@ -294,7 +294,7 @@
 .screenshot-link span {
   display: inline-block;
   padding: 8px 16px;
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(10, 215, 161, 0.8);
   color: white;
   border-radius: 0;
   font-size: 0.9em;
@@ -389,7 +389,7 @@
 }
 
 .verified-table th {
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(227, 27, 108, 0.2);
   color: white;
   padding: 15px;
   text-align: left;
@@ -607,7 +607,7 @@
 }
 
 .modal-header {
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(0, 0, 0, 0.8);
   color: white;
   padding: 20px 30px;
   display: flex;

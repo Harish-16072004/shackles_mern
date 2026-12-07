@@ -54,7 +54,14 @@ const AdminAccommodations = () => {
         `${import.meta.env.VITE_API_URL}/api/v1/accommodation/admin/stats`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      setStats(response.data.data);
+      setStats(response.data.data || {
+        total: 0,
+        totalMale: 0,
+        totalFemale: 0,
+        requested: 0,
+        confirmed: 0,
+        cancelled: 0
+      });
     } catch (error) {
       console.error('Failed to fetch stats:', error);
     }

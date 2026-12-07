@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const colors = require('colors');
+let memoryServer; // Hold instance
 
 /**
  * MongoDB Database Connection Configuration
@@ -8,36 +9,50 @@ const colors = require('colors');
 
 const connectDB = async () => {
   try {
-    // Validate MongoDB URI
-    if (!process.env.MONGODB_URI) {
-      throw new Error('❌ MONGODB_URI environment variable is not defined');
+    let uri = process.env.MONGODB_URI;
+    let isMemory = false;
+
+    // Check for explicit memory DB request
+    if (!uri || process.env.USE_MEMORY_DB === 'true') {
+         isMemory = true;
     }
 
-    console.log('📡 Connecting to MongoDB...'.cyan);
+    console.log(`📡 Connecting to MongoDB...`.cyan);
 
-    // MongoDB connection options
     const options = {
-      // Use new URL parser
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      
-      // Connection pool settings
+      autoIndex: true,
       maxPoolSize: 10,
       minPoolSize: 2,
-      
-      // Timeout settings
       serverSelectionTimeoutMS: 5000,
       socketTimeoutMS: 45000,
-      
-      // Retry settings
-      retryWrites: true,
-      w: 'majority',
     };
 
-    // Connect to MongoDB
-    const conn = await mongoose.connect(process.env.MONGODB_URI, options);
+    let conn;
+    
+    // Attempt Initial Connection
+    try {
+      if (isMemory) throw new Error('FORCE_MEMORY');
+      conn = await mongoose.connect(uri, options);
+    } catch (err) {
+      // Fallback to Memory DB on local connection failure
+      if (process.env.NODE_ENV === 'development' && (err.code === 'ECONNREFUSED' || err.name === 'MongooseServerSelectionError' || err.message === 'FORCE_MEMORY')) {
+         if (err.message !== 'FORCE_MEMORY') console.log('⚠️  Local MongoDB not found. Switching to In-Memory DB...'.yellow);
+         else console.log('🧠 Starting In-Memory DB as requested...'.yellow);
+
+         const { MongoMemoryServer } = require('mongodb-memory-server');
+         memoryServer = await MongoMemoryServer.create();
+         const memoryUri = memoryServer.getUri();
+         console.log(`🧠 In-Memory MongoDB running at: ${memoryUri}`.green);
+         
+         conn = await mongoose.connect(memoryUri, { autoIndex: true });
+         process.env.IS_MEMORY_DB = 'true';
+      } else {
+        throw err;
+      }
+    }
 
     console.log(`✅ MongoDB Connected: ${conn.connection.host}`.green.bold);
+
     console.log(`   Database: ${conn.connection.name}`.green);
     console.log(`   Port: ${conn.connection.port}`.green);
 

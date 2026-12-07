@@ -35,7 +35,12 @@ const ContactMessages = () => {
         `${import.meta.env.VITE_API_URL}/api/v1/contact/stats`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      setStats(response.data.data);
+      setStats(response.data.data || {
+        total: 0,
+        today: 0,
+        thisWeek: 0,
+        byStatus: []
+      });
     } catch (error) {
       console.error('Failed to fetch stats:', error);
     }
@@ -57,7 +62,7 @@ const ContactMessages = () => {
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
-      setMessages(response.data.data);
+      setMessages(response.data.data || []);
       setPagination(response.data.pagination || {});
     } catch (error) {
       console.error('Failed to fetch messages:', error);

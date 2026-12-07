@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { Html5QrcodeScanner } from 'html5-qrcode';
+import { Html5QrcodeScanner, Html5Qrcode } from 'html5-qrcode';
 import './QRScanner.css';
 
 const QRScanner = ({ onScan, isActive = true }) => {
@@ -17,7 +17,7 @@ const QRScanner = ({ onScan, isActive = true }) => {
 
   useEffect(() => {
     // Get available cameras
-    Html5QrcodeScanner.getCameras()
+    Html5Qrcode.getCameras()
       .then(devices => {
         if (devices && devices.length) {
           setCameras(devices);
@@ -43,66 +43,76 @@ const QRScanner = ({ onScan, isActive = true }) => {
       return;
     }
 
-    // Initialize scanner
-    const html5QrcodeScanner = new Html5QrcodeScanner(
-      scannerRef.current.id,
-      {
-        fps: 10,
-        qrbox: {
-          width: 250,
-          height: 250
-        },
-        aspectRatio: 1.0,
-        disableFlip: false,
-        videoConstraints: {
-          facingMode: { ideal: 'environment' }, // Prefer back camera
-          deviceId: selectedCamera
-        }
+    // Initialize scanner instance
+    const html5QrCode = new Html5Qrcode(scannerRef.current.id);
+
+    const config = {
+      fps: 10,
+      qrbox: (viewfinderWidth, viewfinderHeight) => {
+        // Use 70% of the smaller screen dimension for the box
+        const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
+        const size = Math.floor(minEdge * 0.7);
+        return {
+          width: size,
+          height: size,
+        };
       },
-      false // verbose
-    );
-
-    // Success callback
-    const onScanSuccess = (decodedText, decodedResult) => {
-      console.log('QR Code scanned:', decodedText);
-      setIsScanning(false);
-      
-      // Stop scanning temporarily
-      html5QrcodeScanner.pause(true);
-      
-      // Call parent callback
-      if (onScan) {
-        onScan(decodedText, decodedResult);
-      }
-      
-      // Resume after 2 seconds
-      setTimeout(() => {
-        if (html5QrcodeScanner.getState() === 2) { // PAUSED
-          html5QrcodeScanner.resume();
-          setIsScanning(true);
-        }
-      }, 2000);
-    };
-
-    // Error callback
-    const onScanFailure = (error) => {
-      // Don't log "No MultiFormat Readers" errors - these are normal
-      if (!error.includes('No MultiFormat')) {
-        console.warn('QR scan error:', error);
-      }
+      aspectRatio: 1.0,
+      disableFlip: false
     };
 
     // Start scanning
-    html5QrcodeScanner.render(onScanSuccess, onScanFailure);
-    setScanner(html5QrcodeScanner);
-    setIsScanning(true);
+    html5QrCode.start(
+      selectedCamera,
+      config,
+      (decodedText, decodedResult) => {
+        // Success callback
+        console.log('QR Code scanned:', decodedText);
+        setIsScanning(false);
+        
+        // Pause current scanning
+        html5QrCode.pause(true);
+        
+        // Call parent callback
+        if (onScan) {
+          onScan(decodedText, decodedResult);
+        }
+        
+        // Resume after 2 seconds
+        setTimeout(() => {
+          // Check if instance is arguably still valid/running
+          // Html5Qrcode doesn't expose a simple getState() like Scanner does in the same way,
+          // but we can try resume if not cleared.
+          // For simplicity in this flow, we'll just try resume.
+          try {
+             html5QrCode.resume();
+             setIsScanning(true);
+          } catch (e) {
+             console.log("Submit resume error", e);
+          }
+        }, 2000);
+      },
+      (errorMessage) => {
+        // Error callback
+        // ignore
+      }
+    ).then(() => {
+      setIsScanning(true);
+      setScanner(html5QrCode);
+    }).catch(err => {
+      console.error("Error starting scanner", err);
+      setError("Failed to start camera");
+    });
 
     // Cleanup
     return () => {
-      if (html5QrcodeScanner) {
-        html5QrcodeScanner.clear().catch(error => {
-          console.error('Error clearing scanner:', error);
-        });
+      if (html5QrCode.isScanning) {
+        html5QrCode.stop().then(() => {
+          html5QrCode.clear();
+        }).catch(err => console.error("Error stopping scanner", err));
+      } else {
+          // If never started or already stopped
+          html5QrCode.clear().catch(err => console.error("Error clearing scanner", err));
       }
     };
   }, [isActive, selectedCamera, onScan]);
@@ -113,15 +123,24 @@ const QRScanner = ({ onScan, isActive = true }) => {
     
     // Clear current scanner
     if (scanner) {
-      scanner.clear().catch(console.error);
-      setScanner(null);
+      scanner.stop().then(() => {
+          scanner.clear();
+          setScanner(null);
+      }).catch(console.error);
     }
   };
 
   const handleResume = () => {
-    if (scanner && scanner.getState() === 2) { // PAUSED
-      scanner.resume();
-      setIsScanning(true);
+    // With specific instance logic simpler to just let re-mount handle it or just resume
+    // But since we use instance ref in effect, effect might re-run on camera change.
+    // Ideally we just resume.
+    if (scanner) {
+        try {
+            scanner.resume();
+            setIsScanning(true);
+        } catch(e) {
+             console.log("Resume error", e);
+        }
     }
   };
 

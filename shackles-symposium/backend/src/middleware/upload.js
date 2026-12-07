@@ -27,8 +27,10 @@ const fileFilter = (req, file, cb) => {
 };
 
 // S3 upload configuration
-const upload = multer({
-  storage: multerS3({
+let storageConfig;
+
+if (process.env.AWS_S3_BUCKET_NAME) {
+  storageConfig = multerS3({
     s3: s3Client,
     bucket: process.env.AWS_S3_BUCKET_NAME,
     acl: 'public-read',
@@ -40,7 +42,23 @@ const upload = multer({
       const filename = `${file.fieldname}-${uniqueSuffix}${path.extname(file.originalname)}`;
       cb(null, `uploads/${filename}`);
     }
-  }),
+  });
+} else {
+  // Fallback to local disk storage if S3 is not configured
+  console.log('⚠️ AWS S3 not configured - reusing local disk storage for uploads');
+  storageConfig = multer.diskStorage({
+    destination: (req, file, cb) => {
+      cb(null, 'uploads/');
+    },
+    filename: (req, file, cb) => {
+      const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+      cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname));
+    }
+  });
+}
+
+const upload = multer({
+  storage: storageConfig,
   limits: {
     fileSize: 5 * 1024 * 1024 // 5MB max file size
   },

@@ -4,7 +4,7 @@
 
 .kit-distribution-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0a0a 0%, #1a0a14 50%, #0a0a0a 100%);
+  background: #000000;
   padding: 20px;
   position: relative;
 }
@@ -48,7 +48,7 @@
 }
 
 .back-button:hover {
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(227, 27, 108, 0.2);
   border-color: #E31B6C;
   box-shadow: 0 0 20px rgba(227, 27, 108, 0.5);
   transform: translateY(-2px);
@@ -284,7 +284,7 @@
 }
 
 .collection-points label.active {
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(227, 27, 108, 0.8);
   color: white;
   border-color: #E31B6C;
   box-shadow: 0 0 20px rgba(227, 27, 108, 0.6);
@@ -351,9 +351,9 @@
 }
 
 .mode-button {
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(227, 27, 108, 0.2);
   color: white;
-  border: none;
+  border: 2px solid #E31B6C;
   padding: 12px 30px;
   font-size: 16px;
   font-family: 'Rajdhani', sans-serif;
@@ -366,8 +366,9 @@
 }
 
 .mode-button:hover {
+  background: #E31B6C;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(227, 27, 108, 0.6);
+  box-shadow: 0 0 30px rgba(227, 27, 108, 0.6);
 }
 
 /* Scanner Container */
@@ -1013,7 +1014,7 @@
 }
 
 .back-button-secondary:hover {
-  background: linear-gradient(135deg, #0AD7A1, #E31B6C);
+  background: rgba(10, 215, 161, 0.2);
   border-color: #0AD7A1;
   box-shadow: 0 0 20px rgba(10, 215, 161, 0.5);
   transform: translateY(-2px);
@@ -1022,9 +1023,9 @@
 .continue-button {
   width: 100%;
   padding: 16px;
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(227, 27, 108, 0.2);
   color: white;
-  border: none;
+  border: 2px solid #E31B6C;
   border-radius: 0;
   font-size: 18px;
   font-family: 'Rajdhani', sans-serif;
@@ -1053,12 +1054,14 @@
 }
 
 .continue-button:hover {
+  background: #E31B6C;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(227, 27, 108, 0.6);
 }
 
 .continue-button.error {
-  background: linear-gradient(135deg, #f44336, #e91e63);
+  background: rgba(244, 67, 54, 0.2);
+  border-color: #f44336;
 }
 
 .recent-issuances {
@@ -1113,7 +1116,7 @@
 .issuance-icon {
   width: 50px;
   height: 50px;
-  background: linear-gradient(135deg, #E31B6C, #0AD7A1);
+  background: rgba(227, 27, 108, 0.2);
   color: white;
   border: 2px solid rgba(227, 27, 108, 0.5);
   border-radius: 0;

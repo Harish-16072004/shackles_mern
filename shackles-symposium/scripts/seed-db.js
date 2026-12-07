@@ -20,6 +20,19 @@ require('dotenv').config({ path: '../backend/.env' });
 
 // Test Users Data
 const users = [
+  // Admin User
+  {
+    name: 'Admin User',
+    email: 'admin@shackles.com',
+    password: 'admin@123',
+    phone: '9999999999',
+    college: 'ACGCET',
+    department: 'Mechanical',
+    year: '4',
+    collegeLocation: 'Karaikudi',
+    role: 'admin',
+    isVerified: true
+  },
   // Dummy User: HARISH - SHGN456 (Pre-verified, Payment verified)
   {
     name: 'HARISH',

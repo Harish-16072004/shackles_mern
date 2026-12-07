@@ -45,7 +45,8 @@ api.interceptors.response.use(
       } catch (refreshError) {
         localStorage.removeItem('token');
         localStorage.removeItem('refreshToken');
-        window.location.href = '/login';
+        // TEMP: Disable redirect for admin view
+        // window.location.href = '/login';
         return Promise.reject(refreshError);
       }
     }

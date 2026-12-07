@@ -19,9 +19,13 @@ exports.register = asyncHandler(async (req, res, next) => {
     department,
     year,
     registrationType,
-    workshopPreferences,
-    paymentScreenshot
+    workshopPreferences
   } = req.body;
+
+  let paymentScreenshotUrl = '';
+  if (req.file) {
+    paymentScreenshotUrl = req.file.location || req.file.path;
+  }
 
   // Check if user already exists
   const existingUser = await User.findOne({ email });
@@ -40,7 +44,7 @@ exports.register = asyncHandler(async (req, res, next) => {
     year,
     registrationType,
     workshopPreferences: registrationType === 'workshop' || registrationType === 'both' ? workshopPreferences : undefined,
-    paymentScreenshot,
+    paymentScreenshot: paymentScreenshotUrl,
     role: 'user',
     paymentStatus: 'pending'
   });
@@ -63,7 +67,8 @@ exports.login = asyncHandler(async (req, res, next) => {
   }
 
   // Check for user (include password for verification)
-  const user = await User.findOne({ email }).select('+password');
+  // Force email to lowercase to match stored format
+  const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
 
   if (!user) {
     return next(new ErrorResponse('Invalid credentials', 401));

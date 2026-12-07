@@ -23,7 +23,22 @@ export const AuthProvider = ({ children }) => {
       } catch (error) {
         localStorage.removeItem('token');
         localStorage.removeItem('refreshToken');
+        // TEMP: Set dummy admin for viewing
+        setUser({
+          name: 'Temp Admin',
+          email: 'admin@shackles.com',
+          role: 'admin'
+        });
+        setIsAuthenticated(true);
       }
+    } else {
+        // TEMP: Set dummy admin even if no token
+        setUser({
+          name: 'Temp Admin',
+          email: 'admin@shackles.com',
+          role: 'admin'
+        });
+        setIsAuthenticated(true);
     }
     setLoading(false);
   };
@@ -41,8 +56,8 @@ export const AuthProvider = ({ children }) => {
       if (data.refreshToken) {
         localStorage.setItem('refreshToken', data.refreshToken);
       }
-      // Backend returns user data in data.data
-      setUser(data.data);
+      // Backend returns user data in data.user for login
+      setUser(data.user);
       setIsAuthenticated(true);
       return data;
     } catch (error) {
